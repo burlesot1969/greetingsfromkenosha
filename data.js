@@ -1,6 +1,6 @@
 /**
  * Greetings From Kenosha - Postcard Editions Data Store
- * Default Postcards: No. 00, No. 01, No. 02, No. 03, No. 04, No. 05, No. 06, No. 07, No. 08, No. 09, No. 10, No. 11, No. 12, No. 13, No. 14, No. 15, No. 16, No. 17, No. 18, No. 19, No. 20, No. 21, No. 22, No. 23, No. 24
+ * Default Postcards: No. 00, No. 01, No. 02, No. 03, No. 04, No. 05, No. 06, No. 07, No. 08, No. 09, No. 10, No. 11, No. 12, No. 13, No. 14, No. 15, No. 16, No. 17, No. 18, No. 19, No. 20, No. 21, No. 22, No. 23, No. 24, No. 25
  */
 
 const STORAGE_KEY = 'greetings_from_kenosha_markers_v9';
@@ -431,6 +431,23 @@ export const DEFAULT_MARKERS = [
     tags: ['Rhode Center for the Arts', 'The Rhode Center for the Arts', 'Rhode Opera House', 'Gateway Theatre', 'Lake Theatre', 'Lakeside Players', 'Peter Rhode Sr.', 'Rapp & Rapp', 'Judy Rossow', 'Pollard Gallery', 'The Wizard of Oz', '56th Street', 'Historic Theater', 'Historic Architecture', 'Kenosha History'],
     isDefault: true,
     dateAdded: '2026-11-26T01:35:00Z'
+  },
+  {
+    id: 'kenosha-25',
+    title: 'Kenosha Alano Club (Former VFW Club #1865)',
+    address: '630 56th Street, Kenosha, WI 53140',
+    lat: 42.5851753,
+    lng: -87.8198311,
+    edition: 'No. 25',
+    editionNum: 25,
+    imageUrl: './assets/Todd Burleson - 25.jpeg',
+    summary: 'Standing at 630 56th Street with glazed terra cotta, carved lyre reliefs, and an inlaid VFW mosaic threshold, this postwar home of VFW Junker-Ball Post 1865 has served since 1961 as the open-door Kenosha Alano Club.',
+    link: 'https://whereimaginationtakesflight.substack.com/p/field-journal-no-25-the-alano-clubformer?r=4abqy&utm_campaign=post&utm_medium=web&showWelcomeOnShare=true',
+    year: '1945',
+    artist: 'Todd Burleson',
+    tags: ['Kenosha Alano Club', 'The Alano Club', 'VFW Club #1865', 'VFW Junker-Ball Post 1865', 'Cpl. Arthur Christian Junker', 'Cpl. William Ball', 'Morton Johnson', 'Dale Block', '56th Street', '7th Avenue', 'Terra Cotta Architecture', 'Historic Architecture', 'Kenosha History'],
+    isDefault: true,
+    dateAdded: '2026-11-30T22:42:00Z'
   }
 ];
 
