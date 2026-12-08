@@ -3,9 +3,9 @@
  * Coordinates TOC sidebar, Map interactions, Search & Surveyor Coordinate Tool
  */
 
-import { markerStore } from './data.js?v=20261130_v74';
-import { kenoshaMap } from './map.js?v=20261130_v74';
-import { eraJukebox } from './jukebox.js?v=20261130_v74';
+import { markerStore } from './data.js?v=20261208_v75';
+import { kenoshaMap } from './map.js?v=20261208_v75';
+import { eraJukebox } from './jukebox.js?v=20261208_v75';
 
 class GreetingsApp {
   constructor() {
