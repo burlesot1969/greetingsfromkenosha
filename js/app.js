@@ -3,13 +3,21 @@
  * Coordinates TOC sidebar, Map interactions, Search & Surveyor Coordinate Tool
  */
 
-import { markerStore } from './data.js?v=20261208_v75';
-import { kenoshaMap } from './map.js?v=20261208_v75';
-import { eraJukebox } from './jukebox.js?v=20261208_v75';
+import {
+  markerStore,
+  ENTRY_TYPES,
+  WAYPOINT_PLACEHOLDER_IMAGE,
+  isWaypointEntry,
+  getEntryDisplayBadge,
+  getEntryImageUrl
+} from './data.js?v=20261209_v76';
+import { kenoshaMap } from './map.js?v=20261209_v76';
+import { eraJukebox } from './jukebox.js?v=20261209_v76';
 
 class GreetingsApp {
   constructor() {
     this.searchQuery = '';
+    this.activeTypeFilter = 'all';
     this.selectedMarkerId = null;
     this.currentLightboxId = null;
     this.isCuratorMode = false;
@@ -17,6 +25,8 @@ class GreetingsApp {
     this.currentMobileView = 'map';
     this._preloadedImages = new Set();
     this._audioCtx = null;
+    this._suggestedEditionDefault = '';
+    this._suggestedImageDefault = '';
     try {
       this.isPlainTextMode = localStorage.getItem('wpa_plain_text_mode') === 'true';
     } catch (e) {
@@ -249,8 +259,25 @@ class GreetingsApp {
     }, 300);
   }
 
+  setTypeFilter(filterType) {
+    const allowed = ['all', ENTRY_TYPES.FIELD_JOURNAL, ENTRY_TYPES.WAYPOINT];
+    this.activeTypeFilter = allowed.includes(filterType) ? filterType : 'all';
+
+    // Sync Postcard Index filter pills and WPA Atlas Legend filter pills
+    document.querySelectorAll('.wpa-type-filter-btn, .wpa-legend-filter-btn').forEach(btn => {
+      const isMatch = btn.dataset.filter === this.activeTypeFilter;
+      btn.classList.toggle('active', isMatch);
+      btn.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
+    });
+
+    this.refreshMarkers();
+    if (this.isCuratorMode) {
+      this.updateCuratorModeState();
+    }
+  }
+
   refreshMarkers() {
-    const markers = markerStore.getAll();
+    const markers = markerStore.getAll(false, this.activeTypeFilter);
     this.renderTOC();
     this.updateStats();
     try {
@@ -265,24 +292,44 @@ class GreetingsApp {
   renderTOC() {
     const tocListContainer = document.getElementById('toc-marker-list');
     const emptyState = document.getElementById('toc-empty-state');
+    const emptyTitle = document.getElementById('toc-empty-title');
+    const emptySubtitle = document.getElementById('toc-empty-subtitle');
+    const emptyResetBtn = document.getElementById('btn-reset-toc-filters');
     if (!tocListContainer) return;
 
-    let markers = markerStore.getAll();
+    let markers = markerStore.getAll(false, this.activeTypeFilter);
 
     // Apply search filter
     if (this.searchQuery.trim() !== '') {
       const q = this.searchQuery.toLowerCase();
-      markers = markers.filter(m => 
-        m.title.toLowerCase().includes(q) ||
-        m.edition.toLowerCase().includes(q) ||
+      markers = markers.filter(m =>
+        (m.title && m.title.toLowerCase().includes(q)) ||
+        (m.edition && m.edition.toLowerCase().includes(q)) ||
+        (isWaypointEntry(m) && 'waypoint'.includes(q)) ||
+        (m.trackingCode && m.trackingCode.toLowerCase().includes(q)) ||
         (m.address && m.address.toLowerCase().includes(q)) ||
-        (m.summary && m.summary.toLowerCase().includes(q))
+        (m.summary && m.summary.toLowerCase().includes(q)) ||
+        (Array.isArray(m.tags) && m.tags.some(t => String(t).toLowerCase().includes(q)))
       );
     }
 
     if (markers.length === 0) {
       tocListContainer.innerHTML = '';
-      if (emptyState) emptyState.style.display = 'block';
+      if (emptyState) {
+        if (emptyTitle && emptySubtitle) {
+          if (this.activeTypeFilter === ENTRY_TYPES.WAYPOINT && this.searchQuery.trim() === '') {
+            emptyTitle.textContent = 'No Waypoints Published Yet';
+            emptySubtitle.textContent = 'Companion Waypoints will appear here alongside numbered Field Journals as they are added.';
+          } else {
+            emptyTitle.textContent = 'No Stops Match Filter';
+            emptySubtitle.textContent = 'Try a different search term or switch back to All Stops.';
+          }
+        }
+        if (emptyResetBtn) {
+          emptyResetBtn.style.display = (this.activeTypeFilter !== 'all' || this.searchQuery.trim() !== '') ? 'inline-flex' : 'none';
+        }
+        emptyState.style.display = 'block';
+      }
       return;
     }
 
@@ -290,35 +337,44 @@ class GreetingsApp {
 
     tocListContainer.innerHTML = markers.map(item => {
       const isSelected = item.id === this.selectedMarkerId;
+      const isWaypoint = isWaypointEntry(item);
+      const badgeLabel = getEntryDisplayBadge(item);
       const digits = (item.edition || '').replace(/\D/g, '');
       const numOnly = digits !== '' ? digits : '00';
-      const substackUrl = item.link || 'https://whereimaginationtakesflight.substack.com/s/greetings-from-kenosha';
+      const rawLink = (item.link || '').trim();
+      const hasLink = Boolean(rawLink && rawLink !== '#' && !rawLink.startsWith('javascript'));
+      const substackUrl = hasLink ? rawLink : 'https://whereimaginationtakesflight.substack.com/s/greetings-from-kenosha';
+      const imageUrl = getEntryImageUrl(item);
+      const fallbackSrc = isWaypoint ? WAYPOINT_PLACEHOLDER_IMAGE : './assets/Todd Burleson - 00.jpeg';
+      const trackingCode = (item.trackingCode || '').trim();
 
       return `
         <article 
-          class="wpa-toc-card ${isSelected ? 'active' : ''}" 
+          class="wpa-toc-card ${isWaypoint ? 'wpa-toc-card-waypoint' : ''} ${isSelected ? 'active' : ''}" 
           data-id="${item.id}"
+          data-type="${isWaypoint ? ENTRY_TYPES.WAYPOINT : ENTRY_TYPES.FIELD_JOURNAL}"
           tabindex="0"
-          aria-label="Postcard ${item.edition}: ${item.title}"
+          aria-label="${isWaypoint ? 'Waypoint' : `Postcard ${badgeLabel}`}: ${item.title}"
         >
           <div class="wpa-toc-card-main">
             <div class="wpa-toc-card-visual">
-              ${item.imageUrl ? `
+              ${imageUrl ? `
                 <div class="wpa-toc-thumb-wrap wpa-lightbox-trigger" data-id="${item.id}" title="Click to view full postcard & flip back" role="button" tabindex="0">
-                  <img src="${item.imageUrl}" onerror="this.onerror=null;this.src=this.src.includes('assets/')?this.src.replace('assets/',''):'./assets/'+this.src.split('/').pop();" alt="${item.title}" class="wpa-toc-thumb" loading="lazy" />
-                  <span class="wpa-toc-badge-overlay">${item.edition || `#${numOnly}`}</span>
+                  <img src="${imageUrl}" onerror="if(!this.dataset.triedFallback){this.dataset.triedFallback='1';this.src='${fallbackSrc}';}else{this.onerror=null;}" alt="${item.title}" class="wpa-toc-thumb" loading="lazy" />
+                  <span class="wpa-toc-badge-overlay ${isWaypoint ? 'wpa-toc-badge-overlay-waypoint' : ''}">${isWaypoint ? '✦ WP' : (item.edition || `#${numOnly}`)}</span>
                   <div class="wpa-toc-thumb-zoom-badge" aria-hidden="true">⟲ Flip</div>
                 </div>
               ` : `
                 <div class="wpa-toc-card-badge">
-                  <span class="wpa-toc-badge-num">#${numOnly}</span>
+                  <span class="wpa-toc-badge-num">${isWaypoint ? '✦' : `#${numOnly}`}</span>
                 </div>
               `}
             </div>
             <div class="wpa-toc-card-info">
               <div class="wpa-toc-card-meta">
-                <span class="wpa-toc-edition">${item.edition}</span>
+                <span class="wpa-toc-edition ${isWaypoint ? 'wpa-toc-edition-waypoint' : ''}">${isWaypoint ? '✦ Waypoint' : badgeLabel}</span>
                 ${item.year ? `<span class="wpa-toc-tag">Est. ${item.year}</span>` : ''}
+                ${isWaypoint && trackingCode ? `<span class="wpa-toc-tracking-tag" title="Internal reference code">${trackingCode}</span>` : ''}
               </div>
               <h4 class="wpa-toc-card-title">${item.title}</h4>
               <p class="wpa-toc-card-addr">
@@ -333,10 +389,16 @@ class GreetingsApp {
               <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><polygon points="12 2 19 21 12 17 5 21 12 2"/></svg>
               <span>View on Map</span>
             </button>
-            <a class="wpa-btn-card-story" href="${substackUrl}" target="_blank" rel="noopener noreferrer" title="Read story on Substack (Opens in new tab)">
-              <span>Substack Story</span>
-              <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
-            </a>
+            ${(!isWaypoint || hasLink) ? `
+              <a class="wpa-btn-card-story" href="${substackUrl}" target="_blank" rel="noopener noreferrer" title="Read story on Substack (Opens in new tab)">
+                <span>Substack Story</span>
+                <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+              </a>
+            ` : `
+              <button type="button" class="wpa-btn-card-story wpa-lightbox-trigger" data-id="${item.id}" title="Open postcard and read Curator Field Notes">
+                <span>Postcard &amp; Notes ⟲</span>
+              </button>
+            `}
           </div>
         </article>
       `;
@@ -393,8 +455,9 @@ class GreetingsApp {
       // Bi-directional hover synchronization & background image preloading
       card.addEventListener('mouseenter', () => {
         const item = markerStore.getById(id);
-        if (item && item.imageUrl) {
-          this.preloadImage(item.imageUrl);
+        const imgUrl = getEntryImageUrl(item);
+        if (imgUrl) {
+          this.preloadImage(imgUrl);
         }
         if (kenoshaMap) {
           kenoshaMap.highlightMarker(id, true);
@@ -449,13 +512,21 @@ class GreetingsApp {
   }
 
   updateStats() {
-    const all = markerStore.getAll();
+    const visible = markerStore.getAll(false, this.activeTypeFilter);
+    const counts = markerStore.getCounts(false);
     const countEl = document.getElementById('stat-total-cards');
     const mobileCountEl = document.getElementById('mobile-stat-total-cards');
     const peekCountEl = document.getElementById('peek-stat-total-cards');
-    if (countEl) countEl.textContent = all.length;
-    if (mobileCountEl) mobileCountEl.textContent = all.length;
-    if (peekCountEl) peekCountEl.textContent = all.length;
+    if (countEl) countEl.textContent = visible.length;
+    if (mobileCountEl) mobileCountEl.textContent = visible.length;
+    if (peekCountEl) peekCountEl.textContent = visible.length;
+
+    const filterAllEl = document.getElementById('filter-count-all');
+    const filterJournalsEl = document.getElementById('filter-count-journals');
+    const filterWaypointsEl = document.getElementById('filter-count-waypoints');
+    if (filterAllEl) filterAllEl.textContent = counts.all;
+    if (filterJournalsEl) filterJournalsEl.textContent = counts.fieldJournals;
+    if (filterWaypointsEl) filterWaypointsEl.textContent = counts.waypoints;
   }
 
   setupEventListeners() {
@@ -481,6 +552,25 @@ class GreetingsApp {
           this.renderTOC();
           searchInput.focus();
         }
+      });
+    }
+
+    // Stop Type Filter Buttons (both Postcard Index & WPA Atlas Legend)
+    document.querySelectorAll('.wpa-type-filter-btn, .wpa-legend-filter-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const nextFilter = btn.dataset.filter || 'all';
+        this.setTypeFilter(nextFilter);
+      });
+    });
+
+    const resetTocFiltersBtn = document.getElementById('btn-reset-toc-filters');
+    if (resetTocFiltersBtn) {
+      resetTocFiltersBtn.addEventListener('click', () => {
+        if (searchInput) searchInput.value = '';
+        this.searchQuery = '';
+        if (clearBtn) clearBtn.style.display = 'none';
+        this.setTypeFilter('all');
       });
     }
 
@@ -790,6 +880,13 @@ class GreetingsApp {
     const cancelPlannedBtn = document.getElementById('btn-cancel-planned');
     const formPlanned = document.getElementById('form-planned-pin');
 
+    document.querySelectorAll('.wpa-planned-type-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const nextType = btn.dataset.entryType || ENTRY_TYPES.FIELD_JOURNAL;
+        this.setPlannedModalType(nextType);
+      });
+    });
+
     if (closePlannedBtn) {
       closePlannedBtn.addEventListener('click', () => this.closePlannedModal());
     }
@@ -801,7 +898,10 @@ class GreetingsApp {
       formPlanned.addEventListener('submit', (e) => {
         e.preventDefault();
         const id = document.getElementById('planned-input-id')?.value.trim();
-        const edition = document.getElementById('planned-input-edition')?.value.trim() || 'No. 04';
+        const type = document.getElementById('planned-input-type')?.value || ENTRY_TYPES.FIELD_JOURNAL;
+        const isWaypoint = type === ENTRY_TYPES.WAYPOINT;
+        const edition = isWaypoint ? '' : (document.getElementById('planned-input-edition')?.value.trim() || '');
+        const trackingCode = isWaypoint ? (document.getElementById('planned-input-tracking')?.value.trim() || '') : '';
         const title = document.getElementById('planned-input-title')?.value.trim();
         const address = document.getElementById('planned-input-address')?.value.trim() || 'Kenosha, WI';
         const lat = parseFloat(document.getElementById('planned-input-lat')?.value);
@@ -814,30 +914,29 @@ class GreetingsApp {
           alert('Please provide a landmark title and valid coordinates.');
           return;
         }
+        if (!isWaypoint && !edition) {
+          alert('Please provide a Planned Edition # for a Field Journal, or switch Stop Type to Waypoint.');
+          return;
+        }
+
+        const payload = {
+          type,
+          title,
+          address,
+          lat,
+          lng,
+          plannedEdition: isWaypoint ? '' : edition,
+          trackingCode,
+          status,
+          imageUrl,
+          notes
+        };
 
         let savedItem = null;
         if (id) {
-          savedItem = markerStore.updatePlannedMarker(id, {
-            title,
-            address,
-            lat,
-            lng,
-            plannedEdition: edition,
-            status,
-            imageUrl,
-            notes
-          });
+          savedItem = markerStore.updatePlannedMarker(id, payload);
         } else {
-          savedItem = markerStore.addPlannedMarker({
-            title,
-            address,
-            lat,
-            lng,
-            plannedEdition: edition,
-            status,
-            imageUrl,
-            notes
-          });
+          savedItem = markerStore.addPlannedMarker(payload);
         }
 
         this.closePlannedModal();
@@ -849,11 +948,14 @@ class GreetingsApp {
         }
 
         this.updateCuratorModeState();
-        
+
+        const label = isWaypoint
+          ? (trackingCode ? `Waypoint (${trackingCode})` : 'Waypoint')
+          : (savedItem?.plannedEdition || edition);
         if (id) {
-          this.showToast(`✏️ Updated Planned Pin: ${savedItem ? savedItem.plannedEdition : edition}: ${title}!`, 4000);
+          this.showToast(`✏️ Updated Planned ${isWaypoint ? 'Waypoint' : 'Pin'}: ${label}: ${title}!`, 4000);
         } else {
-          this.showToast(`📝 Placed Planned Pin: ${savedItem ? savedItem.plannedEdition : edition}: ${title}!`, 4000);
+          this.showToast(`${isWaypoint ? '✦' : '📝'} Placed Planned ${isWaypoint ? 'Waypoint' : 'Pin'}: ${label}: ${title}!`, 4000);
         }
       });
     }
@@ -1005,7 +1107,7 @@ class GreetingsApp {
       if (repickBanner) repickBanner.style.display = 'none';
 
       markerStore.updateMarkerCoordinates(id, lat, lng);
-      kenoshaMap.renderMarkers(markerStore.getAll(), (mid) => this.selectMarker(mid, true));
+      kenoshaMap.renderMarkers(markerStore.getAll(false, this.activeTypeFilter), (mid) => this.selectMarker(mid, true));
 
       setTimeout(() => {
         kenoshaMap.focusMarker(id, 16);
@@ -1022,6 +1124,58 @@ class GreetingsApp {
     };
   }
 
+  setPlannedModalType(type) {
+    const normalizedType = type === ENTRY_TYPES.WAYPOINT ? ENTRY_TYPES.WAYPOINT : ENTRY_TYPES.FIELD_JOURNAL;
+    const isWaypoint = normalizedType === ENTRY_TYPES.WAYPOINT;
+
+    const typeInput = document.getElementById('planned-input-type');
+    const editionGroup = document.getElementById('planned-edition-group');
+    const editionInput = document.getElementById('planned-input-edition');
+    const trackingGroup = document.getElementById('planned-tracking-group');
+    const imageInput = document.getElementById('planned-input-image');
+    const helperEl = document.getElementById('planned-type-helper');
+    const idInput = document.getElementById('planned-input-id');
+    const isCreatingNew = !idInput || !idInput.value.trim();
+
+    if (typeInput) typeInput.value = normalizedType;
+
+    document.querySelectorAll('.wpa-planned-type-btn').forEach(btn => {
+      const isMatch = btn.dataset.entryType === normalizedType;
+      btn.classList.toggle('active', isMatch);
+      btn.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
+    });
+
+    if (editionGroup) editionGroup.style.display = isWaypoint ? 'none' : '';
+    if (trackingGroup) trackingGroup.style.display = isWaypoint ? '' : 'none';
+
+    if (editionInput) {
+      editionInput.required = !isWaypoint;
+      if (!isWaypoint && !editionInput.value.trim() && this._suggestedEditionDefault) {
+        editionInput.value = this._suggestedEditionDefault;
+      }
+    }
+
+    if (imageInput) {
+      if (isWaypoint) {
+        imageInput.placeholder = 'Optional (uses Waypoint placeholder if blank)';
+        if (isCreatingNew && imageInput.value.trim() === this._suggestedImageDefault) {
+          imageInput.value = '';
+        }
+      } else {
+        imageInput.placeholder = 'e.g. ./assets/Todd Burleson - 27.jpeg';
+        if (isCreatingNew && !imageInput.value.trim() && this._suggestedImageDefault) {
+          imageInput.value = this._suggestedImageDefault;
+        }
+      }
+    }
+
+    if (helperEl) {
+      helperEl.textContent = isWaypoint
+        ? 'Unnumbered companion stop — never collides with 1–100 Field Journal editions.'
+        : 'Numbered 1–100 full-length Field Journal edition.';
+    }
+  }
+
   openPlannedModal(lat, lng) {
     const modal = document.getElementById('modal-planned-pin');
     const modalTitle = document.getElementById('modal-planned-title');
@@ -1030,6 +1184,7 @@ class GreetingsApp {
     const latInput = document.getElementById('planned-input-lat');
     const lngInput = document.getElementById('planned-input-lng');
     const editionInput = document.getElementById('planned-input-edition');
+    const trackingInput = document.getElementById('planned-input-tracking');
     const titleInput = document.getElementById('planned-input-title');
     const addressInput = document.getElementById('planned-input-address');
     const statusSelect = document.getElementById('planned-input-status');
@@ -1045,10 +1200,11 @@ class GreetingsApp {
     if (latInput) latInput.value = parseFloat(lat).toFixed(7);
     if (lngInput) lngInput.value = parseFloat(lng).toFixed(7);
 
-    // Calculate next suggested edition number (highest edition + 1)
+    // Calculate next suggested edition number from numbered Field Journals only (never colliding with Waypoints)
     const all = markerStore.getAll(true);
     let maxEditionNum = 0;
     all.forEach(m => {
+      if (isWaypointEntry(m)) return;
       const num = typeof m.editionNum === 'number' ? m.editionNum : parseInt((m.edition || m.plannedEdition || '').replace(/\D/g, ''), 10);
       if (!isNaN(num) && num > maxEditionNum) {
         maxEditionNum = num;
@@ -1056,16 +1212,26 @@ class GreetingsApp {
     });
     const nextNum = maxEditionNum + 1;
     const formattedNum = String(nextNum).padStart(2, '0');
+    this._suggestedEditionDefault = `No. ${formattedNum}`;
+    this._suggestedImageDefault = `./assets/Todd Burleson - ${formattedNum}.jpeg`;
+
     if (editionInput) {
-      editionInput.value = `No. ${formattedNum}`;
+      editionInput.value = this._suggestedEditionDefault;
     }
+    if (trackingInput) trackingInput.value = '';
     if (imageInput) {
-      imageInput.value = `./card-${formattedNum}.jpg`;
+      imageInput.value = this._suggestedImageDefault;
     }
     if (titleInput) titleInput.value = '';
     if (addressInput) addressInput.value = '';
     if (statusSelect) statusSelect.value = 'Researching';
     if (notesInput) notesInput.value = '';
+
+    // Default to Waypoint if currently filtered to Waypoints, otherwise Field Journal
+    const defaultType = this.activeTypeFilter === ENTRY_TYPES.WAYPOINT
+      ? ENTRY_TYPES.WAYPOINT
+      : ENTRY_TYPES.FIELD_JOURNAL;
+    this.setPlannedModalType(defaultType);
 
     modal.classList.remove('picking-mode');
     modal.classList.add('open');
@@ -1082,6 +1248,7 @@ class GreetingsApp {
       return;
     }
 
+    const isWaypoint = isWaypointEntry(item);
     const modal = document.getElementById('modal-planned-pin');
     const modalTitle = document.getElementById('modal-planned-title');
     const saveBtn = document.getElementById('btn-save-planned');
@@ -1089,6 +1256,7 @@ class GreetingsApp {
     const latInput = document.getElementById('planned-input-lat');
     const lngInput = document.getElementById('planned-input-lng');
     const editionInput = document.getElementById('planned-input-edition');
+    const trackingInput = document.getElementById('planned-input-tracking');
     const titleInput = document.getElementById('planned-input-title');
     const addressInput = document.getElementById('planned-input-address');
     const statusSelect = document.getElementById('planned-input-status');
@@ -1097,11 +1265,19 @@ class GreetingsApp {
 
     if (!modal) return;
 
+    this._suggestedEditionDefault = '';
+    this._suggestedImageDefault = '';
+
     if (idInput) idInput.value = item.id;
-    if (modalTitle) modalTitle.textContent = `✏️ EDIT PLANNED PIN • ${item.plannedEdition || item.edition || ''}`;
+    if (modalTitle) {
+      modalTitle.textContent = isWaypoint
+        ? `✏️ EDIT PLANNED WAYPOINT${item.trackingCode ? ` • ${item.trackingCode}` : ''}`
+        : `✏️ EDIT PLANNED PIN • ${item.plannedEdition || item.edition || ''}`;
+    }
     if (saveBtn) saveBtn.textContent = 'Update Planned Pin';
 
-    if (editionInput) editionInput.value = item.plannedEdition || item.edition || '';
+    if (editionInput) editionInput.value = isWaypoint ? '' : (item.plannedEdition || item.edition || '');
+    if (trackingInput) trackingInput.value = item.trackingCode || '';
     if (statusSelect) statusSelect.value = item.status || 'Researching';
     if (titleInput) titleInput.value = item.title || '';
     if (addressInput) addressInput.value = item.address || '';
@@ -1109,6 +1285,8 @@ class GreetingsApp {
     if (latInput) latInput.value = parseFloat(item.lat).toFixed(7);
     if (lngInput) lngInput.value = parseFloat(item.lng).toFixed(7);
     if (notesInput) notesInput.value = item.notes || '';
+
+    this.setPlannedModalType(isWaypoint ? ENTRY_TYPES.WAYPOINT : ENTRY_TYPES.FIELD_JOURNAL);
 
     modal.classList.remove('picking-mode');
     modal.classList.add('open');
@@ -1120,7 +1298,9 @@ class GreetingsApp {
 
   deletePlannedPin(id) {
     const item = markerStore.getById(id);
-    const pinName = item ? `${item.plannedEdition || item.edition || 'Pin'}: ${item.title}` : 'this pin';
+    const isWp = item && isWaypointEntry(item);
+    const pinPrefix = isWp ? 'Waypoint' : (item?.plannedEdition || item?.edition || 'Pin');
+    const pinName = item ? `${pinPrefix}: ${item.title}` : 'this pin';
     
     const confirmed = window.confirm(`Are you sure you want to delete planned pin "${pinName}"?\n\nThis will remove it from your curator map layer.`);
     if (!confirmed) return;
@@ -1147,6 +1327,9 @@ class GreetingsApp {
       modal.style.display = 'none';
     }
     if (form) form.reset();
+    this._suggestedEditionDefault = '';
+    this._suggestedImageDefault = '';
+    this.setPlannedModalType(ENTRY_TYPES.FIELD_JOURNAL);
   }
 
   openDraftsExportModal() {
@@ -1257,12 +1440,14 @@ class GreetingsApp {
       flipBtnText.textContent = 'Postcard Back ⟲';
     }
 
-    const edition = item.edition || item.plannedEdition || 'Edition';
+    const isWaypoint = isWaypointEntry(item);
+    const edition = getEntryDisplayBadge(item);
     const title = item.title || 'Untitled Kenosha Postcard';
     const address = item.address || 'Kenosha, WI';
     const notes = item.summary || item.notes || 'No notes or story recorded for this landmark yet.';
-    const status = item.status || (item.isDefault ? 'Published Edition' : 'In Progress');
-    const imageUrl = item.imageUrl || './assets/Todd Burleson - 00.jpeg';
+    const status = item.status || (isWaypoint ? 'Companion Waypoint' : (item.isDefault ? 'Published Edition' : 'In Progress'));
+    const fallbackImageUrl = isWaypoint ? WAYPOINT_PLACEHOLDER_IMAGE : './assets/Todd Burleson - 00.jpeg';
+    const imageUrl = getEntryImageUrl(item) || fallbackImageUrl;
 
     // Populate Front Artwork
     if (img) {
@@ -1273,13 +1458,22 @@ class GreetingsApp {
           if (flipper) flipper.classList.remove('is-portrait');
         }
       };
-      img.src = imageUrl;
-      img.alt = `${edition}: ${title}`;
-      img.style.transformOrigin = 'center center';
       img.onerror = () => {
         img.onerror = null;
-        img.src = imageUrl.includes('assets/') ? imageUrl.replace('assets/', '') : `./assets/${imageUrl.split('/').pop()}`;
+        if (isWaypoint) {
+          img.src = WAYPOINT_PLACEHOLDER_IMAGE;
+        } else {
+          const altPath = imageUrl.includes('assets/') ? imageUrl.replace('assets/', '') : `./assets/${imageUrl.split('/').pop()}`;
+          img.onerror = () => {
+            img.onerror = null;
+            img.src = fallbackImageUrl;
+          };
+          img.src = altPath;
+        }
       };
+      img.src = imageUrl;
+      img.alt = `${isWaypoint ? 'Waypoint' : edition}: ${title}`;
+      img.style.transformOrigin = 'center center';
     }
 
     const imgStage = document.getElementById('lightbox-image-stage');
@@ -1291,8 +1485,14 @@ class GreetingsApp {
       zoomHint.innerHTML = `<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 14z"/></svg><span>Click to Zoom Artwork</span>`;
     }
 
-    if (editionBadge) editionBadge.textContent = edition;
-    if (statusBadge) statusBadge.textContent = status;
+    if (editionBadge) {
+      editionBadge.textContent = isWaypoint ? '✦ WAYPOINT' : edition;
+      editionBadge.classList.toggle('wpa-lightbox-edition-waypoint', isWaypoint);
+    }
+    if (statusBadge) {
+      statusBadge.textContent = status;
+      statusBadge.classList.toggle('wpa-lightbox-status-waypoint', isWaypoint);
+    }
     if (titleEl) titleEl.textContent = title;
     if (addressEl) addressEl.textContent = address;
 
@@ -1307,7 +1507,11 @@ class GreetingsApp {
     if (backCoordsEl) backCoordsEl.textContent = `📍 ${formattedCoords}`;
     if (backArtistEl) backArtistEl.textContent = `Artist: ${item.artist || 'Todd Burleson'}`;
     if (backEraEl) backEraEl.textContent = item.year ? `Era: Est. ${item.year}` : 'Era: Historic Downtown';
-    if (backSerialEl) backSerialEl.textContent = `SERIES 1930s • ${edition.toUpperCase()}`;
+    if (backSerialEl) {
+      backSerialEl.textContent = isWaypoint
+        ? 'SERIES 1930s • WAYPOINT EDITION'
+        : `SERIES 1930s • ${edition.toUpperCase()}`;
+    }
     if (backPostmarkDateEl) {
       const months = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
       const now = new Date();
@@ -1329,9 +1533,12 @@ class GreetingsApp {
       history.replaceState(null, null, '#' + item.id);
     } catch (e) {}
 
-    // Apply Plain Text Accessibility Mode if active
+    // Apply Waypoint modifier & Plain Text Accessibility Mode if active
     const postcardBack = document.getElementById('lightbox-postcard-back');
     const plainTextToggleBtn = document.getElementById('btn-toggle-plain-text');
+    if (postcardBack) {
+      postcardBack.classList.toggle('is-waypoint', isWaypoint);
+    }
     if (postcardBack && plainTextToggleBtn) {
       postcardBack.classList.toggle('plain-text-mode', Boolean(this.isPlainTextMode));
       plainTextToggleBtn.classList.toggle('active', Boolean(this.isPlainTextMode));
@@ -1437,7 +1644,10 @@ class GreetingsApp {
   navigateLightbox(direction) {
     if (!this.currentLightboxId) return;
 
-    const allMarkers = markerStore.getAll(this.isCuratorMode);
+    let allMarkers = markerStore.getAll(this.isCuratorMode, this.activeTypeFilter);
+    if (!allMarkers || allMarkers.length === 0 || !allMarkers.some(m => m.id === this.currentLightboxId)) {
+      allMarkers = markerStore.getAll(this.isCuratorMode);
+    }
     if (!allMarkers || allMarkers.length === 0) return;
 
     const currentIndex = allMarkers.findIndex(m => m.id === this.currentLightboxId);
@@ -1459,15 +1669,25 @@ class GreetingsApp {
     if (!cardParam) return;
 
     const all = markerStore.getAll(true);
+    const paramLower = cardParam.toLowerCase();
     const found = all.find(m => {
       if (m.id === cardParam) return true;
-      const cleanParam = cardParam.replace(/\D/g, '');
-      const mNum = String(m.editionNum || '').replace(/\D/g, '') || String(m.edition || '').replace(/\D/g, '');
-      if (cleanParam && mNum && parseInt(cleanParam, 10) === parseInt(mNum, 10)) return true;
-      return m.title && m.title.toLowerCase().includes(cardParam.toLowerCase());
+      if (m.trackingCode && m.trackingCode.toLowerCase() === paramLower) return true;
+      if (!isWaypointEntry(m)) {
+        const cleanParam = cardParam.replace(/\D/g, '');
+        const mNum = String(m.editionNum ?? '').replace(/\D/g, '') || String(m.edition || '').replace(/\D/g, '');
+        if (cleanParam && mNum && parseInt(cleanParam, 10) === parseInt(mNum, 10)) return true;
+      }
+      return m.title && m.title.toLowerCase().includes(paramLower);
     });
 
     if (found) {
+      if (this.activeTypeFilter !== 'all') {
+        const matchesFilter = (this.activeTypeFilter === ENTRY_TYPES.WAYPOINT) === isWaypointEntry(found);
+        if (!matchesFilter) {
+          this.setTypeFilter('all');
+        }
+      }
       // Dismiss intro prologue curtain if open
       const curtain = document.getElementById('wpa-intro-curtain');
       if (curtain && !curtain.classList.contains('fade-out')) {
@@ -1510,13 +1730,15 @@ class GreetingsApp {
   }
 
   preloadAdjacentPostcards(currentId) {
-    const allMarkers = markerStore.getAll(this.isCuratorMode);
+    const allMarkers = markerStore.getAll(this.isCuratorMode, this.activeTypeFilter);
     const idx = allMarkers.findIndex(m => m.id === currentId);
     if (idx === -1) return;
     const prevIdx = (idx - 1 + allMarkers.length) % allMarkers.length;
     const nextIdx = (idx + 1) % allMarkers.length;
-    if (allMarkers[prevIdx]?.imageUrl) this.preloadImage(allMarkers[prevIdx].imageUrl);
-    if (allMarkers[nextIdx]?.imageUrl) this.preloadImage(allMarkers[nextIdx].imageUrl);
+    const prevUrl = getEntryImageUrl(allMarkers[prevIdx]);
+    const nextUrl = getEntryImageUrl(allMarkers[nextIdx]);
+    if (prevUrl) this.preloadImage(prevUrl);
+    if (nextUrl) this.preloadImage(nextUrl);
   }
 
   handleGlobalKeyDown(e) {
@@ -1660,7 +1882,8 @@ class GreetingsApp {
     const badge = document.getElementById('curator-mode-badge');
     const countEl = document.getElementById('curator-drafts-count');
     const backupBtn = document.getElementById('btn-open-drafts-modal');
-    const plannedList = markerStore.getPlanned();
+    const allPlannedList = markerStore.getPlanned();
+    const filteredPlannedList = markerStore.getPlanned(this.activeTypeFilter);
 
     // Badge and backup button are ONLY visible when Curator Mode is actively ON
     if (badge) {
@@ -1668,21 +1891,21 @@ class GreetingsApp {
       badge.classList.toggle('active', this.isCuratorMode);
       badge.classList.toggle('inactive', !this.isCuratorMode);
       if (countEl) {
-        countEl.textContent = plannedList.length > 0 ? `(${plannedList.length})` : '';
+        countEl.textContent = allPlannedList.length > 0 ? `(${allPlannedList.length})` : '';
       }
     }
 
     if (backupBtn) {
-      backupBtn.style.display = (this.isCuratorMode && plannedList.length > 0) ? 'inline-flex' : 'none';
+      backupBtn.style.display = (this.isCuratorMode && allPlannedList.length > 0) ? 'inline-flex' : 'none';
     }
 
     if (this.isCuratorMode) {
-      kenoshaMap.renderPlannedMarkers(plannedList);
+      kenoshaMap.renderPlannedMarkers(filteredPlannedList);
       kenoshaMap.setPlannedLayerVisibility(true);
     } else {
       kenoshaMap.setPlannedLayerVisibility(false);
     }
-    kenoshaMap.renderMarkers(markerStore.getPublished(), (id) => this.selectMarker(id));
+    kenoshaMap.renderMarkers(markerStore.getPublished(this.activeTypeFilter), (id) => this.selectMarker(id, false));
   }
 
   truncate(str, maxLen = 100) {

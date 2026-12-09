@@ -23,8 +23,8 @@
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
 
   <!-- Custom WPA Stylesheet (supports root & nested css/ folder with aggressive cache busting) -->
-  <link rel="stylesheet" href="css/styles.css?v=20261103_v65">
-  <link rel="stylesheet" href="styles.css?v=20261103_v65">
+  <link rel="stylesheet" href="css/styles.css?v=20261209_v76">
+  <link rel="stylesheet" href="styles.css?v=20261209_v76">
   <script>
     // Bypass intro curtain when embedded in iframe or when ?skipIntro=true / ?embed=true is set
     if (window.self !== window.top || window.location.search.indexOf('skipIntro') !== -1 || window.location.search.indexOf('embed') !== -1) {
@@ -297,6 +297,22 @@
               </svg>
             </button>
           </div>
+
+          <!-- Stop Type Filter Toggle: All Stops / Field Journals / Waypoints -->
+          <div class="wpa-type-filter-bar" role="group" aria-label="Filter stops by type">
+            <button type="button" class="wpa-type-filter-btn active" data-filter="all" aria-pressed="true" title="Show all Field Journals and Waypoints">
+              <span>All Stops</span>
+              <span class="wpa-filter-count" id="filter-count-all">0</span>
+            </button>
+            <button type="button" class="wpa-type-filter-btn" data-filter="field-journal" aria-pressed="false" title="Show numbered Field Journals (1–100) only">
+              <span>Field Journals</span>
+              <span class="wpa-filter-count" id="filter-count-journals">0</span>
+            </button>
+            <button type="button" class="wpa-type-filter-btn" data-filter="waypoint" aria-pressed="false" title="Show unnumbered Waypoints only">
+              <span>Waypoints</span>
+              <span class="wpa-filter-count" id="filter-count-waypoints">0</span>
+            </button>
+          </div>
         </div>
 
         <!-- Postcards Scrollable List -->
@@ -305,8 +321,9 @@
         </div>
 
         <div id="toc-empty-state" style="display:none; padding: 2rem; text-align:center; color: var(--wpa-text-muted);">
-          <p style="font-family: var(--font-display); font-size: 1.2rem;">No Postcards Match Query</p>
-          <p style="font-size: 0.85rem; margin-top: 0.5rem;">Try a different search term or add a new marker.</p>
+          <p id="toc-empty-title" style="font-family: var(--font-display); font-size: 1.2rem;">No Stops Match Filter</p>
+          <p id="toc-empty-subtitle" style="font-size: 0.85rem; margin-top: 0.5rem;">Try a different search term or switch back to All Stops.</p>
+          <button type="button" id="btn-reset-toc-filters" class="wpa-filter-empty-reset" style="display:none;">Show All Stops</button>
         </div>
 
         <!-- Sidebar Footer Tools -->
@@ -389,6 +406,34 @@
               <button id="btn-close-legend" class="wpa-legend-close-btn" aria-label="Close legend">&times;</button>
             </div>
             <div class="wpa-legend-items">
+              <div class="wpa-legend-section-label">ATLAS STOPS</div>
+              <div class="wpa-legend-row">
+                <span class="wpa-legend-pin-swatch" aria-hidden="true">
+                  <span class="swatch-field-journal-pin"><span>#</span></span>
+                </span>
+                <div class="wpa-legend-row-text">
+                  <span>Field Journals</span>
+                  <span class="wpa-legend-row-sub">Numbered 1–100 Editions</span>
+                </div>
+              </div>
+              <div class="wpa-legend-row">
+                <span class="wpa-legend-pin-swatch" aria-hidden="true">
+                  <span class="swatch-waypoint-pin"><span>✦</span></span>
+                </span>
+                <div class="wpa-legend-row-text">
+                  <span>Waypoints</span>
+                  <span class="wpa-legend-row-sub">Unnumbered Companion Stops</span>
+                </div>
+              </div>
+
+              <div class="wpa-legend-filter-bar" role="group" aria-label="Filter map pins by stop type">
+                <button type="button" class="wpa-legend-filter-btn active" data-filter="all" aria-pressed="true">All Stops</button>
+                <button type="button" class="wpa-legend-filter-btn" data-filter="field-journal" aria-pressed="false">Journals</button>
+                <button type="button" class="wpa-legend-filter-btn" data-filter="waypoint" aria-pressed="false">Waypoints</button>
+              </div>
+
+              <div class="wpa-legend-divider" aria-hidden="true"></div>
+              <div class="wpa-legend-section-label">BASEMAP KEY</div>
               <div class="wpa-legend-row">
                 <span class="wpa-legend-swatch swatch-land"></span>
                 <span>Land (Sandstone Cream)</span>
@@ -428,10 +473,29 @@
 
         <form id="form-planned-pin" class="wpa-modal-body">
           <input type="hidden" id="planned-input-id">
+          <input type="hidden" id="planned-input-type" value="field-journal">
+
+          <div class="wpa-form-group">
+            <label class="wpa-form-label">Stop Type</label>
+            <div class="wpa-planned-type-toggle" role="group" aria-label="Select planned stop type">
+              <button type="button" id="btn-planned-type-journal" class="wpa-planned-type-btn active" data-entry-type="field-journal" aria-pressed="true">
+                <span># Field Journal</span>
+              </button>
+              <button type="button" id="btn-planned-type-waypoint" class="wpa-planned-type-btn" data-entry-type="waypoint" aria-pressed="false">
+                <span>✦ Waypoint</span>
+              </button>
+            </div>
+            <span id="planned-type-helper" class="wpa-form-helper-note">Numbered 1–100 full-length Field Journal edition.</span>
+          </div>
+
           <div class="wpa-form-row">
-            <div class="wpa-form-group">
+            <div class="wpa-form-group" id="planned-edition-group">
               <label class="wpa-form-label" for="planned-input-edition">Planned Edition # *</label>
-              <input type="text" id="planned-input-edition" class="wpa-form-input" placeholder="e.g. No. 04" required>
+              <input type="text" id="planned-input-edition" class="wpa-form-input" placeholder="e.g. No. 27" required>
+            </div>
+            <div class="wpa-form-group" id="planned-tracking-group" style="display: none;">
+              <label class="wpa-form-label" for="planned-input-tracking">Tracking Code (Optional)</label>
+              <input type="text" id="planned-input-tracking" class="wpa-form-input" placeholder="e.g. M-26 (internal ref)">
             </div>
             <div class="wpa-form-group">
               <label class="wpa-form-label" for="planned-input-status">Working Status</label>
@@ -648,6 +712,6 @@
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 
   <!-- Application Entry Point (Supports both file:// desktop launch and http:// web servers) -->
-  <script defer src="app.bundle.js?v=20261208_v75"></script>
+  <script defer src="app.bundle.js?v=20261209_v76"></script>
 </body>
 </html>

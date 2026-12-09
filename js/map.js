@@ -4,6 +4,7 @@
  */
 
 import { KENOSHA_BOUNDS, KENOSHA_PARKS_GEOJSON, KENOSHA_BOUNDING_LINES } from './kenosha-geo.js';
+import { isWaypointEntry, getEntryDisplayBadge, getEntryImageUrl, WAYPOINT_PLACEHOLDER_IMAGE } from './data.js';
 
 export const THEME_PROVIDERS = {
   'warm-wpa': {
@@ -176,12 +177,13 @@ class KenoshaMap {
 
     markers.forEach((markerData) => {
       const customIcon = this.createCustomMarkerIcon(markerData);
+      const badgeLabel = getEntryDisplayBadge(markerData);
 
       const marker = L.marker([markerData.lat, markerData.lng], {
         icon: customIcon,
         title: markerData.title,
         riseOnHover: true,
-        alt: `${markerData.edition}: ${markerData.title}`
+        alt: `${badgeLabel}: ${markerData.title}`
       });
 
       const popupContent = this.createPostcardPopupHTML(markerData);
@@ -245,12 +247,35 @@ class KenoshaMap {
   }
 
   createCustomMarkerIcon(markerData) {
+    if (isWaypointEntry(markerData)) {
+      const iconHtml = `
+        <div class="wpa-pin-wrapper wpa-pin-waypoint" data-id="${markerData.id}" data-type="waypoint">
+          <div class="wpa-waypoint-diamond">
+            <div class="wpa-waypoint-inner" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor">
+                <polygon points="12,1.5 14.9,9.1 22.5,12 14.9,14.9 12,22.5 9.1,14.9 1.5,12 9.1,9.1"/>
+              </svg>
+            </div>
+          </div>
+          <div class="wpa-waypoint-shadow"></div>
+        </div>
+      `;
+
+      return L.divIcon({
+        html: iconHtml,
+        className: 'wpa-custom-pin-container wpa-waypoint-pin-container',
+        iconSize: [34, 40],
+        iconAnchor: [17, 36],
+        popupAnchor: [0, -34]
+      });
+    }
+
     const edition = markerData.edition || 'No. 00';
     const digits = edition.replace(/\D/g, '');
     const numOnly = digits !== '' ? digits : '00';
 
     const iconHtml = `
-      <div class="wpa-pin-wrapper" data-id="${markerData.id}">
+      <div class="wpa-pin-wrapper" data-id="${markerData.id}" data-type="field-journal">
         <div class="wpa-pin-head">
           <div class="wpa-pin-inner">
             <span class="wpa-pin-no">#</span>
@@ -280,22 +305,26 @@ class KenoshaMap {
   }
 
   createPostcardPopupHTML(data) {
-    const edition = data.edition || 'No. 01';
+    const isWaypoint = isWaypointEntry(data);
+    const edition = getEntryDisplayBadge(data);
     const title = data.title || 'Untitled Kenosha Postcard';
     const address = data.address || 'Kenosha, WI';
-    const summary = data.summary || '';
-    const link = data.link || '#';
+    const rawLink = (data.link || '').trim();
+    const hasLink = Boolean(rawLink && rawLink !== '#' && !rawLink.startsWith('javascript'));
+    const imageUrl = getEntryImageUrl(data);
     const isCurator = Boolean(window.__greetingsApp?.isCuratorMode);
+    const fallbackSrc = isWaypoint ? WAYPOINT_PLACEHOLDER_IMAGE : './assets/Todd Burleson - 00.jpeg';
+    const kickerText = isWaypoint ? 'KENOSHA WAYPOINT' : 'WPA POSTCARD SERIES';
 
     return `
-      <article class="wpa-postcard" role="region" aria-label="Postcard: ${title}">
+      <article class="wpa-postcard ${isWaypoint ? 'wpa-postcard-waypoint' : ''}" role="region" aria-label="Postcard: ${title}">
         <!-- Airmail decorative edge -->
         <div class="wpa-postcard-airmail-border" aria-hidden="true"></div>
         
         <div class="wpa-postcard-header">
           <div class="wpa-postcard-brand">
-            <span class="wpa-postmark-kicker">WPA POSTCARD SERIES</span>
-            <span class="wpa-edition-badge">${edition}</span>
+            <span class="wpa-postmark-kicker">${kickerText}</span>
+            <span class="wpa-edition-badge ${isWaypoint ? 'wpa-edition-badge-waypoint' : ''}">${isWaypoint ? '✦ WAYPOINT' : edition}</span>
           </div>
           <div class="wpa-stamp-box" aria-hidden="true">
             <div class="wpa-stamp-inner">
@@ -314,16 +343,16 @@ class KenoshaMap {
                   </textPath>
                 </text>
                 <text x="50" y="54" font-size="7" font-weight="bold" text-anchor="middle">POSTMARK</text>
-                <text x="50" y="64" font-size="6" text-anchor="middle">HISTORIC</text>
+                <text x="50" y="64" font-size="6" text-anchor="middle">${isWaypoint ? 'WAYPOINT' : 'HISTORIC'}</text>
               </svg>
             </div>
           </div>
         </div>
 
         <div class="wpa-postcard-content">
-          ${data.imageUrl ? `
+          ${imageUrl ? `
             <div class="wpa-postcard-photo-frame wpa-lightbox-trigger" data-id="${data.id}" title="Click to view full screen postcard & flip back" role="button" tabindex="0">
-              <img src="${data.imageUrl}" onerror="this.onerror=null;this.src=this.src.includes('assets/')?this.src.replace('assets/',''):'./assets/'+this.src.split('/').pop();" alt="${title}" class="wpa-postcard-img" loading="lazy" />
+              <img src="${imageUrl}" onerror="if(!this.dataset.triedFallback){this.dataset.triedFallback='1';this.src='${fallbackSrc}';}else{this.onerror=null;}" alt="${title}" class="wpa-postcard-img" loading="lazy" />
               <div class="wpa-postcard-photo-badge" aria-hidden="true">
                 <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
                 <span>Enlarge &amp; Flip ⟲</span>
@@ -358,13 +387,19 @@ class KenoshaMap {
         </div>
 
         <div class="wpa-postcard-footer">
-          <a href="${link}" target="_blank" rel="noopener noreferrer" class="wpa-btn-readmore" id="postcard-link-${data.id}" title="Read story on Substack (Opens in new tab)">
-            <span>Read on Substack</span>
-            <svg class="wpa-arrow-icon" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <line x1="7" y1="17" x2="17" y2="7"></line>
-              <polyline points="7 7 17 7 17 17"></polyline>
-            </svg>
-          </a>
+          ${hasLink ? `
+            <a href="${rawLink}" target="_blank" rel="noopener noreferrer" class="wpa-btn-readmore ${isWaypoint ? 'wpa-btn-readmore-waypoint' : ''}" id="postcard-link-${data.id}" title="Read story on Substack (Opens in new tab)">
+              <span>Read on Substack</span>
+              <svg class="wpa-arrow-icon" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="7" y1="17" x2="17" y2="7"></line>
+                <polyline points="7 7 17 7 17 17"></polyline>
+              </svg>
+            </a>
+          ` : `
+            <button type="button" class="wpa-btn-readmore wpa-btn-readmore-waypoint wpa-lightbox-trigger" data-id="${data.id}" title="Open postcard and read Curator Field Notes">
+              <span>Inspect Postcard &amp; Notes ⟲</span>
+            </button>
+          `}
           ${isCurator ? `
             <div class="wpa-postcard-curator-row">
               <button type="button" class="wpa-btn-repick-live-marker" data-id="${data.id}" data-edition="${edition}" data-title="${title}" title="Repick pin location on the map">
@@ -395,12 +430,14 @@ class KenoshaMap {
 
     plannedList.forEach((item) => {
       const customIcon = this.createPlannedMarkerIcon(item);
+      const isWp = isWaypointEntry(item);
+      const draftBadge = isWp ? 'Waypoint Draft' : (item.plannedEdition || 'Draft');
 
       const marker = L.marker([item.lat, item.lng], {
         icon: customIcon,
-        title: `Curator Draft: ${item.title}`,
+        title: `Curator ${isWp ? 'Waypoint' : 'Draft'}: ${item.title}`,
         riseOnHover: true,
-        alt: `${item.plannedEdition || 'Draft'}: ${item.title}`
+        alt: `${draftBadge}: ${item.title}`
       });
 
       const popupContent = this.createFieldNotePopupHTML(item);
@@ -462,12 +499,35 @@ class KenoshaMap {
   }
 
   createPlannedMarkerIcon(item) {
+    if (isWaypointEntry(item)) {
+      const iconHtml = `
+        <div class="wpa-pin-planned wpa-pin-planned-waypoint" data-id="${item.id}" data-type="waypoint" title="Curator Planned Waypoint: ${item.title}">
+          <div class="wpa-waypoint-diamond">
+            <div class="wpa-waypoint-inner" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
+                <polygon points="12,1.5 14.9,9.1 22.5,12 14.9,14.9 12,22.5 9.1,14.9 1.5,12 9.1,9.1"/>
+              </svg>
+            </div>
+          </div>
+          <div class="wpa-waypoint-shadow"></div>
+        </div>
+      `;
+
+      return L.divIcon({
+        html: iconHtml,
+        className: 'wpa-planned-pin-container wpa-waypoint-pin-container',
+        iconSize: [34, 40],
+        iconAnchor: [17, 36],
+        popupAnchor: [0, -34]
+      });
+    }
+
     const edition = item.plannedEdition || 'Draft';
     const digits = edition.replace(/\D/g, '');
     const numOnly = digits !== '' ? digits : '??';
 
     const iconHtml = `
-      <div class="wpa-pin-planned" data-id="${item.id}" title="Curator Planned Pin: ${item.title}">
+      <div class="wpa-pin-planned" data-id="${item.id}" data-type="field-journal" title="Curator Planned Pin: ${item.title}">
         <div class="wpa-pin-head">
           <div class="wpa-pin-inner">
             <span class="wpa-pin-no">#</span>
@@ -489,29 +549,32 @@ class KenoshaMap {
   }
 
   createFieldNotePopupHTML(item) {
-    const title = item.title || 'Upcoming Postcard Landmark';
+    const isWaypoint = isWaypointEntry(item);
+    const title = item.title || (isWaypoint ? 'Upcoming Waypoint Stop' : 'Upcoming Postcard Landmark');
     const address = item.address || 'Kenosha, WI';
-    const edition = item.plannedEdition || 'Planned';
+    const edition = isWaypoint ? 'WAYPOINT' : (item.plannedEdition || 'Planned');
+    const trackingCode = (item.trackingCode || '').trim();
     const status = item.status || 'In Research';
     const notes = item.notes || 'No curatorial field notes recorded yet.';
-    const imageUrl = item.imageUrl || '';
+    const imageUrl = getEntryImageUrl(item);
+    const fallbackSrc = isWaypoint ? WAYPOINT_PLACEHOLDER_IMAGE : './assets/Todd Burleson - 00.jpeg';
     const statusLower = status.toLowerCase();
     const statusClass = statusLower.includes('art')
       ? 'status-art'
-      : statusLower.includes('writ')
+      : statusLower.includes('writ') || statusLower.includes('draft')
         ? 'status-writing'
         : 'status-researching';
 
     return `
-      <div class="wpa-field-note-card" role="region" aria-label="Curator Note: ${title}">
+      <div class="wpa-field-note-card ${isWaypoint ? 'wpa-field-note-waypoint' : ''}" role="region" aria-label="Curator Note: ${title}">
         ${imageUrl ? `
           <div class="wpa-postcard-photo-frame wpa-lightbox-trigger" data-id="${item.id}" title="Click to view full screen postcard & flip back" style="margin-bottom: 0.65rem; border-radius: var(--radius-sm); overflow: hidden; border: 2px solid var(--wpa-charcoal-road);">
-            <img src="${imageUrl}" onerror="this.onerror=null;this.src=this.src.includes('assets/')?this.src.replace('assets/',''):'./assets/'+this.src.split('/').pop();" alt="${title}" class="wpa-postcard-img" loading="lazy" style="width: 100%; height: auto; max-height: 160px; object-fit: contain; display: block;" />
+            <img src="${imageUrl}" onerror="if(!this.dataset.triedFallback){this.dataset.triedFallback='1';this.src='${fallbackSrc}';}else{this.onerror=null;}" alt="${title}" class="wpa-postcard-img" loading="lazy" style="width: 100%; height: auto; max-height: 160px; object-fit: contain; display: block;" />
           </div>
         ` : ''}
 
         <div class="wpa-field-note-header">
-          <span class="wpa-field-note-badge">📝 CURATOR NOTE • ${edition}</span>
+          <span class="wpa-field-note-badge">${isWaypoint ? '✦ WAYPOINT DRAFT' : `📝 CURATOR NOTE • ${edition}`}</span>
           <span class="wpa-status-pill ${statusClass}">${status}</span>
         </div>
 
@@ -530,7 +593,7 @@ class KenoshaMap {
         </div>
 
         <div class="wpa-field-note-footer">
-          <span class="wpa-field-note-target">TARGET: ${edition}</span>
+          <span class="wpa-field-note-target">${isWaypoint ? (trackingCode ? `WAYPOINT • REF ${trackingCode}` : 'WAYPOINT (UNNUMBERED)') : `TARGET: ${edition}`}</span>
           <span class="wpa-field-note-coords-box" title="Survey Grid Coordinates">
             <svg viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12" cy="12" r="9"/>

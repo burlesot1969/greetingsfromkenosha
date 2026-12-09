@@ -1,14 +1,77 @@
 /**
- * Greetings From Kenosha - Postcard Editions Data Store
- * Default Postcards: No. 00, No. 01, No. 02, No. 03, No. 04, No. 05, No. 06, No. 07, No. 08, No. 09, No. 10, No. 11, No. 12, No. 13, No. 14, No. 15, No. 16, No. 17, No. 18, No. 19, No. 20, No. 21, No. 22, No. 23, No. 24, No. 25, No. 26
+ * Greetings From Kenosha - Postcard Editions & Waypoints Data Store
+ * Default Field Journals: No. 00–No. 26 (type: 'field-journal')
+ * Companion Waypoints: Unnumbered stops (type: 'waypoint', optional trackingCode metadata)
  */
 
 const STORAGE_KEY = 'greetings_from_kenosha_markers_v9';
 
-// Pre-populated default collection of Postcards
+export const ENTRY_TYPES = {
+  FIELD_JOURNAL: 'field-journal',
+  WAYPOINT: 'waypoint'
+};
+
+export const WAYPOINT_PLACEHOLDER_IMAGE = './assets/waypoint-placeholder.svg';
+
+export function normalizeEntryType(itemOrType) {
+  const raw = typeof itemOrType === 'string' ? itemOrType : itemOrType?.type;
+  if (typeof raw === 'string' && raw.trim().toLowerCase() === ENTRY_TYPES.WAYPOINT) {
+    return ENTRY_TYPES.WAYPOINT;
+  }
+  return ENTRY_TYPES.FIELD_JOURNAL;
+}
+
+export function isWaypointEntry(item) {
+  return normalizeEntryType(item) === ENTRY_TYPES.WAYPOINT;
+}
+
+export function getEntryDisplayBadge(item) {
+  if (isWaypointEntry(item)) {
+    return 'WAYPOINT';
+  }
+  return item?.edition || item?.plannedEdition || 'No. 00';
+}
+
+export function getEntryImageUrl(item) {
+  const raw = (item?.imageUrl || '').trim();
+  if (raw) return raw;
+  if (isWaypointEntry(item)) return WAYPOINT_PLACEHOLDER_IMAGE;
+  return '';
+}
+
+function normalizeMarkerRecord(item, isPlanned = false) {
+  if (!item || typeof item !== 'object') return item;
+  const type = normalizeEntryType(item);
+  const trackingCode = typeof item.trackingCode === 'string' ? item.trackingCode.trim() : '';
+
+  if (type === ENTRY_TYPES.WAYPOINT) {
+    return {
+      ...item,
+      type: ENTRY_TYPES.WAYPOINT,
+      edition: '',
+      editionNum: null,
+      ...(isPlanned ? { plannedEdition: '' } : {}),
+      ...(trackingCode ? { trackingCode } : { trackingCode: '' }),
+      imageUrl: (item.imageUrl || '').trim(),
+      lat: parseFloat(item.lat),
+      lng: parseFloat(item.lng)
+    };
+  }
+
+  return {
+    ...item,
+    type: ENTRY_TYPES.FIELD_JOURNAL,
+    ...(trackingCode ? { trackingCode } : {}),
+    lat: parseFloat(item.lat),
+    lng: parseFloat(item.lng)
+  };
+}
+
+// Pre-populated default collection of Postcards (Field Journals & Waypoints)
 export const DEFAULT_MARKERS = [
   {
     id: 'kenosha-00',
+    type: 'field-journal',
     title: 'Greetings from Kenosha Mural',
     address: '5500 Sixth Ave, Kenosha, WI',
     lat: 42.5858139,
@@ -26,6 +89,7 @@ export const DEFAULT_MARKERS = [
   },
   {
     id: 'kenosha-01',
+    type: 'field-journal',
     title: 'Dinosaur Discovery Museum',
     address: '5608 10th Avenue, Kenosha, WI',
     lat: 42.5839345,
@@ -43,6 +107,7 @@ export const DEFAULT_MARKERS = [
   },
   {
     id: 'kenosha-02',
+    type: 'field-journal',
     title: "Anna's on the Lake",
     address: '5159 6th Avenue, Kenosha, WI',
     lat: 42.5883908,
@@ -60,6 +125,7 @@ export const DEFAULT_MARKERS = [
   },
   {
     id: 'kenosha-03',
+    type: 'field-journal',
     title: 'Weiskopf-Mica Block (Olafson & Porter Vintage Goods)',
     address: '5000 7th Ave Kenosha WI 53140',
     lat: 42.5906507,
@@ -77,6 +143,7 @@ export const DEFAULT_MARKERS = [
   },
   {
     id: 'kenosha-04',
+    type: 'field-journal',
     title: 'US Coast Guard Station Kenosha',
     address: '5036 4th Ave, Kenosha, WI 53140',
     lat: 42.5901200,
@@ -94,6 +161,7 @@ export const DEFAULT_MARKERS = [
   },
   {
     id: 'kenosha-05',
+    type: 'field-journal',
     title: 'Southport Lighthouse',
     address: '5117 4th Ave, Kenosha, WI 53140',
     lat: 42.5894400,
@@ -111,6 +179,7 @@ export const DEFAULT_MARKERS = [
   },
   {
     id: 'kenosha-06',
+    type: 'field-journal',
     title: 'Kenosha History Center',
     address: '220 51st Place, Kenosha, WI 53140',
     lat: 42.5889940,
@@ -128,6 +197,7 @@ export const DEFAULT_MARKERS = [
   },
   {
     id: 'kenosha-07',
+    type: 'field-journal',
     title: 'Kenosha North Pier Lighthouse',
     address: 'North Pier, Simmons Island Park, Kenosha, WI 53140',
     lat: 42.5888000,
@@ -145,6 +215,7 @@ export const DEFAULT_MARKERS = [
   },
   {
     id: 'kenosha-08',
+    type: 'field-journal',
     title: 'Simmons Island Beach House',
     address: '5001 Simmons Island Rd, Kenosha, WI 53140',
     lat: 42.5909800,
@@ -162,6 +233,7 @@ export const DEFAULT_MARKERS = [
   },
   {
     id: 'kenosha-09',
+    type: 'field-journal',
     title: 'Pennoyer Park Bandshell',
     address: '3601 7th Ave (Kennedy Dr), Kenosha, WI 53140',
     lat: 42.6059400,
@@ -179,6 +251,7 @@ export const DEFAULT_MARKERS = [
   },
   {
     id: 'kenosha-10',
+    type: 'field-journal',
     title: 'St. Elizabeth Catholic Church',
     address: '719 49th Street, Kenosha, WI 53140',
     lat: 42.5918500,
@@ -196,6 +269,7 @@ export const DEFAULT_MARKERS = [
   },
   {
     id: 'kenosha-11',
+    type: 'field-journal',
     title: 'Joseph McCarthy Transportation Center (54th Street Carhouse)',
     address: '724 54th Street, Kenosha, WI 53140',
     lat: 42.5868800,
@@ -213,6 +287,7 @@ export const DEFAULT_MARKERS = [
   },
   {
     id: 'kenosha-12',
+    type: 'field-journal',
     title: 'Kenosha Metra Station',
     address: '5414 13th Avenue, Kenosha, WI 53140',
     lat: 42.5859000,
@@ -230,6 +305,7 @@ export const DEFAULT_MARKERS = [
   },
   {
     id: 'kenosha-13',
+    type: 'field-journal',
     title: 'The Maple House',
     address: '1213 55th Street, Kenosha, WI 53140',
     lat: 42.5850100,
@@ -247,6 +323,7 @@ export const DEFAULT_MARKERS = [
   },
   {
     id: 'kenosha-14',
+    type: 'field-journal',
     title: 'The Winberg Building',
     address: '1109-1111 55th Street, Kenosha, WI 53140',
     lat: 42.5850200,
@@ -264,6 +341,7 @@ export const DEFAULT_MARKERS = [
   },
   {
     id: 'kenosha-15',
+    type: 'field-journal',
     title: 'The Cast Iron Front Building',
     address: '1100-1106 55th Street, Kenosha, WI 53140',
     lat: 42.5852700,
@@ -281,6 +359,7 @@ export const DEFAULT_MARKERS = [
   },
   {
     id: 'kenosha-16',
+    type: 'field-journal',
     title: 'The Old Moose Lodge',
     address: '1010 56th Street, Kenosha, WI 53140',
     lat: 42.5845396,
@@ -298,6 +377,7 @@ export const DEFAULT_MARKERS = [
   },
   {
     id: 'kenosha-17',
+    type: 'field-journal',
     title: 'Kenosha County Courthouse',
     address: '912 56th Street, Kenosha, WI 53140',
     lat: 42.5849079,
@@ -315,6 +395,7 @@ export const DEFAULT_MARKERS = [
   },
   {
     id: 'kenosha-18',
+    type: 'field-journal',
     title: 'Reuther Central High School',
     address: '913 57th Street, Kenosha, WI 53140',
     lat: 42.5832719,
@@ -332,6 +413,7 @@ export const DEFAULT_MARKERS = [
   },
   {
     id: 'kenosha-19',
+    type: 'field-journal',
     title: 'The 1933 Post Office',
     address: '5605 Sheridan Road, Kenosha, WI 53140',
     lat: 42.5841181,
@@ -349,6 +431,7 @@ export const DEFAULT_MARKERS = [
   },
   {
     id: 'kenosha-20',
+    type: 'field-journal',
     title: 'The Stella Hotel & Ballroom (Kenosha Elks Club)',
     address: '5706 8th Avenue, Kenosha, WI 53140',
     lat: 42.5834723,
@@ -366,6 +449,7 @@ export const DEFAULT_MARKERS = [
   },
   {
     id: 'kenosha-21',
+    type: 'field-journal',
     title: 'Henry M. Simmons Memorial Church (Bradford Community Church UU)',
     address: '5810 8th Avenue, Kenosha, WI 53140',
     lat: 42.5824711,
@@ -383,6 +467,7 @@ export const DEFAULT_MARKERS = [
   },
   {
     id: 'kenosha-22',
+    type: 'field-journal',
     title: 'St. James the Apostle Catholic Church',
     address: '5821 10th Avenue, Kenosha, WI 53140',
     lat: 42.5824609,
@@ -400,6 +485,7 @@ export const DEFAULT_MARKERS = [
   },
   {
     id: 'kenosha-23',
+    type: 'field-journal',
     title: 'The Apis Hotel & Restaurant (Isermann Building)',
     address: '614 56th Street, Kenosha, WI 53140',
     lat: 42.5852200,
@@ -417,6 +503,7 @@ export const DEFAULT_MARKERS = [
   },
   {
     id: 'kenosha-24',
+    type: 'field-journal',
     title: 'Rhode Center for the Arts (Gateway Theatre)',
     address: '514 56th Street, Kenosha, WI 53140',
     lat: 42.5853500,
@@ -434,6 +521,7 @@ export const DEFAULT_MARKERS = [
   },
   {
     id: 'kenosha-25',
+    type: 'field-journal',
     title: 'Kenosha Alano Club (Former VFW Club #1865)',
     address: '630 56th Street, Kenosha, WI 53140',
     lat: 42.5851753,
@@ -451,6 +539,7 @@ export const DEFAULT_MARKERS = [
   },
   {
     id: 'kenosha-26',
+    type: 'field-journal',
     title: 'Former Kenosha Eagles Club / Marina Shores',
     address: '302 58th Street, Kenosha, WI 53140',
     lat: 42.5839180,
@@ -470,9 +559,9 @@ export const DEFAULT_MARKERS = [
 
 class MarkerStore {
   constructor() {
-    this.markers = [...DEFAULT_MARKERS];
+    this.markers = DEFAULT_MARKERS.map(m => normalizeMarkerRecord(m, false));
     // Immediately load locally saved planned pins from localStorage
-    this.plannedMarkers = this.loadLocalPlanned();
+    this.plannedMarkers = this.loadLocalPlanned().map(m => normalizeMarkerRecord(m, true));
     this.listeners = [];
     try {
       localStorage.removeItem('wpa_custom_live_coordinates');
@@ -495,41 +584,48 @@ class MarkerStore {
 
   setPlannedMarkers(list) {
     const deletedIds = this.loadDeletedPlannedIds();
-    const localStored = this.loadLocalPlanned();
+    const localStored = this.loadLocalPlanned().map(m => normalizeMarkerRecord(m, true));
     const localMap = new Map(localStored.map(item => [item.id, item]));
     
-    // Published IDs / Editions to prevent duplicate draft pins if a planned marker is now published
-    const publishedEditions = new Set(this.markers.map(m => (m.edition || '').toLowerCase().replace(/\s+/g, '')));
+    // Published IDs / numbered Field Journal editions to prevent duplicate draft pins if published
+    const publishedEditions = new Set(
+      this.markers
+        .filter(m => !isWaypointEntry(m))
+        .map(m => (m.edition || '').toLowerCase().replace(/\s+/g, ''))
+        .filter(Boolean)
+    );
     const publishedIds = new Set(this.markers.map(m => m.id));
 
     const combined = [];
     const seenIds = new Set();
 
-    if (Array.isArray(list)) {
-      for (const item of list) {
-        const itemEditionClean = (item.plannedEdition || item.edition || '').toLowerCase().replace(/\s+/g, '');
-        const isAlreadyPublished = (itemEditionClean && publishedEditions.has(itemEditionClean)) || publishedIds.has(item.id);
+    const isItemAlreadyPublished = (item) => {
+      if (publishedIds.has(item.id)) return true;
+      if (isWaypointEntry(item)) return false;
+      const itemEditionClean = (item.plannedEdition || item.edition || '').toLowerCase().replace(/\s+/g, '');
+      return Boolean(itemEditionClean && publishedEditions.has(itemEditionClean));
+    };
 
-        if (!deletedIds.has(item.id) && !isAlreadyPublished) {
+    if (Array.isArray(list)) {
+      for (const rawItem of list) {
+        const item = normalizeMarkerRecord(rawItem, true);
+        if (!deletedIds.has(item.id) && !isItemAlreadyPublished(item)) {
           const localItem = localMap.get(item.id) || {};
-          const toUse = {
+          const merged = normalizeMarkerRecord({
             ...localItem,
             ...item,
             imageUrl: item.imageUrl || localItem.imageUrl || '',
             lat: parseFloat(localItem.lat ?? item.lat),
             lng: parseFloat(localItem.lng ?? item.lng)
-          };
-          combined.push(toUse);
-          seenIds.add(item.id);
+          }, true);
+          combined.push(merged);
+          seenIds.add(merged.id);
         }
       }
     }
 
     for (const item of localStored) {
-      const itemEditionClean = (item.plannedEdition || item.edition || '').toLowerCase().replace(/\s+/g, '');
-      const isAlreadyPublished = (itemEditionClean && publishedEditions.has(itemEditionClean)) || publishedIds.has(item.id);
-
-      if (!seenIds.has(item.id) && !deletedIds.has(item.id) && !isAlreadyPublished) {
+      if (!seenIds.has(item.id) && !deletedIds.has(item.id) && !isItemAlreadyPublished(item)) {
         combined.push(item);
         seenIds.add(item.id);
       }
@@ -567,19 +663,19 @@ class MarkerStore {
       return { success: false, error: 'Data must be an array of markers.' };
     }
 
-    const current = this.loadLocalPlanned();
+    const current = this.loadLocalPlanned().map(m => normalizeMarkerRecord(m, true));
     const map = new Map(current.map(m => [m.id, m]));
     let importedCount = 0;
 
     list.forEach(m => {
       if (m && (m.id || m.title)) {
         const id = m.id || `plan-${Date.now()}-${Math.random().toString(36).substr(2, 4)}`;
-        map.set(id, {
+        map.set(id, normalizeMarkerRecord({
           ...m,
           id,
           lat: parseFloat(m.lat),
           lng: parseFloat(m.lng)
-        });
+        }, true));
         importedCount++;
       }
     });
@@ -591,16 +687,19 @@ class MarkerStore {
   }
 
   addPlannedMarker(plannedData) {
-    const id = plannedData.id || `plan-${Date.now()}`;
-    const newPlanned = {
+    const type = normalizeEntryType(plannedData);
+    const id = plannedData.id || `${type === ENTRY_TYPES.WAYPOINT ? 'plan-wp' : 'plan'}-${Date.now()}`;
+    const newPlanned = normalizeMarkerRecord({
       ...plannedData,
       id,
-      plannedEdition: plannedData.plannedEdition || 'Draft',
+      type,
+      plannedEdition: type === ENTRY_TYPES.WAYPOINT ? '' : (plannedData.plannedEdition || 'Draft'),
+      trackingCode: (plannedData.trackingCode || '').trim(),
       status: plannedData.status || 'Researching',
       lat: parseFloat(plannedData.lat),
       lng: parseFloat(plannedData.lng),
       dateAdded: new Date().toISOString()
-    };
+    }, true);
 
     this.plannedMarkers.push(newPlanned);
     this.saveLocalPlanned();
@@ -611,12 +710,17 @@ class MarkerStore {
   updatePlannedMarker(id, updatedData) {
     const idx = this.plannedMarkers.findIndex(m => m.id === id);
     if (idx !== -1) {
-      this.plannedMarkers[idx] = {
-        ...this.plannedMarkers[idx],
+      const existing = this.plannedMarkers[idx];
+      const type = normalizeEntryType(updatedData.type ?? existing.type);
+      this.plannedMarkers[idx] = normalizeMarkerRecord({
+        ...existing,
         ...updatedData,
-        lat: parseFloat(updatedData.lat ?? this.plannedMarkers[idx].lat),
-        lng: parseFloat(updatedData.lng ?? this.plannedMarkers[idx].lng)
-      };
+        type,
+        plannedEdition: type === ENTRY_TYPES.WAYPOINT ? '' : (updatedData.plannedEdition ?? existing.plannedEdition ?? 'Draft'),
+        trackingCode: updatedData.trackingCode !== undefined ? String(updatedData.trackingCode).trim() : (existing.trackingCode || ''),
+        lat: parseFloat(updatedData.lat ?? existing.lat),
+        lng: parseFloat(updatedData.lng ?? existing.lng)
+      }, true);
       this.saveLocalPlanned();
       this.notify();
       return this.plannedMarkers[idx];
@@ -683,25 +787,64 @@ class MarkerStore {
     } catch (e) {}
   }
 
-  getAll(includePlanned = false) {
-    const list = includePlanned ? [...this.markers, ...this.plannedMarkers] : [...this.markers];
-    return list.sort((a, b) => {
-      const numA = typeof a.editionNum === 'number' ? a.editionNum : 999;
-      const numB = typeof b.editionNum === 'number' ? b.editionNum : 999;
-      return numA - numB;
+  _filterByType(list, typeFilter = 'all') {
+    if (!typeFilter || typeFilter === 'all') return list;
+    const normalizedFilter = normalizeEntryType(typeFilter);
+    return list.filter(m => normalizeEntryType(m) === normalizedFilter);
+  }
+
+  _sortMarkers(list) {
+    return [...list].sort((a, b) => {
+      const aIsWp = isWaypointEntry(a);
+      const bIsWp = isWaypointEntry(b);
+      if (aIsWp !== bIsWp) {
+        return aIsWp ? 1 : -1;
+      }
+      if (!aIsWp && !bIsWp) {
+        const numA = typeof a.editionNum === 'number' ? a.editionNum : 999;
+        const numB = typeof b.editionNum === 'number' ? b.editionNum : 999;
+        if (numA !== numB) return numA - numB;
+      }
+      const dateA = a.dateAdded ? Date.parse(a.dateAdded) : 0;
+      const dateB = b.dateAdded ? Date.parse(b.dateAdded) : 0;
+      if (dateA !== dateB) return dateA - dateB;
+      return (a.title || '').localeCompare(b.title || '');
     });
   }
 
-  getPublished() {
-    return [...this.markers].sort((a, b) => (a.editionNum ?? 999) - (b.editionNum ?? 999));
+  getAll(includePlanned = false, typeFilter = 'all') {
+    const list = includePlanned ? [...this.markers, ...this.plannedMarkers] : [...this.markers];
+    return this._sortMarkers(this._filterByType(list, typeFilter));
   }
 
-  getDefault() {
-    return this.getPublished();
+  getPublished(typeFilter = 'all') {
+    return this._sortMarkers(this._filterByType(this.markers, typeFilter));
   }
 
-  getPlanned() {
-    return [...this.plannedMarkers];
+  getDefault(typeFilter = 'all') {
+    return this.getPublished(typeFilter);
+  }
+
+  getPlanned(typeFilter = 'all') {
+    return this._filterByType([...this.plannedMarkers], typeFilter);
+  }
+
+  getCounts(includePlanned = false) {
+    const list = includePlanned ? [...this.markers, ...this.plannedMarkers] : [...this.markers];
+    let fieldJournals = 0;
+    let waypoints = 0;
+    list.forEach(m => {
+      if (isWaypointEntry(m)) {
+        waypoints++;
+      } else {
+        fieldJournals++;
+      }
+    });
+    return {
+      all: list.length,
+      fieldJournals,
+      waypoints
+    };
   }
 
   getById(id) {

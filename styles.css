@@ -5252,3 +5252,424 @@ html, body {
 }
 
 
+
+/* =========================================================================
+   WAYPOINTS, STOP TYPE FILTERS & ENHANCED WPA ATLAS LEGEND
+   ========================================================================= */
+
+/* Compact Diamond / Compass-Style Waypoint Pin (Muted Lake Michigan Teal) */
+.wpa-pin-waypoint {
+  width: 34px;
+  height: 40px;
+}
+
+.wpa-waypoint-diamond {
+  width: 26px;
+  height: 26px;
+  border-radius: 5px;
+  transform: rotate(45deg);
+  background: var(--wpa-teal-water);
+  border: 2.5px solid var(--wpa-charcoal-road);
+  box-shadow: 2px 2px 6px rgba(0, 0, 0, 0.32), inset 0 0 0 1.5px rgba(251, 248, 241, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+.wpa-waypoint-inner {
+  transform: rotate(-45deg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--wpa-cream-paper);
+  line-height: 1;
+}
+
+.wpa-waypoint-shadow {
+  position: absolute;
+  bottom: 0;
+  left: 10px;
+  width: 14px;
+  height: 5px;
+  background: rgba(0, 0, 0, 0.32);
+  border-radius: 50%;
+  filter: blur(1px);
+}
+
+.wpa-pin-waypoint:hover .wpa-waypoint-diamond {
+  background: var(--wpa-teal-light);
+  box-shadow: 0 0 0 3px rgba(65, 130, 139, 0.42), 2px 4px 10px rgba(0, 0, 0, 0.42);
+}
+
+.wpa-pin-waypoint.active-pin .wpa-waypoint-diamond {
+  background: var(--wpa-ochre-gold);
+  border-color: var(--wpa-ink-navy);
+  box-shadow: 0 0 0 4px rgba(220, 161, 52, 0.55), 0 0 14px rgba(43, 104, 112, 0.75), 2px 4px 8px rgba(0, 0, 0, 0.4);
+}
+
+.wpa-pin-waypoint.active-pin .wpa-waypoint-inner {
+  color: var(--wpa-ink-navy);
+}
+
+.wpa-pin-pulse-halo.wpa-pin-waypoint .wpa-waypoint-diamond {
+  box-shadow: 0 0 0 4px rgba(43, 104, 112, 0.55), 0 0 14px rgba(220, 161, 52, 0.65);
+}
+
+/* Planned Waypoint Draft Pin (Blueprint Navy Diamond with Dashed Ochre Border) */
+.wpa-pin-planned-waypoint {
+  width: 34px;
+  height: 40px;
+}
+
+.wpa-pin-planned-waypoint .wpa-waypoint-diamond {
+  background: #24415C;
+  border: 2px dashed var(--wpa-ochre-gold);
+  box-shadow: 2px 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+.wpa-pin-planned-waypoint .wpa-waypoint-inner {
+  color: var(--wpa-ochre-gold);
+}
+
+.wpa-pin-planned-waypoint.wpa-pin-pulse-halo .wpa-waypoint-diamond {
+  box-shadow: 0 0 0 4px rgba(220, 161, 52, 0.5), 0 0 14px rgba(36, 65, 92, 0.75);
+}
+
+/* Postcard Index Stop Type Filter Bar */
+.wpa-type-filter-bar {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.35rem;
+  margin-top: 0.6rem;
+}
+
+.wpa-type-filter-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.28rem;
+  padding: 0.38rem 0.35rem;
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  letter-spacing: 0.5px;
+  background: var(--wpa-cream-paper);
+  color: var(--wpa-charcoal-road);
+  border: 1.5px solid var(--wpa-border-color);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all 0.16s ease;
+  white-space: nowrap;
+}
+
+.wpa-type-filter-btn:hover {
+  border-color: var(--wpa-charcoal-road);
+  background: #FFF;
+  transform: translateY(-1px);
+}
+
+.wpa-type-filter-btn.active {
+  background: var(--wpa-ink-navy);
+  color: var(--wpa-cream-paper);
+  border-color: var(--wpa-charcoal-road);
+  box-shadow: 1.5px 2px 0px var(--wpa-charcoal-road);
+}
+
+.wpa-type-filter-btn[data-filter="field-journal"].active {
+  background: var(--wpa-terracotta);
+  color: #FFF;
+}
+
+.wpa-type-filter-btn[data-filter="waypoint"].active {
+  background: var(--wpa-teal-water);
+  color: #FFF;
+}
+
+.wpa-filter-count {
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 0.05rem 0.32rem;
+  border-radius: 10px;
+  background: rgba(36, 39, 44, 0.1);
+  color: inherit;
+  line-height: 1.25;
+}
+
+.wpa-type-filter-btn.active .wpa-filter-count {
+  background: rgba(255, 255, 255, 0.22);
+  color: #FFF;
+}
+
+.wpa-filter-empty-reset {
+  margin-top: 0.85rem;
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  letter-spacing: 0.6px;
+  padding: 0.4rem 0.85rem;
+  background: var(--wpa-ink-navy);
+  color: var(--wpa-cream-paper);
+  border: 1.5px solid var(--wpa-charcoal-road);
+  border-radius: var(--radius-sm);
+  box-shadow: 2px 2px 0 var(--wpa-charcoal-road);
+  cursor: pointer;
+}
+
+.wpa-filter-empty-reset:hover {
+  background: var(--wpa-teal-water);
+}
+
+/* Enhanced WPA Atlas Legend (Stops + Terrain + Filter Pills) */
+.wpa-map-legend {
+  max-width: 270px;
+}
+
+.wpa-legend-section-label {
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  letter-spacing: 0.9px;
+  color: var(--wpa-text-muted);
+  margin-top: 0.15rem;
+  margin-bottom: 0.15rem;
+}
+
+.wpa-legend-divider {
+  height: 1px;
+  background: var(--wpa-border-color);
+  margin: 0.45rem 0;
+}
+
+.wpa-legend-pin-swatch {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.swatch-field-journal-pin {
+  width: 15px;
+  height: 15px;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  background: var(--wpa-terracotta);
+  border: 1.5px solid var(--wpa-charcoal-road);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.swatch-field-journal-pin span {
+  transform: rotate(45deg);
+  font-family: var(--font-display);
+  font-size: 0.55rem;
+  color: var(--wpa-cream-paper);
+  line-height: 1;
+}
+
+.swatch-waypoint-pin {
+  width: 13px;
+  height: 13px;
+  border-radius: 2.5px;
+  transform: rotate(45deg);
+  background: var(--wpa-teal-water);
+  border: 1.5px solid var(--wpa-charcoal-road);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.swatch-waypoint-pin span {
+  transform: rotate(-45deg);
+  font-size: 0.52rem;
+  color: var(--wpa-cream-paper);
+  line-height: 1;
+}
+
+.wpa-legend-row-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.wpa-legend-row-sub {
+  font-size: 0.67rem;
+  color: var(--wpa-text-muted);
+  font-weight: 400;
+}
+
+.wpa-legend-filter-bar {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.25rem;
+  margin-top: 0.45rem;
+}
+
+.wpa-legend-filter-btn {
+  font-family: var(--font-display);
+  font-size: 0.74rem;
+  letter-spacing: 0.4px;
+  padding: 0.26rem 0.25rem;
+  background: var(--wpa-cream-bg);
+  color: var(--wpa-charcoal-road);
+  border: 1.5px solid var(--wpa-border-color);
+  border-radius: 3px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  text-align: center;
+}
+
+.wpa-legend-filter-btn:hover {
+  border-color: var(--wpa-charcoal-road);
+  background: #FFF;
+}
+
+.wpa-legend-filter-btn.active {
+  background: var(--wpa-ink-navy);
+  color: #FFF;
+  border-color: var(--wpa-charcoal-road);
+}
+
+.wpa-legend-filter-btn[data-filter="field-journal"].active {
+  background: var(--wpa-terracotta);
+}
+
+.wpa-legend-filter-btn[data-filter="waypoint"].active {
+  background: var(--wpa-teal-water);
+}
+
+/* Waypoint Styling in TOC Cards, Map Popups & Lightbox */
+.wpa-toc-card-waypoint {
+  border-left: 3.5px solid var(--wpa-teal-water);
+}
+
+.wpa-toc-card-waypoint.active {
+  border-color: var(--wpa-teal-water);
+  background: linear-gradient(135deg, #F3FAFA 0%, #E7F2F3 100%);
+  box-shadow: 3px 4px 0px var(--wpa-charcoal-road), 0 0 16px rgba(43, 104, 112, 0.22);
+}
+
+.wpa-toc-card-waypoint.active::before {
+  background: var(--wpa-teal-water);
+}
+
+.wpa-toc-card-waypoint.active .wpa-toc-card-title {
+  color: var(--wpa-teal-dark);
+}
+
+.wpa-toc-card-waypoint.active .wpa-toc-thumb-wrap {
+  border-color: var(--wpa-teal-water);
+  box-shadow: 0 0 8px rgba(43, 104, 112, 0.35);
+}
+
+.wpa-toc-card-waypoint.active .wpa-btn-card-map {
+  background: var(--wpa-teal-water);
+}
+
+.wpa-toc-badge-overlay-waypoint {
+  background: var(--wpa-teal-water);
+  letter-spacing: 0.4px;
+}
+
+.wpa-toc-edition-waypoint {
+  color: var(--wpa-teal-dark) !important;
+  background: rgba(43, 104, 112, 0.12);
+  padding: 0.08rem 0.4rem;
+  border-radius: 3px;
+  border: 1px solid rgba(43, 104, 112, 0.3);
+}
+
+.wpa-toc-tracking-tag {
+  font-family: monospace;
+  font-size: 0.68rem;
+  color: var(--wpa-text-muted);
+  background: var(--wpa-cream-bg);
+  padding: 0.06rem 0.32rem;
+  border-radius: 3px;
+  border: 1px solid var(--wpa-border-color);
+}
+
+.wpa-edition-badge-waypoint {
+  color: var(--wpa-teal-water);
+}
+
+.wpa-btn-readmore-waypoint {
+  background: var(--wpa-teal-water);
+}
+
+.wpa-btn-readmore-waypoint:hover {
+  background: var(--wpa-teal-dark);
+}
+
+.wpa-lightbox-edition-waypoint {
+  color: #8FD3DB;
+  letter-spacing: 1px;
+}
+
+.wpa-lightbox-status-waypoint {
+  background: rgba(43, 104, 112, 0.32);
+  border-color: #8FD3DB;
+  color: var(--wpa-cream-paper);
+}
+
+.wpa-postcard-back.is-waypoint .wpa-postcard-back-serial {
+  color: var(--wpa-teal-dark);
+}
+
+/* Planned Pin Modal: Entry Type Segmented Toggle */
+.wpa-planned-type-toggle {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.45rem;
+  margin-bottom: 0.25rem;
+}
+
+.wpa-planned-type-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.5rem 0.6rem;
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  letter-spacing: 0.6px;
+  background: var(--wpa-cream-paper);
+  color: var(--wpa-charcoal-road);
+  border: 2px solid var(--wpa-border-color);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.wpa-planned-type-btn:hover {
+  border-color: #24415C;
+  background: #FFF;
+}
+
+.wpa-planned-type-btn.active[data-entry-type="field-journal"] {
+  background: var(--wpa-terracotta);
+  color: #FFF;
+  border-color: var(--wpa-charcoal-road);
+  box-shadow: 2px 2px 0 var(--wpa-charcoal-road);
+}
+
+.wpa-planned-type-btn.active[data-entry-type="waypoint"] {
+  background: var(--wpa-teal-water);
+  color: #FFF;
+  border-color: var(--wpa-charcoal-road);
+  box-shadow: 2px 2px 0 var(--wpa-charcoal-road);
+}
+
+.wpa-form-helper-note {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--wpa-text-muted);
+  margin-top: 0.2rem;
+  line-height: 1.3;
+}
