@@ -5622,6 +5622,10 @@ html, body {
   color: var(--wpa-teal-dark);
 }
 
+.wpa-postcard-back.is-waypoint .wpa-postcard-back-text {
+  white-space: pre-line;
+}
+
 /* Planned Pin Modal: Entry Type Segmented Toggle */
 .wpa-planned-type-toggle {
   display: grid;

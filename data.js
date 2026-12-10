@@ -1,7 +1,7 @@
 /**
  * Greetings From Kenosha - Postcard Editions & Waypoints Data Store
  * Default Field Journals: No. 00–No. 26 (type: 'field-journal')
- * Companion Waypoints: Unnumbered stops (type: 'waypoint', optional trackingCode metadata)
+ * Companion Waypoints: Unnumbered stops (type: 'waypoint', optional trackingCode metadata) — WP01 (BLAK Coffee Kenosha)
  */
 
 const STORAGE_KEY = 'greetings_from_kenosha_markers_v9';
@@ -554,6 +554,25 @@ export const DEFAULT_MARKERS = [
     tags: ['Former Kenosha Eagles Club', 'Kenosha Eagles Club', 'Marina Shores', 'Kenosha Aerie 1055', 'Fraternal Order of Eagles', 'Joseph Lindl', 'Mediterranean Revival', 'Winter Dance Party', 'Buddy Holly', 'Ritchie Valens', 'The Big Bopper', 'Tony Szikil', 'Golden Gloves', '58th Street', '3rd Avenue', 'Southport Marina', 'Historic Architecture', 'Kenosha History'],
     isDefault: true,
     dateAdded: '2026-12-08T16:15:00Z'
+  },
+  {
+    id: 'waypoint-blak-coffee',
+    type: 'waypoint',
+    trackingCode: 'WP01',
+    title: 'BLAK Coffee Kenosha',
+    address: '5615 7th Avenue, Kenosha, WI 53140',
+    lat: 42.5842833,
+    lng: -87.8194348,
+    edition: '',
+    editionNum: null,
+    imageUrl: './assets/Todd Burleson - WP01.jpeg',
+    summary: 'WAYPOINT: BLAK Coffee Kenosha (5615 7th Avenue)\nJust south of 56th Street, DeShaun Foster runs BLAK Coffee in the storefront where Blue House Books got its start beside Kenosha Creative Space. Built with help from 265 local $5 donors, the shop mixes a bold coffee-toned mural and family-named drinks with real neighborhood care, including nearly 75 Thanksgiving meal kits for Kenosha school families.',
+    link: 'https://whereimaginationtakesflight.substack.com/p/waypoint-blak-coffee-kenosha?r=4abqy&utm_campaign=post-expanded-share&utm_medium=web',
+    year: '',
+    artist: 'Todd Burleson',
+    tags: ['BLAK Coffee Kenosha', 'BLAK Coffee', 'DeShaun Foster', '5615 7th Avenue', '7th Avenue', 'Kenosha Creative Space', 'Blue House Books', 'Mahone Foundation', 'Coffee Shop', 'Downtown', 'Waypoint', 'WP01', 'Kenosha Community'],
+    isDefault: true,
+    dateAdded: '2026-12-09T22:35:00Z'
   }
 ];
 

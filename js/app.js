@@ -10,9 +10,9 @@ import {
   isWaypointEntry,
   getEntryDisplayBadge,
   getEntryImageUrl
-} from './data.js?v=20261209_v76';
-import { kenoshaMap } from './map.js?v=20261209_v76';
-import { eraJukebox } from './jukebox.js?v=20261209_v76';
+} from './data.js?v=20261209_v77';
+import { kenoshaMap } from './map.js?v=20261209_v77';
+import { eraJukebox } from './jukebox.js?v=20261209_v77';
 
 class GreetingsApp {
   constructor() {
