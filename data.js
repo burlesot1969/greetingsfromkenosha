@@ -1,6 +1,6 @@
 /**
  * Greetings From Kenosha - Postcard Editions & Waypoints Data Store
- * Default Field Journals: No. 00–No. 26 (type: 'field-journal')
+ * Default Field Journals: No. 00–No. 28 (type: 'field-journal')
  * Companion Waypoints: Unnumbered stops (type: 'waypoint', optional trackingCode metadata) — WP01 (BLAK Coffee Kenosha)
  */
 
@@ -554,6 +554,42 @@ export const DEFAULT_MARKERS = [
     tags: ['Former Kenosha Eagles Club', 'Kenosha Eagles Club', 'Marina Shores', 'Kenosha Aerie 1055', 'Fraternal Order of Eagles', 'Joseph Lindl', 'Mediterranean Revival', 'Winter Dance Party', 'Buddy Holly', 'Ritchie Valens', 'The Big Bopper', 'Tony Szikil', 'Golden Gloves', '58th Street', '3rd Avenue', 'Southport Marina', 'Historic Architecture', 'Kenosha History'],
     isDefault: true,
     dateAdded: '2026-12-08T16:15:00Z'
+  },
+  {
+    id: 'kenosha-27',
+    type: 'field-journal',
+    title: 'The Kenosha Theater',
+    address: '5919 6th Avenue, Kenosha, WI 53140',
+    lat: 42.5820240,
+    lng: -87.8177560,
+    edition: 'No. 27',
+    editionNum: 27,
+    imageUrl: './assets/Todd Burleson - 27.jpeg',
+    summary: 'Opened September 1, 1927 by Universal Pictures co-founder Carl Laemmle and designed by architect Larry P. Larsen in the Spanish atmospheric style, this 2,400-seat movie palace featured a constellation-lit dome and Wurlitzer pipe organ—later shuttered under a 30-year deed restriction in 1963 and kept standing for over four decades by the Baas family.',
+    link: 'https://whereimaginationtakesflight.substack.com/p/field-journal-no-27-the-kenosha-theater',
+    year: '1927',
+    artist: 'Todd Burleson',
+    tags: ['The Kenosha Theater', 'Kenosha Theatre', '5919 6th Avenue', '6th Avenue', 'Carl Laemmle', 'Universal Pictures', 'Larry P. Larsen', 'Spanish Revival', 'Atmospheric Theater', 'Movie Palace', 'Wurlitzer Pipe Organ', 'Baas Family', 'Historic Architecture', 'Downtown', 'Theater & Entertainment', 'Kenosha History'],
+    isDefault: true,
+    dateAdded: '2026-12-15T23:20:00Z'
+  },
+  {
+    id: 'kenosha-28',
+    type: 'field-journal',
+    title: 'Forward Together Mural',
+    address: '630 56th Street (West Wall), Kenosha, WI 53140',
+    lat: 42.5851850,
+    lng: -87.8199800,
+    edition: 'No. 28',
+    editionNum: 28,
+    imageUrl: './assets/Todd Burleson - 28.jpeg',
+    summary: 'Painted across the west brick wall of 630 56th Street in August 2025 by Algoma studio Yonder (Don Krumpos and Erin LaBonte), David Carpenter, and ten Kenosha scholarship painters, this civic mural carries the eye from Potawatomi portraits and a downtown streetcar east to Lady Wisconsin gazing over Lake Michigan.',
+    link: 'https://whereimaginationtakesflight.substack.com/p/field-journal-no-26-forward-together',
+    year: '2025',
+    artist: 'Yonder (Don Krumpos & Erin LaBonte), David Carpenter & Local Scholarship Painters',
+    tags: ['Forward Together', 'Forward Together Mural', '630 56th Street', '56th Street', 'Yonder', 'Don Krumpos', 'Erin LaBonte', 'David Carpenter', 'Kenosha Murals Project', 'Kenosha Creative Space', 'Kenosha Community Foundation', 'Karrick Apartments', 'Lady Wisconsin', 'Potawatomi', 'Mural', 'Public Art', 'Downtown', 'Kenosha History'],
+    isDefault: true,
+    dateAdded: '2026-12-16T08:30:00Z'
   },
   {
     id: 'waypoint-blak-coffee',
