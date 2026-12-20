@@ -1,6 +1,6 @@
 /**
  * Greetings From Kenosha - Postcard Editions & Waypoints Data Store
- * Default Field Journals: No. 00–No. 28 (type: 'field-journal')
+ * Default Field Journals: No. 00–No. 29 (type: 'field-journal')
  * Companion Waypoints: Unnumbered stops (type: 'waypoint', optional trackingCode metadata) — WP01 (BLAK Coffee Kenosha)
  */
 
@@ -590,6 +590,24 @@ export const DEFAULT_MARKERS = [
     tags: ['Forward Together', 'Forward Together Mural', '630 56th Street', '56th Street', 'Yonder', 'Don Krumpos', 'Erin LaBonte', 'David Carpenter', 'Kenosha Murals Project', 'Kenosha Creative Space', 'Kenosha Community Foundation', 'Karrick Apartments', 'Lady Wisconsin', 'Potawatomi', 'Mural', 'Public Art', 'Downtown', 'Kenosha History'],
     isDefault: true,
     dateAdded: '2026-12-16T08:30:00Z'
+  },
+  {
+    id: 'kenosha-29',
+    type: 'field-journal',
+    title: 'The Historic 625 Building',
+    address: '625 57th Street, Kenosha, WI 53140',
+    lat: 42.5840000,
+    lng: -87.8186800,
+    edition: 'No. 29',
+    editionNum: 29,
+    imageUrl: './assets/Todd Burleson - 29.jpeg',
+    summary: 'Opened in March 1928 by Chicago architects Childs & Smith for the United States National Bank, this eight-story flat-iron skyscraper hides a 24-ton basement bank vault, Antony DiLorenzo\'s hand-restored horsehair plaster ceiling, Frank Colicki\'s 1966 Unity mural, 35 years of WLIP 1050 AM radio history, and today\'s grand event hall The Marianne.',
+    link: 'https://whereimaginationtakesflight.substack.com/p/field-journal-no-29-the-historic',
+    year: '1928',
+    artist: 'Todd Burleson',
+    tags: ['The Historic 625 Building', 'Historic 625 Building', '625 57th Street', '57th Street', '6th Avenue', 'United States National Bank', 'Kenosha National Bank', '1st Bank Southeast', 'Childs & Smith', 'Antony DiLorenzo', 'Frank Colicki', 'Unity Mural', 'WLIP 1050 AM', 'Bill Lipman', 'The Marianne', 'The Vault', 'Tom and Julie Kook', 'Skyscraper', 'Historic Architecture', 'Downtown', 'Adaptive Reuse', 'Kenosha History'],
+    isDefault: true,
+    dateAdded: '2026-12-19T20:42:00Z'
   },
   {
     id: 'waypoint-blak-coffee',
