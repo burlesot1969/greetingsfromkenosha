@@ -11,13 +11,13 @@
   "categories": ["travel", "education", "lifestyle", "navigation"],
   "icons": [
     {
-      "src": "./assets/logo-banner.gif",
-      "sizes": "192x192 512x512",
-      "type": "image/gif"
+      "src": "./assets/favicon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
     },
     {
-      "src": "./assets/logo-profile-web.png",
-      "sizes": "192x192 512x512",
+      "src": "./assets/favicon-512x512.png",
+      "sizes": "512x512",
       "type": "image/png"
     }
   ]
