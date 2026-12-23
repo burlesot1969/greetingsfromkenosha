@@ -12,7 +12,8 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Greetings Kenosha">
   <link rel="manifest" href="manifest.json">
-  <link rel="apple-touch-icon" href="./assets/logo-banner.gif">
+  <link rel="icon" type="image/svg+xml" href="./assets/bigred-seal-dark.svg?v=20261223_v85">
+  <link rel="apple-touch-icon" href="./assets/bigred-apple-touch-icon.png?v=20261223_v85">
 
   <!-- Google Fonts: Bebas Neue, League Spartan, Montserrat, Josefin Sans, Outfit & Playfair Display -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -26,8 +27,8 @@
   <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" crossorigin=""/>
 
   <!-- Custom WPA Stylesheet (supports root & nested css/ folder with aggressive cache busting) -->
-  <link rel="stylesheet" href="css/styles.css?v=20261223_v84">
-  <link rel="stylesheet" href="styles.css?v=20261223_v84">
+  <link rel="stylesheet" href="css/styles.css?v=20261223_v86">
+  <link rel="stylesheet" href="styles.css?v=20261223_v86">
   <script>
     // Bypass intro curtain when embedded in iframe or when ?skipIntro=true / ?embed=true is set
     if (window.self !== window.top || window.location.search.indexOf('skipIntro') !== -1 || window.location.search.indexOf('embed') !== -1) {
@@ -47,33 +48,24 @@
   <!-- Authentic 1930s Paper Texture Overlay -->
   <div class="paper-grain-texture" aria-hidden="true"></div>
 
-  <!-- Animated Project Intro Splash Screen / Curator Welcome Folio -->
+  <!-- Curator Welcome Folio / Atlas Frontispiece -->
   <div id="wpa-intro-curtain" class="wpa-intro-curtain" role="dialog" aria-modal="true" aria-label="Welcome to Greetings From Kenosha">
     <div class="wpa-intro-card wpa-folio-card">
       <button id="btn-intro-close" class="wpa-intro-close-btn" type="button" aria-label="Close Welcome Guide and Enter Map" title="Close and Enter Map">✕</button>
 
-      <!-- Vintage Framed Lithograph Stage -->
+      <!-- 1930s WPA Editorial Masthead with Big Red Lighthouse Seal -->
       <div class="wpa-intro-banner-stage">
-        <div class="wpa-intro-banner-mat">
-          <video class="wpa-intro-banner-img wpa-intro-banner-video" autoplay loop muted playsinline disablepictureinpicture aria-label="Greetings From Kenosha Animated Banner" poster="./assets/logo-profile-web.png">
-            <source src="./assets/logo-banner-clean.mp4?v=20260913_v30" type="video/mp4">
-            <img src="./assets/logo-banner.gif?v=20260913_v30" alt="Greetings From Kenosha Animated Banner" class="wpa-intro-banner-img" />
-          </video>
+        <div class="wpa-intro-seal-wrap">
+          <img src="./assets/bigred-seal-dark.svg?v=20261223_v85" alt="Kenosha North Pier Lighthouse — Big Red Seal" class="wpa-intro-bigred-seal" width="108" height="108">
+        </div>
+        <div class="wpa-intro-folio-header">
+          <span class="wpa-intro-kicker">KENOSHA, WISCONSIN &bull; HISTORIC ATLAS</span>
+          <h2 class="wpa-intro-title">GREETINGS FROM <span>KENOSHA</span></h2>
+          <p class="wpa-intro-tagline">A Living History &amp; Architectural Atlas</p>
         </div>
       </div>
 
       <div class="wpa-intro-body">
-        <div class="wpa-intro-folio-header">
-          <h2 class="wpa-intro-title">GREETINGS FROM <span>KENOSHA</span></h2>
-          <p class="wpa-intro-tagline">A Living History &amp; Architectural Atlas</p>
-        </div>
-
-        <div class="wpa-intro-divider-deco" aria-hidden="true">
-          <span class="wpa-deco-line"></span>
-          <span class="wpa-deco-diamond">◆</span>
-          <span class="wpa-deco-line"></span>
-        </div>
-
         <div class="wpa-intro-prose-wrap">
           <p class="wpa-intro-lead-paragraph">
             Every corner of Kenosha holds a memory etched in brick, stone, and lakefront breeze. Born from the sunny optimism of 1930s WPA travel posters, this project is an invitation to slow down, look up, and celebrate the storied places that give our city its soul.
@@ -89,6 +81,7 @@
         </div>
 
         <div class="wpa-intro-signature-row">
+          <img src="./assets/gfk-maker-mark.svg?v=20261223_v85" alt="" class="wpa-intro-colophon-mark" width="30" height="31" aria-hidden="true">
           <div class="wpa-intro-author-block">
             <a href="https://toddburlesonwonders.com/" target="_blank" rel="noopener noreferrer" class="wpa-intro-author-link" title="Visit Todd Burleson's Portfolio, Books &amp; Works (Opens in new tab)">
               <span class="wpa-intro-author-name">Todd Burleson</span>
@@ -100,7 +93,7 @@
 
         <div class="wpa-intro-actions">
           <button id="btn-intro-explore" class="wpa-intro-btn-explore" type="button">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor">
               <polygon points="12 2 19 21 12 17 5 21 12 2"/>
             </svg>
             <span>Enter the Atlas</span>
@@ -112,7 +105,7 @@
         </div>
 
         <div class="wpa-intro-footer-hint">
-          <span>Click anywhere or press Esc to enter • Revisit this prologue anytime via the WPA seal in the header</span>
+          <span>Click outside or press Esc to enter &bull; Revisit anytime via the maker&rsquo;s mark in the header</span>
         </div>
       </div>
     </div>
@@ -330,7 +323,8 @@
 
         <!-- Sidebar Footer Tools -->
         <div class="wpa-toc-footer">
-          <div class="wpa-footer-text">
+          <div class="wpa-footer-text wpa-footer-brand">
+            <img src="./assets/bigred-seal-light.svg?v=20261223_v85" alt="" class="wpa-footer-seal-img" width="22" height="22" aria-hidden="true">
             <span>Historic Downtown Kenosha, WI</span>
           </div>
         </div>
@@ -697,7 +691,8 @@
                 </div>
 
                 <div class="wpa-postcard-back-footer">
-                  <span>Genuine 1930s WPA Style Linen Reproduction • Photographs &amp; Digital Art by Todd Burleson</span>
+                  <img src="./assets/bigred-seal-light.svg?v=20261223_v85" alt="Big Red North Pier Lighthouse Seal" class="wpa-postcard-back-seal" width="34" height="34">
+                  <span>Genuine 1930s WPA Style Linen Reproduction &bull; Photographs &amp; Digital Art by Todd Burleson</span>
                 </div>
               </div>
             </div>

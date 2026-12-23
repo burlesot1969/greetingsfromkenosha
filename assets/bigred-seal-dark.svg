@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="90 90 820 820" width="820" height="820" role="img" aria-label="Greetings From Kenosha — Big Red North Pier Lighthouse Maker's Mark">
+  <defs>
+    <clipPath id="bigred-inner-clip">
+      <circle cx="500" cy="500" r="359"/>
+    </clipPath>
+  </defs>
+
+  <!-- Circular Badge Interior -->
+  <g clip-path="url(#bigred-inner-clip)">
+    <g transform="translate(1000,0) scale(-1,1)">
+      <!-- 1. Deep Ink Navy Night Sky -->
+      <rect x="100" y="100" width="800" height="800" fill="#1D2D44"/>
+
+      <!-- 2. Calm Muted Lake Teal Water (lower third, horizon at y=612) -->
+      <rect x="100" y="612" width="800" height="290" fill="#3B818B"/>
+
+      <!-- 3. Sweeping Warm Cream Art Deco Searchlight Wedges -->
+      <polygon fill="#FAF7F0" points="550,273 550,293 115,472 115,346"/>
+      <polygon fill="#FAF7F0" points="616,273 616,294 875,368 875,212"/>
+
+      <!-- 4. Tall, Slender 1906 Cylindrical Cast-Iron Big Red Tower -->
+      <polygon fill="#1D2D44" points="541,334 624,334 648,680 520,680"/>
+      <path fill="#C65A36" d="
+        M 541,341
+        C 562,341 584,347 596,356
+        L 599,680
+        L 521,680
+        L 541,341 Z
+      "/>
+
+      <!-- Horizontal cast-iron bolted plate seams -->
+      <g fill="none" stroke="#1D2D44" stroke-width="3.6" stroke-linecap="round">
+        <path d="M 538,360 Q 574,354 606,360"/>
+        <path d="M 536,386 Q 574,380 611,386"/>
+        <path d="M 534,413 Q 574,407 615,413"/>
+        <path d="M 532,441 Q 574,435 617,441"/>
+        <path d="M 530,470 Q 574,464 619,470"/>
+        <path d="M 527,526 Q 574,520 621,526"/>
+        <path d="M 524,588 Q 574,582 623,588"/>
+      </g>
+      <g fill="none" stroke="#C65A36" stroke-width="2.4" stroke-linecap="round">
+        <path d="M 595,384 L 614,387"/>
+        <path d="M 596,411 L 617,414"/>
+        <path d="M 597,439 L 619,442"/>
+        <path d="M 598,468 L 620,471"/>
+        <path d="M 599,524 L 621,527"/>
+        <path d="M 599,586 L 622,589"/>
+      </g>
+
+      <!-- 5. Compact Gallery Deck & Iron Railing -->
+      <path fill="#C65A36" d="M 524,335 Q 568,325 600,331 L 600,322 Q 568,316 524,326 Z"/>
+      <path fill="none" stroke="#C65A36" stroke-width="3.2" stroke-linecap="round" d="
+        M 526,307 Q 554,300 578,302
+        M 526,316 Q 554,310 578,312
+      "/>
+      <g stroke="#C65A36" stroke-width="3">
+        <line x1="528" y1="306" x2="528" y2="331"/>
+        <line x1="540" y1="304" x2="540" y2="328"/>
+        <line x1="552" y1="302" x2="552" y2="326"/>
+        <line x1="564" y1="302" x2="564" y2="325"/>
+        <line x1="575" y1="302" x2="575" y2="325"/>
+      </g>
+      <path fill="none" stroke="#C65A36" stroke-width="2.8" stroke-linecap="round" d="
+        M 620,303 L 642,307
+        M 620,312 L 641,316
+      "/>
+      <g stroke="#C65A36" stroke-width="2.6">
+        <line x1="628" y1="305" x2="628" y2="326"/>
+        <line x1="640" y1="307" x2="640" y2="330"/>
+      </g>
+
+      <!-- 6. Cylindrical Lantern Room with Crisp X-Mullion Glass -->
+      <rect x="548" y="266" width="70" height="31" fill="#FAF7F0"/>
+      <g fill="none" stroke="#1D2D44" stroke-width="3.4">
+        <rect x="548" y="266" width="70" height="31"/>
+        <line x1="576" y1="266" x2="576" y2="297"/>
+        <line x1="600" y1="266" x2="600" y2="297"/>
+        <line x1="549" y1="267" x2="575" y2="296"/>
+        <line x1="575" y1="267" x2="549" y2="296"/>
+        <line x1="601" y1="267" x2="617" y2="296"/>
+        <line x1="617" y1="267" x2="601" y2="296"/>
+      </g>
+
+      <!-- 7. Sharp Conical Iron Cap & Ball Finial Spire -->
+      <polygon fill="#C65A36" points="583,234 544,264 606,264"/>
+      <polygon fill="#1D2D44" points="583,234 601,264 622,264"/>
+      <circle cx="583" cy="229" r="6" fill="#C65A36"/>
+      <polygon fill="#C65A36" points="581,226 583,205 585,226"/>
+
+      <!-- 8. Crisp Flat North Pierhead Silhouette -->
+      <rect x="402" y="676" width="460" height="53" fill="#1D2D44"/>
+
+      <!-- 9. Clean 1930s Geometric Water Reflections beneath Pier & Tower -->
+      <path fill="#1D2D44" d="
+        M 402,735 L 820,735 L 800,746 L 402,746 Z
+        M 402,753 L 780,753 L 760,765 L 402,765 Z
+      "/>
+      <!-- Bright cream water glints -->
+      <polygon fill="#FAF7F0" points="344,728 485,728 476,736 352,736"/>
+      <polygon fill="#FAF7F0" points="496,776 584,776 579,785 501,785"/>
+
+      <!-- Dark Ink Navy shadow reflection ripples -->
+      <path fill="#1D2D44" d="
+        M 596,756 L 648,756 L 646,772 L 664,776 L 656,784 L 596,784 Z
+        M 596,790 L 648,790 L 644,804 L 596,804 Z
+        M 596,812 L 642,812 L 636,826 L 596,826 Z
+        M 596,834 L 630,834 L 618,856 L 596,856 Z
+      "/>
+      <!-- Clean stepped Terracotta tower reflection bars (zero self-intersection) -->
+      <path fill="#C65A36" d="
+        M 518,756 L 598,756 L 598,772 L 520,772 Z
+        M 521,784 L 598,784 L 598,798 L 523,798 Z
+        M 524,808 L 598,808 L 598,824 L 526,824 Z
+        M 527,834 L 598,834 L 598,864 L 527,864 Z
+      "/>
+    </g>
+  </g>
+
+  <!-- Crisp Outer Circular Ring -->
+  <circle cx="500" cy="500" r="369" fill="none" stroke="#FAF7F0" stroke-width="23"/>
+</svg>
