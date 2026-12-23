@@ -3,7 +3,7 @@
  * 1930s WPA Poster Aesthetic, Custom Vintage Pins & Postcard Popups
  */
 
-import { KENOSHA_BOUNDS, KENOSHA_PARKS_GEOJSON, KENOSHA_BOUNDING_LINES } from './kenosha-geo.js';
+import { KENOSHA_BOUNDS, KENOSHA_PARKS_GEOJSON, KENOSHA_BOUNDING_LINES, KENOSHA_HARBOR_PIERS_GEOJSON } from './kenosha-geo.js';
 import { isWaypointEntry, getEntryDisplayBadge, getEntryImageUrl, WAYPOINT_PLACEHOLDER_IMAGE } from './data.js';
 import { WPA_VECTOR_STYLE } from './wpa-map-style.js';
 
@@ -60,6 +60,7 @@ class KenoshaMap {
     this.plannedPinsLayer = null;
     this.parksLayer = null;
     this.boundariesLayer = null;
+    this.harborPiersLayer = null;
     this.baseTileLayer = null;
     this.markerMap = new Map(); // id -> L.Marker
     this.plannedMap = new Map(); // id -> L.Marker
@@ -167,6 +168,7 @@ class KenoshaMap {
           style: provider.style,
           ...provider.options
         }).addTo(this.map);
+        this.updateHarborPiersLayer(this.currentTheme);
         return;
       } catch (err) {
         console.warn('MapLibre GL vector layer failed to initialize; falling back to raster tiles.', err);
@@ -176,6 +178,49 @@ class KenoshaMap {
     const tileUrl = provider.url || provider.fallbackUrl;
     const tileOptions = provider.url ? provider.options : provider.fallbackOptions;
     this.baseTileLayer = L.tileLayer(tileUrl, tileOptions).addTo(this.map);
+    this.updateHarborPiersLayer(this.currentTheme);
+  }
+
+  updateHarborPiersLayer(theme) {
+    if (this.harborPiersLayer) {
+      this.map.removeLayer(this.harborPiersLayer);
+      this.harborPiersLayer = null;
+    }
+
+    // Classic OSM and Aerial Satellite already depict the North Pier & breakwaters natively
+    if (theme !== 'warm-wpa' && theme !== 'carto-voyager') {
+      return;
+    }
+
+    if (typeof KENOSHA_HARBOR_PIERS_GEOJSON === 'undefined') {
+      return;
+    }
+
+    const isWpa = theme === 'warm-wpa';
+    this.harborPiersLayer = L.geoJSON(KENOSHA_HARBOR_PIERS_GEOJSON, {
+      interactive: false,
+      style: (feature) => {
+        const isConcrete = feature?.properties?.material === 'concrete';
+        if (isWpa) {
+          return {
+            color: '#6E7A76',
+            weight: isConcrete ? 1.6 : 1.2,
+            opacity: 0.9,
+            fillColor: isConcrete ? '#E8DFD1' : '#D8CFC1',
+            fillOpacity: 1,
+            lineJoin: 'round'
+          };
+        }
+        return {
+          color: '#9C988D',
+          weight: isConcrete ? 1.6 : 1.2,
+          opacity: 0.9,
+          fillColor: isConcrete ? '#EEECE4' : '#DFDDD5',
+          fillOpacity: 1,
+          lineJoin: 'round'
+        };
+      }
+    }).addTo(this.map);
   }
 
   resetBounds() {
