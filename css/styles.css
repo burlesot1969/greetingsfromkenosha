@@ -160,24 +160,35 @@ html, body {
 }
 
 .wpa-seal-emblem {
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background: var(--wpa-terracotta);
-  border: 2px solid var(--wpa-ochre-gold);
+  width: 46px;
+  height: 47px;
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  box-shadow: inset 0 0 4px rgba(0,0,0,0.4), 2px 2px 0px rgba(0,0,0,0.5);
-  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease, border-color 0.2s ease;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), filter 0.2s ease;
+}
+
+.wpa-maker-mark-img {
+  width: 46px;
+  height: 47px;
+  display: block;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.4));
+  transition: filter 0.2s ease;
 }
 
 .wpa-logo-btn:hover .wpa-seal-emblem,
 .wpa-logo-link:hover .wpa-seal-emblem {
   transform: scale(1.08);
-  border-color: #FFF;
-  box-shadow: 0 0 12px var(--wpa-ochre-gold), 3px 3px 0px rgba(0,0,0,0.7);
+}
+
+.wpa-logo-btn:hover .wpa-maker-mark-img,
+.wpa-logo-link:hover .wpa-maker-mark-img {
+  filter: drop-shadow(0 0 8px rgba(220, 161, 52, 0.6)) drop-shadow(0 2px 4px rgba(0, 0, 0, 0.5));
 }
 
 .wpa-seal-text {

@@ -26,8 +26,8 @@
   <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" crossorigin=""/>
 
   <!-- Custom WPA Stylesheet (supports root & nested css/ folder with aggressive cache busting) -->
-  <link rel="stylesheet" href="css/styles.css?v=20261223_v82">
-  <link rel="stylesheet" href="styles.css?v=20261223_v82">
+  <link rel="stylesheet" href="css/styles.css?v=20261223_v84">
+  <link rel="stylesheet" href="styles.css?v=20261223_v84">
   <script>
     // Bypass intro curtain when embedded in iframe or when ?skipIntro=true / ?embed=true is set
     if (window.self !== window.top || window.location.search.indexOf('skipIntro') !== -1 || window.location.search.indexOf('embed') !== -1) {
@@ -170,10 +170,9 @@
     <!-- Top WPA Travel Poster Header -->
     <header class="wpa-header" role="banner">
       <div class="wpa-brand-section">
-        <button id="btn-replay-intro" class="wpa-logo-btn" type="button" title="Click to replay animated intro banner">
-          <div class="wpa-seal-emblem" aria-hidden="true">
-            <span class="wpa-seal-text">WPA</span>
-            <span class="wpa-seal-year">WIS.</span>
+        <button id="btn-replay-intro" class="wpa-logo-btn" type="button" title="Click to replay welcome prologue" aria-label="Greetings From Kenosha Maker's Mark — Replay Welcome Prologue">
+          <div class="wpa-seal-emblem wpa-maker-mark" aria-hidden="true">
+            <img src="./assets/gfk-maker-mark.svg?v=20261223_v84" alt="" class="wpa-maker-mark-img" width="46" height="47">
           </div>
         </button>
         <div class="wpa-title-group">
