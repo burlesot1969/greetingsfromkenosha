@@ -5,14 +5,22 @@
 
 import { KENOSHA_BOUNDS, KENOSHA_PARKS_GEOJSON, KENOSHA_BOUNDING_LINES } from './kenosha-geo.js';
 import { isWaypointEntry, getEntryDisplayBadge, getEntryImageUrl, WAYPOINT_PLACEHOLDER_IMAGE } from './data.js';
+import { WPA_VECTOR_STYLE } from './wpa-map-style.js';
 
 export const THEME_PROVIDERS = {
   'warm-wpa': {
     name: '1930s WPA Poster',
-    url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',
+    type: 'vector',
+    style: WPA_VECTOR_STYLE,
     options: {
+      interactive: false,
+      className: 'wpa-vector-basemap-tiles',
+      attribution: 'Vector Tiles &copy; <a href="https://openfreemap.org" target="_blank">OpenFreeMap</a> &copy; <a href="https://openmaptiles.org/" target="_blank">OpenMapTiles</a>'
+    },
+    fallbackUrl: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',
+    fallbackOptions: {
       maxZoom: 19,
-      className: 'wpa-basemap-tiles',
+      className: 'wpa-basemap-tiles wpa-raster-fallback-tiles',
       attribution: 'Tiles &copy; Esri &mdash; Sources: Esri, DeLorme, NAVTEQ, USGS, Intermap, iPC, METI'
     }
   },
@@ -150,9 +158,24 @@ class KenoshaMap {
 
     if (this.baseTileLayer) {
       this.map.removeLayer(this.baseTileLayer);
+      this.baseTileLayer = null;
     }
 
-    this.baseTileLayer = L.tileLayer(provider.url, provider.options).addTo(this.map);
+    if (provider.type === 'vector' && typeof L.maplibreGL === 'function' && typeof window.maplibregl !== 'undefined') {
+      try {
+        this.baseTileLayer = L.maplibreGL({
+          style: provider.style,
+          ...provider.options
+        }).addTo(this.map);
+        return;
+      } catch (err) {
+        console.warn('MapLibre GL vector layer failed to initialize; falling back to raster tiles.', err);
+      }
+    }
+
+    const tileUrl = provider.url || provider.fallbackUrl;
+    const tileOptions = provider.url ? provider.options : provider.fallbackOptions;
+    this.baseTileLayer = L.tileLayer(tileUrl, tileOptions).addTo(this.map);
   }
 
   resetBounds() {

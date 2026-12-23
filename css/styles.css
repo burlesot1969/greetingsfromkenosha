@@ -1036,10 +1036,19 @@ html, body {
 }
 
 /* WPA Basemap Filter Themes */
-/* 1. 1930s WPA Poster Style (Default) */
-.theme-warm-wpa .wpa-basemap-tiles,
+/* 1. 1930s WPA Poster Style (Default — Custom Vector Palette, No Muddy CSS Filter) */
+.leaflet-gl-layer {
+  pointer-events: none;
+}
+
+.theme-warm-wpa .wpa-vector-basemap-tiles {
+  filter: none;
+}
+
+/* Fallback raster tint only if WebGL is unavailable */
+.theme-warm-wpa .wpa-raster-fallback-tiles,
 .theme-wpa-poster .wpa-basemap-tiles {
-  filter: sepia(18%) saturate(150%) contrast(120%) brightness(92%);
+  filter: sepia(12%) saturate(95%) contrast(104%) brightness(98%);
 }
 
 /* 2. Voyager Clean */

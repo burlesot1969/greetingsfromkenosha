@@ -22,9 +22,12 @@
   <!-- Leaflet CSS -->
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
 
+  <!-- MapLibre GL CSS (for custom WPA vector basemap) -->
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" crossorigin=""/>
+
   <!-- Custom WPA Stylesheet (supports root & nested css/ folder with aggressive cache busting) -->
-  <link rel="stylesheet" href="css/styles.css?v=20261223_v81">
-  <link rel="stylesheet" href="styles.css?v=20261223_v81">
+  <link rel="stylesheet" href="css/styles.css?v=20261223_v82">
+  <link rel="stylesheet" href="styles.css?v=20261223_v82">
   <script>
     // Bypass intro curtain when embedded in iframe or when ?skipIntro=true / ?embed=true is set
     if (window.self !== window.top || window.location.search.indexOf('skipIntro') !== -1 || window.location.search.indexOf('embed') !== -1) {
@@ -711,7 +714,11 @@
   <!-- Leaflet JS Library -->
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 
+  <!-- MapLibre GL & Leaflet Bridge (Custom WPA Vector Basemap) -->
+  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js" crossorigin=""></script>
+  <script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.0.22/leaflet-maplibre-gl.js" crossorigin=""></script>
+
   <!-- Application Entry Point (Supports both file:// desktop launch and http:// web servers) -->
-  <script defer src="app.bundle.js?v=20261219_v80"></script>
+  <script defer src="app.bundle.js?v=20261223_v82"></script>
 </body>
 </html>
