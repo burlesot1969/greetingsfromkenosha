@@ -1,0 +1,22 @@
+{
+  "name": "greetings-from-kenosha",
+  "version": "2.0.0",
+  "type": "module",
+  "description": "Greetings from Kenosha — Standalone Civic Cultural Publication & 1930s WPA Interactive Atlas",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/burlesot1969/greetingsfromkenosha.git"
+  },
+  "author": "Todd Burleson",
+  "license": "ISC",
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.8",
+    "astro": "^7.5.5"
+  }
+}

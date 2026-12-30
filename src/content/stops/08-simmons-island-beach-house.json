@@ -1,0 +1,29 @@
+{
+  "id": "kenosha-08",
+  "slug": "no-08-simmons-island-beach-house",
+  "type": "field-journal",
+  "title": "Simmons Island Beach House",
+  "address": "5001 Simmons Island Rd, Kenosha, WI 53140",
+  "lat": 42.59098,
+  "lng": -87.81436,
+  "edition": "No. 08",
+  "editionNum": 8,
+  "imageUrl": "/assets/Todd Burleson - 08.jpeg",
+  "summary": "An English Manor on a Great Lakes Dune\n\nFollowing 50th Street past the marina and across the parkland of Simmons Island, the city grid falls away. The mechanical hum of downtown traffic yields to dune grass, gull cries, and the steady roll of Lake Michigan. Walking from my apartment in the early morning, I look for the exact moment the sunrise catches the shoreline. Cresting the slight rise near the sand reveals an architectural outlier. It looks like a heavy English manor dropped onto a Great Lakes dune. A steep slate roof caps dark-stained timber gables. Forged wrought-iron strap hinges anchor a rigid limestone entrance pavilion. Carved into the stone above the massive doors is a simple date: Anno Municipal Bathhouse 1934.",
+  "link": "https://whereimaginationtakesflight.substack.com/p/field-journal-no-08?r=4abqy&utm_campaign=post&utm_medium=web&showWelcomeOnShare=true",
+  "year": "1934",
+  "artist": "Todd Burleson",
+  "tags": [
+    "Beach House",
+    "Simmons Island",
+    "Municipal Bathhouse",
+    "Historic Landmark",
+    "Lake Michigan",
+    "WPA Era"
+  ],
+  "trails": [
+    "simmons-island-maritime"
+  ],
+  "isDefault": true,
+  "dateAdded": "2026-09-13T20:04:00Z"
+}

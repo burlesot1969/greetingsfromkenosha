@@ -1,0 +1,43 @@
+{
+  "id": "kenosha-28",
+  "slug": "no-28-forward-together-mural",
+  "type": "field-journal",
+  "title": "Forward Together Mural",
+  "address": "630 56th Street (West Wall), Kenosha, WI 53140",
+  "lat": 42.585185,
+  "lng": -87.81998,
+  "edition": "No. 28",
+  "editionNum": 28,
+  "imageUrl": "/assets/Todd Burleson - 28.jpeg",
+  "summary": "Painted across the west brick wall of 630 56th Street in August 2025 by Algoma studio Yonder (Don Krumpos and Erin LaBonte), David Carpenter, and ten Kenosha scholarship painters, this civic mural carries the eye from Potawatomi portraits and a downtown streetcar east to Lady Wisconsin gazing over Lake Michigan.",
+  "link": "https://whereimaginationtakesflight.substack.com/p/field-journal-no-26-forward-together",
+  "year": "2025",
+  "artist": "Yonder (Don Krumpos & Erin LaBonte), David Carpenter & Local Scholarship Painters",
+  "tags": [
+    "Forward Together",
+    "Forward Together Mural",
+    "630 56th Street",
+    "56th Street",
+    "Yonder",
+    "Don Krumpos",
+    "Erin LaBonte",
+    "David Carpenter",
+    "Kenosha Murals Project",
+    "Kenosha Creative Space",
+    "Kenosha Community Foundation",
+    "Karrick Apartments",
+    "Lady Wisconsin",
+    "Potawatomi",
+    "Mural",
+    "Public Art",
+    "Downtown",
+    "Kenosha History"
+  ],
+  "trails": [
+    "downtown-56th-street-second-acts"
+  ],
+  "featureUrl": "/features/forward-together",
+  "featureTitle": "Forward Together: Interactive Visual Feature",
+  "isDefault": true,
+  "dateAdded": "2026-12-16T08:30:00Z"
+}

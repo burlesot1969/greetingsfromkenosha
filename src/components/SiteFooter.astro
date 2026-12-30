@@ -1,0 +1,101 @@
+---
+import { SITE } from '../data/site';
+const year = new Date().getFullYear();
+---
+
+<footer class="pub-footer" role="contentinfo">
+  <div class="container">
+    <div class="pub-footer-grid">
+      <div>
+        <div class="footer-brand-row">
+          <img
+            src="/assets/bigred-seal-dark.svg"
+            alt="Big Red Kenosha North Pier Lighthouse Seal"
+            width="54"
+            height="54"
+          />
+          <div>
+            <div class="pub-brand-title" style="font-size: 1.45rem;">GREETINGS FROM <span>KENOSHA</span></div>
+            <div style="font-size: 0.78rem; color: #A9BDD2;">Kenosha, Wisconsin &bull; Living History Atlas</div>
+          </div>
+        </div>
+        <p style="font-size: 0.9rem; line-height: 1.6; max-width: 38ch;">
+          Ordinary monuments reimagined as 1930s WPA postcard art and long-form local history—an invitation to slow down, look up, and truly see the place you live.
+        </p>
+      </div>
+
+      <div>
+        <div class="footer-col-title">Explore</div>
+        <ul class="footer-links">
+          <li><a href="/">Welcome Home</a></li>
+          <li><a href="/dispatches">Postcard Archive</a></li>
+          <li><a href="/tours">Guided Walking Tours</a></li>
+          <li><a href="/atlas">Interactive WPA Atlas</a></li>
+          <li><a href="/features">Interactive Features</a></li>
+          <li><a href="/about">About &amp; Behind the Craft</a></li>
+          <li><a href="/goods">Local Stockists &amp; Goods</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="footer-col-title">Read &amp; Visit</div>
+        <ul class="footer-links">
+          <li>
+            <a href={SITE.substackSeriesUrl} target="_blank" rel="noopener noreferrer" class="footer-icon-link">
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true">
+                <path d="M4 4h16v2.5H4V4zm0 4.5h16V11H4V8.5zm0 4.5h16v8l-8-4.5L4 21v-8z"/>
+              </svg>
+              <span>Field Journals on Substack</span>
+            </a>
+          </li>
+          <li>
+            <a href="/features/forward-together">
+              Forward Together Visual Story
+            </a>
+          </li>
+          <li>
+            <a href="/goods#stockists">
+              Olafson &amp; Porter Vintage Goods
+            </a>
+          </li>
+          <li>
+            <a href="/goods#support">
+              Support Kenosha Preservation
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="footer-col-title">The Creator Studio</div>
+        <p style="font-size: 0.88rem; line-height: 1.55; margin-bottom: 0.75rem;">
+          Created by <strong>{SITE.creatorName}</strong> &mdash; multi-disciplinary artist, author, and photographer.
+        </p>
+        <ul class="footer-links">
+          <li>
+            <a href={SITE.creatorSiteUrl} target="_blank" rel="noopener noreferrer" class="footer-icon-link">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+              </svg>
+              <span>Todd Burleson Wonders</span>
+            </a>
+          </li>
+          <li>
+            <a href={SITE.substackRootUrl} target="_blank" rel="noopener noreferrer" class="footer-icon-link">
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true">
+                <path d="M4 4h16v2.5H4V4zm0 4.5h16V11H4V8.5zm0 4.5h16v8l-8-4.5L4 21v-8z"/>
+              </svg>
+              <span>Where Imagination Takes Flight</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="pub-footer-bottom">
+      <span>&copy; {year} Greetings from Kenosha &bull; An independent civic art &amp; history project by <a href={SITE.creatorSiteUrl} target="_blank" rel="noopener noreferrer">Todd Burleson</a>.</span>
+      <span>Built on the lakefront in Kenosha, WI &bull; <a href="/atlas">Launch Atlas</a></span>
+    </div>
+  </div>
+</footer>

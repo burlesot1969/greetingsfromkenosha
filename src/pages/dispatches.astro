@@ -1,0 +1,198 @@
+---
+import { getCollection } from 'astro:content';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import PostcardCard from '../components/PostcardCard.astro';
+import SubstackStrip from '../components/SubstackStrip.astro';
+import { SITE } from '../data/site';
+import { TRAILS } from '../data/trails';
+
+const rawStops = await getCollection('stops');
+const stops = rawStops
+  .map((entry) => entry.data)
+  .sort((a, b) => {
+    if (a.type !== b.type) return a.type === 'waypoint' ? 1 : -1;
+    if (a.type === 'field-journal' && b.type === 'field-journal') {
+      return (b.editionNum ?? -1) - (a.editionNum ?? -1);
+    }
+    return a.title.localeCompare(b.title);
+  });
+
+const chronologicalStops = [...stops].sort((a, b) => {
+  if (a.type !== b.type) return a.type === 'waypoint' ? 1 : -1;
+  return (a.editionNum ?? 999) - (b.editionNum ?? 999);
+});
+
+const fieldJournals = stops.filter((s) => s.type === 'field-journal');
+const waypoints = stops.filter((s) => s.type === 'waypoint');
+const stopById = new Map(stops.map((s) => [s.id, s]));
+const progressPct = Math.min(100, Math.round((fieldJournals.length / SITE.goalEditions) * 100));
+---
+
+<SiteLayout
+  title={`Dispatches, Postcard Archive & Trails | ${SITE.name}`}
+  description={`Browse all ${fieldJournals.length} Field Journals and companion Waypoints across Historic Downtown Kenosha.`}
+  image="/assets/Todd Burleson - 29.jpeg"
+>
+  <section class="page-banner">
+    <div class="container">
+      <span class="kicker kicker-light">The Complete Postcard Archive</span>
+      <h1>FIELD JOURNALS &amp; <span>WAYPOINTS</span></h1>
+      <p>
+        Browse every published stop on the road to 100 editions. Filter by neighborhood trail, search by street or landmark, or open any postcard for its full Stop Dossier, map coordinates, and Substack story.
+      </p>
+    </div>
+  </section>
+
+  <!-- Road to 100 Progress Strip -->
+  <div class="container">
+    <div class="arc-progress-card">
+      <div class="arc-progress-track">
+        <div class="arc-progress-meta">
+          <span>The Road to 100 Field Journals</span>
+          <span>{fieldJournals.length} of {SITE.goalEditions} Published ({progressPct}%)</span>
+        </div>
+        <div class="arc-bar-outer" role="progressbar" aria-valuenow={fieldJournals.length} aria-valuemin={0} aria-valuemax={SITE.goalEditions}>
+          <div class="arc-bar-inner" style={`width: ${progressPct}%;`}></div>
+        </div>
+      </div>
+      <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
+        <span style="font-size: 0.85rem; color: var(--wpa-text-muted);">
+          Plus <strong>{waypoints.length} Waypoint</strong> &bull; <a href="/tours" style="color: var(--wpa-terracotta); font-weight: 700;">Explore Guided Walking Tours</a>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Full Postcard Archive -->
+  <section id="archive" class="pub-section">
+    <div class="container">
+      <div class="section-header-row">
+        <div>
+          <span class="kicker">Filter &amp; Search</span>
+          <h2 class="section-heading">All {stops.length} Published Stops</h2>
+        </div>
+        <div style="display: flex; gap: 0.65rem; flex-wrap: wrap;">
+          <button type="button" id="btn-sort-toggle" class="btn-wpa btn-wpa-outline" data-order="newest">
+            Sort: Newest First
+          </button>
+          <a href="/atlas" class="btn-wpa btn-wpa-teal">Open Map View</a>
+        </div>
+      </div>
+
+      <div class="archive-controls">
+        <div class="filter-pills" role="group" aria-label="Filter postcard archive">
+          <button type="button" class="filter-pill active" data-filter="all">All ({stops.length})</button>
+          <button type="button" class="filter-pill" data-filter="field-journal">Field Journals ({fieldJournals.length})</button>
+          <button type="button" class="filter-pill" data-filter="waypoint">Waypoints ({waypoints.length})</button>
+          {TRAILS.map((trail) => (
+            <button type="button" class="filter-pill" data-filter={`trail:${trail.id}`}>
+              {trail.badge}
+            </button>
+          ))}
+        </div>
+
+        <input
+          type="search"
+          id="archive-search"
+          class="archive-search-input"
+          placeholder="Search landmark, street, or #..."
+          aria-label="Search Field Journals and Waypoints"
+        />
+      </div>
+
+      <div id="archive-grid" class="postcard-grid">
+        {stops.map((stop) => (
+          <PostcardCard stop={stop} />
+        ))}
+      </div>
+
+      <div id="archive-empty" style="display: none; text-align: center; padding: 3rem 1rem; color: var(--wpa-text-muted);">
+        <p style="font-family: var(--font-display); font-size: 1.75rem; color: var(--wpa-ink-navy);">No Stops Match That Filter</p>
+        <p style="margin-top: 0.35rem;">Try clearing your search or switching back to All Stops.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="pub-section" style="padding-top: 0;">
+    <div class="container">
+      <SubstackStrip />
+    </div>
+  </section>
+</SiteLayout>
+
+<script define:vars={{ chronologicalIds: chronologicalStops.map((s) => s.slug) }}>
+  const grid = document.getElementById('archive-grid');
+  const emptyEl = document.getElementById('archive-empty');
+  const searchInput = document.getElementById('archive-search');
+  const filterBtns = Array.from(document.querySelectorAll('.filter-pill'));
+  const sortBtn = document.getElementById('btn-sort-toggle');
+
+  if (grid) {
+    let activeFilter = 'all';
+    let searchQuery = '';
+    const originalCards = Array.from(grid.querySelectorAll('.postcard-card'));
+    const cardByHref = new Map(originalCards.map((c) => [c.getAttribute('href'), c]));
+
+    const applyFilters = () => {
+      let visibleCount = 0;
+      const cards = Array.from(grid.querySelectorAll('.postcard-card'));
+      cards.forEach((card) => {
+        const type = card.getAttribute('data-stop-type') || '';
+        const trails = (card.getAttribute('data-trails') || '').split(',').filter(Boolean);
+        const haystack = card.getAttribute('data-search') || '';
+
+        let matchesFilter = true;
+        if (activeFilter === 'field-journal' || activeFilter === 'waypoint') {
+          matchesFilter = type === activeFilter;
+        } else if (activeFilter.startsWith('trail:')) {
+          const trailId = activeFilter.replace('trail:', '');
+          matchesFilter = trails.includes(trailId);
+        }
+
+        const matchesSearch = !searchQuery || haystack.includes(searchQuery);
+        const show = matchesFilter && matchesSearch;
+        card.style.display = show ? '' : 'none';
+        if (show) visibleCount++;
+      });
+
+      if (emptyEl) {
+        emptyEl.style.display = visibleCount === 0 ? 'block' : 'none';
+      }
+    };
+
+    filterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeFilter = btn.getAttribute('data-filter') || 'all';
+        applyFilters();
+      });
+    });
+
+    if (searchInput) {
+      searchInput.addEventListener('input', (e) => {
+        searchQuery = (e.target.value || '').trim().toLowerCase();
+        applyFilters();
+      });
+    }
+
+    if (sortBtn) {
+      sortBtn.addEventListener('click', () => {
+        const current = sortBtn.getAttribute('data-order');
+        if (current === 'newest') {
+          chronologicalIds.forEach((slug) => {
+            const card = cardByHref.get(`/stops/${slug}`);
+            if (card) grid.appendChild(card);
+          });
+          sortBtn.setAttribute('data-order', 'oldest');
+          sortBtn.textContent = 'Sort: Earliest First';
+        } else {
+          originalCards.forEach((card) => grid.appendChild(card));
+          sortBtn.setAttribute('data-order', 'newest');
+          sortBtn.textContent = 'Sort: Newest First';
+        }
+        applyFilters();
+      });
+    }
+  }
+</script>

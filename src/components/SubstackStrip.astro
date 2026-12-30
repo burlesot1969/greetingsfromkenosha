@@ -1,0 +1,40 @@
+---
+import { SITE } from '../data/site';
+
+interface Props {
+  heading?: string;
+  body?: string;
+}
+
+const {
+  heading = 'Get Every New Field Journal in Your Inbox',
+  body = 'Full-length essays, local history deep-dives, and behind-the-scenes stories publish first on Substack—then join the permanent postcard archive and Interactive Atlas right here.'
+} = Astro.props;
+---
+
+<section class="substack-strip" aria-label="Subscribe to Greetings from Kenosha on Substack">
+  <div>
+    <span class="kicker kicker-light">Substack Dispatch &bull; Where Imagination Takes Flight</span>
+    <h2>{heading}</h2>
+    <p>{body}</p>
+  </div>
+  <div style="display: flex; flex-wrap: wrap; gap: 0.75rem;">
+    <a
+      href={SITE.substackSeriesUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="btn-wpa btn-wpa-primary"
+    >
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
+        <path d="M4 4h16v2.5H4V4zm0 4.5h16V11H4V8.5zm0 4.5h16v8l-8-4.5L4 21v-8z"/>
+      </svg>
+      <span>Subscribe on Substack</span>
+    </a>
+    <a href="/atlas" class="btn-wpa btn-wpa-outline">
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true">
+        <polygon points="12 2 19 21 12 17 5 21 12 2"/>
+      </svg>
+      <span>Explore the Atlas</span>
+    </a>
+  </div>
+</section>

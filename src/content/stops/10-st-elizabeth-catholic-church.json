@@ -1,0 +1,30 @@
+{
+  "id": "kenosha-10",
+  "slug": "no-10-st-elizabeth-catholic-church",
+  "type": "field-journal",
+  "title": "St. Elizabeth Catholic Church",
+  "address": "719 49th Street, Kenosha, WI 53140",
+  "lat": 42.59185,
+  "lng": -87.8214,
+  "edition": "No. 10",
+  "editionNum": 10,
+  "imageUrl": "/assets/Todd Burleson - 10.jpeg",
+  "summary": "Echoes in Pale Yellow Brick: Survival, Sacrifice, and Secrets in Kenosha\n\nErected in 1875 of distinctive Cream City brick following a fire that claimed the original 1852 church, this Romanesque Revival landmark stands proudly in downtown Kenosha. Formed from the historic German congregation of St. George and later merged with St. Casimir to become St. Elizabeth, its soaring bell tower and warm pale brickwork preserve generations of neighborhood faith, sacrifice, and community heritage.",
+  "link": "https://whereimaginationtakesflight.substack.com/p/field-journal-no-10?r=4abqy&utm_campaign=post&utm_medium=web&showWelcomeOnShare=true",
+  "year": "1875",
+  "artist": "Todd Burleson",
+  "tags": [
+    "Historic Church",
+    "Cream City Brick",
+    "Downtown",
+    "Romanesque Revival",
+    "St. George",
+    "St. Elizabeth",
+    "49th Street"
+  ],
+  "trails": [
+    "downtown-56th-street-second-acts"
+  ],
+  "isDefault": true,
+  "dateAdded": "2026-10-05T23:25:00Z"
+}

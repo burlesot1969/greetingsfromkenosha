@@ -1,0 +1,133 @@
+---
+import { getCollection } from 'astro:content';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import SubstackStrip from '../components/SubstackStrip.astro';
+import { SITE } from '../data/site';
+import { TRAILS } from '../data/trails';
+
+const rawStops = await getCollection('stops');
+const stopById = new Map(rawStops.map((entry) => [entry.data.id, entry.data]));
+---
+
+<SiteLayout
+  title={`Self-Guided Walking Tours | ${SITE.name}`}
+  description="Explore Kenosha through curated, interactive self-guided walking tours—each guiding you stop-by-stop across our 1930s WPA Interactive Atlas."
+  image="/assets/Todd Burleson - 07.jpeg"
+>
+  <section class="page-banner">
+    <div class="container">
+      <span class="kicker kicker-light">Self-Guided Walks &amp; Story Trails</span>
+      <h1>WAYS TO <span>WANDER KENOSHA</span></h1>
+      <p>
+        Choose a themed walking tour below to launch an interactive, step-by-step route on our 1930s WPA Atlas. Each tour guides you stop-by-stop through a distinct chapter of Kenosha while keeping the rest of the city softly visible around you—with new tours and audio narration coming soon.
+      </p>
+    </div>
+  </section>
+
+  <section class="pub-section">
+    <div class="container">
+      <div class="section-header-row">
+        <div>
+          <span class="kicker">{TRAILS.length} Interactive Tours Available Now</span>
+          <h2 class="section-heading">Choose Your Guided Walk</h2>
+          <p class="section-lead">
+            Tap <strong>Start Guided Tour on Map</strong> on any card to trace the route on your phone downtown—or explore stop by stop from home.
+          </p>
+        </div>
+        <a href="/atlas" class="btn-wpa btn-wpa-navy">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true">
+            <polygon points="12 2 19 21 12 17 5 21 12 2"/>
+          </svg>
+          <span>Explore Full Atlas Freely</span>
+        </a>
+      </div>
+
+      <div class="trails-grid">
+        {TRAILS.map((trail, trailIdx) => {
+          const trailStops = trail.stopIds
+            .map((id) => stopById.get(id))
+            .filter((s): s is NonNullable<typeof s> => Boolean(s));
+          return (
+            <article class="tour-guide-card" style={`--tour-accent: ${trail.accentColor};`}>
+              <div class="tour-guide-topbar" style={`border-top: 5px solid ${trail.accentColor};`}>
+                <span class="tour-guide-badge" style={`background: ${trail.accentColor};`}>
+                  Tour {String(trailIdx + 1).padStart(2, '0')} &bull; {trail.badge}
+                </span>
+                <span class="tour-guide-distance-clean">{trail.walkingEstimate}</span>
+              </div>
+
+              <a href={`/atlas?tour=${trail.id}`} class="tour-guide-cover" aria-label={`Start ${trail.title} on Map`}>
+                <img src={trail.coverImage} alt={trail.title} loading="lazy" />
+              </a>
+
+              <div class="tour-guide-body">
+                <h3 class="tour-guide-title">{trail.title}</h3>
+                <p class="tour-guide-subtitle">{trail.subtitle}</p>
+                <p class="tour-guide-desc">{trail.description}</p>
+
+                <div class="tour-itinerary-header">
+                  <span>Route Itinerary</span>
+                  <span>{trailStops.length} Stops</span>
+                </div>
+
+                <ol class="tour-itinerary-list" aria-label={`Stops in ${trail.title}`}>
+                  {trailStops.map((s, idx) => (
+                    <li>
+                      <a href={`/stops/${s.slug}`} class="tour-itinerary-item">
+                        <span class="tour-itinerary-num" style={`background: ${trail.accentColor};`}>
+                          {idx + 1}
+                        </span>
+                        <span class="tour-itinerary-name">{s.title.split('(')[0].trim()}</span>
+                        <span class="tour-itinerary-code">
+                          {s.type === 'waypoint' ? '✦ WP' : s.edition}
+                        </span>
+                      </a>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+
+              <div class="tour-guide-footer">
+                <a
+                  href={`/atlas?tour=${trail.id}`}
+                  class="tour-launch-btn"
+                  style={`background: ${trail.accentColor};`}
+                >
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+                    <polygon points="12 2 19 21 12 17 5 21 12 2"/>
+                  </svg>
+                  <span>Start Guided Tour on Map</span>
+                </a>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+
+      <!-- Future Tours & Audio Note -->
+      <div class="wpa-panel" style="margin-top: 2.5rem; text-align: center; background: var(--wpa-cream-paper);">
+        <span class="kicker">Growing Collection &bull; Audio Coming Soon</span>
+        <h2 style="font-size: 2rem; margin: 0.35rem 0 0.5rem;">More Themed Tours &amp; Spoken Audio Guides Ahead</h2>
+        <p style="color: var(--wpa-text-muted); max-width: 62ch; margin: 0 auto 1.25rem;">
+          As the Field Journal archive grows toward 100 stops, this page will expand to ten or more curated walks—from Cream City brick architecture and historic sanctuaries to lakefront murals and spoken audio narration you can listen to as you stroll.
+        </p>
+        <a href="/dispatches" class="elegant-action-link" style="margin: 0 auto;">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="5" width="18" height="14" rx="2"/>
+            <path d="M3 10h18"/>
+          </svg>
+          <span>Browse All Dispatches</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="pub-section" style="padding-top: 0;">
+    <div class="container">
+      <SubstackStrip
+        heading="Be First to Know When New Tours &amp; Audio Drop"
+        body="Subscribe on Substack for every new Field Journal, newly added walking tours, and upcoming audio stories from downtown Kenosha."
+      />
+    </div>
+  </section>
+</SiteLayout>

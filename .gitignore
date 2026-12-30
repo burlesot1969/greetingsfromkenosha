@@ -1,8 +1,12 @@
 .DS_Store
+node_modules/
+dist/
+.astro/
 _raw_originals_backup/
 planned-markers.js
-js/planned-markers.js
+public/planned-markers.js
+src/scripts/atlas/planned-markers.js
 *.command
 *.mov
 animated greetings from kenosha logo.gif
-
+node_modules

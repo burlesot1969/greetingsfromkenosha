@@ -1,0 +1,150 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import SubstackStrip from '../components/SubstackStrip.astro';
+import { SITE } from '../data/site';
+---
+
+<SiteLayout
+  title={`About & Behind the Craft | ${SITE.name}`}
+  description="The story behind Greetings from Kenosha—how original street photography, 1930s WPA poster craft, and local history combine to inspire deeper attention to place."
+  image="/assets/Todd Burleson - 07.jpeg"
+>
+  <section class="page-banner">
+    <div class="container">
+      <span class="kicker kicker-light">The Mission &amp; The Maker</span>
+      <h1>ABOUT <span>GREETINGS FROM KENOSHA</span></h1>
+      <p>
+        Born from the sunny civic optimism of 1930s WPA travel posters, this project began as a love letter to Kenosha—and grew into an invitation for readers everywhere to slow down, look up, and truly see the places they call home.
+      </p>
+    </div>
+  </section>
+
+  <!-- Project Story + Creator Studio Bridge -->
+  <section class="pub-section">
+    <div class="container">
+      <div class="two-col-editorial">
+        <div class="wpa-panel prose-block">
+          <span class="kicker">Why This Atlas Exists</span>
+          <h2 style="font-size: 2.3rem; margin: 0.35rem 0 1rem;">Seeing Ordinary Monuments With Fresh Eyes</h2>
+          <p>
+            Every corner of Kenosha holds a memory etched in Milwaukee Cream City brick, Indiana limestone, and Lake Michigan wind. We walk past former movie palaces, cast-iron storefronts, lakefront lighthouses, and quiet civic corners every day without realizing how much human ambition—and resilience—lives inside those walls.
+          </p>
+          <p>
+            <strong>Greetings from Kenosha</strong> sets out to document <strong>100 numbered Field Journals</strong>—alongside unnumbered neighborhood <strong>Waypoints</strong>—pairing original photography reimagined in the bold, flat-color language of 1930s Federal Art Project posters with deep historical storytelling.
+          </p>
+          <p>
+            What has surprised and moved me most is how far these stories travel. Readers who have never set foot in Wisconsin write to say that seeing Kenosha this way inspired them to walk their <em>own</em> downtown streets differently, ask questions about the brick buildings in their neighborhoods, and notice the quiet history waiting right outside their front doors.
+          </p>
+          <p>
+            Just as importantly, this project is built to give back. Proceeds from our local fine art prints, postcards, and keepsakes support the <strong>Kenosha History Center</strong>, <strong>Kenosha Public Museums</strong>, and the <strong>Kenosha Streetcar Society</strong>—helping preserve the very landmarks celebrated across these pages.
+          </p>
+        </div>
+
+        <aside class="wpa-panel creator-card">
+          <div class="creator-card-header">
+            <div class="creator-avatar-frame">
+              <img src="/assets/todd-burleson-portrait.jpg" alt="Portrait of Todd Burleson — Author, Photographer & Creator" width="96" height="96" />
+            </div>
+            <div>
+              <span class="kicker kicker-light">The Creator</span>
+              <h2 style="color: #FFF; font-size: 2rem; line-height: 1.02;">{SITE.creatorName}</h2>
+              <p style="font-size: 0.85rem; color: #C5D4E3;">{SITE.creatorTitle}</p>
+            </div>
+          </div>
+          <p style="color: #DCE5EE; font-size: 0.95rem; margin-bottom: 1rem;">
+            <em>Greetings from Kenosha</em> is created by <strong>Todd Burleson</strong>—a multi-disciplinary artist, author, and photographer whose work moves across visual art, photography, books, and essays rooted in curiosity and everyday wonder.
+          </p>
+          <p style="color: #C5D4E3; font-size: 0.9rem; margin-bottom: 1.25rem;">
+            Explore Todd’s wider body of work:
+          </p>
+          <div class="elegant-link-list">
+            <a
+              href={SITE.creatorSiteUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="elegant-link-row elegant-link-row-dark"
+            >
+              <span class="elegant-link-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                  <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+                </svg>
+              </span>
+              <span class="elegant-link-text">
+                <strong>Todd Burleson Wonders</strong>
+                <small>Multi-disciplinary art, photography &amp; books</small>
+              </span>
+            </a>
+
+            <a
+              href={SITE.substackRootUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="elegant-link-row elegant-link-row-dark"
+            >
+              <span class="elegant-link-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor">
+                  <path d="M4 4h16v2.5H4V4zm0 4.5h16V11H4V8.5zm0 4.5h16v8l-8-4.5L4 21v-8z"/>
+                </svg>
+              </span>
+              <span class="elegant-link-text">
+                <strong>Where Imagination Takes Flight</strong>
+                <small>Essays &amp; Field Journals on Substack</small>
+              </span>
+            </a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- Behind the Craft -->
+  <section id="craft" class="pub-section pub-section-alt">
+    <div class="container">
+      <div class="section-header-row">
+        <div>
+          <span class="kicker">Behind the Craft</span>
+          <h2 class="section-heading">From Sidewalk Walk to Vintage Postcard</h2>
+          <p class="section-lead">
+            Every edition blends three disciplines—street photography, graphic poster design, and archival detective work—into a single tactile dispatch.
+          </p>
+        </div>
+      </div>
+
+      <div class="craft-steps">
+        <article class="craft-step-card">
+          <div class="craft-step-num">01</div>
+          <h3>Field Photography</h3>
+          <p style="font-size: 0.94rem; color: var(--wpa-text-muted);">
+            Every landmark begins on foot—studying morning lakefront light, cornice shadows, stepped brick rooflines, and street-level perspective directly from the sidewalk or harbor path.
+          </p>
+        </article>
+
+        <article class="craft-step-card">
+          <div class="craft-step-num">02</div>
+          <h3>1930s WPA Translation</h3>
+          <p style="font-size: 0.94rem; color: var(--wpa-text-muted);">
+            Each photograph is distilled into saturated, screen-print-inspired geometry—honoring the timeless visual grammar of Works Progress Administration travel posters and linen postcards.
+          </p>
+        </article>
+
+        <article class="craft-step-card">
+          <div class="craft-step-num">03</div>
+          <h3>Archival Research &amp; Story</h3>
+          <p style="font-size: 0.94rem; color: var(--wpa-text-muted);">
+            Old newspapers, preservation records, and neighbor conversations uncover the human stories inside the masonry—published on Substack and mapped permanently here on the Atlas.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="pub-section">
+    <div class="container">
+      <SubstackStrip
+        heading="Follow the Road to 100 Field Journals"
+        body="Join readers in Kenosha and across the country receiving each new Field Journal, visual story, and creative reflection directly from Substack."
+      />
+    </div>
+  </section>
+</SiteLayout>

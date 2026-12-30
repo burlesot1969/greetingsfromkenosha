@@ -1,0 +1,28 @@
+{
+  "id": "kenosha-05",
+  "slug": "no-05-southport-lighthouse",
+  "type": "field-journal",
+  "title": "Southport Lighthouse",
+  "address": "5117 4th Ave, Kenosha, WI 53140",
+  "lat": 42.58944,
+  "lng": -87.81583,
+  "edition": "No. 05",
+  "editionNum": 5,
+  "imageUrl": "/assets/Todd Burleson - 05.jpeg",
+  "summary": "The Sentinel on the Sands. Built in 1866 of Milwaukee Cream City brick, this 55-foot conical lighthouse stands as a timeless beacon on Simmons Island, preserving Kenosha's rich maritime heritage.",
+  "link": "https://whereimaginationtakesflight.substack.com/p/field-journal-no-05?r=4abqy&utm_campaign=post&utm_medium=web&showWelcomeOnShare=true",
+  "year": "1866",
+  "artist": "Todd Burleson",
+  "tags": [
+    "Lighthouse",
+    "Simmons Island",
+    "Cream City Brick",
+    "Historic Landmark",
+    "Lake Michigan"
+  ],
+  "trails": [
+    "simmons-island-maritime"
+  ],
+  "isDefault": true,
+  "dateAdded": "2026-09-12T21:26:00Z"
+}

@@ -1,0 +1,27 @@
+{
+  "id": "kenosha-00",
+  "slug": "no-00-greetings-from-kenosha-mural",
+  "type": "field-journal",
+  "title": "Greetings from Kenosha Mural",
+  "address": "5500 Sixth Ave, Kenosha, WI",
+  "lat": 42.5858139,
+  "lng": -87.8191389,
+  "edition": "No. 00",
+  "editionNum": 0,
+  "imageUrl": "/assets/Todd Burleson - 00.jpeg",
+  "summary": "Painted in 2018 by local artist Kelly Witte on the historic Jockey Factory Store building, this vibrant public art piece features hidden tributes to local history, including historic PCC streetcars and the Southport Light Station.",
+  "link": "https://whereimaginationtakesflight.substack.com/p/kenosha-through-a-new-lens?r=4abqy&utm_campaign=post-expanded-share&utm_medium=web",
+  "year": "2018",
+  "artist": "Kelly Witte",
+  "tags": [
+    "Mural",
+    "Public Art",
+    "Downtown",
+    "Historic Jockey Building"
+  ],
+  "trails": [
+    "downtown-56th-street-second-acts"
+  ],
+  "isDefault": true,
+  "dateAdded": "2026-09-07T17:30:00Z"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "kenosha-04",
+  "slug": "no-04-us-coast-guard-station-kenosha",
+  "type": "field-journal",
+  "title": "US Coast Guard Station Kenosha",
+  "address": "5036 4th Ave, Kenosha, WI 53140",
+  "lat": 42.59012,
+  "lng": -87.81681,
+  "edition": "No. 04",
+  "editionNum": 4,
+  "imageUrl": "/assets/Todd Burleson - 04.jpeg",
+  "summary": "If you walk the Simmons Island harbor path on a clear, sunny afternoon, the contrast is impossible to miss. To your left lies the serene, open basin of the Southport Marina, where pleasure boats rock gently against their slips, and gulls drift lazily overhead. But to your right, bounded by a security fence and brick perimeter at 5036 Fourth Avenue, is a disciplined hive of active-duty military life.",
+  "link": "https://whereimaginationtakesflight.substack.com/p/field-journal-no-04?r=4abqy&utm_campaign=post&utm_medium=web&showWelcomeOnShare=true",
+  "year": "1879",
+  "artist": "Todd Burleson",
+  "tags": [
+    "Coast Guard",
+    "Simmons Island",
+    "Historic Landmark",
+    "Maritime",
+    "Southport Marina"
+  ],
+  "trails": [
+    "simmons-island-maritime"
+  ],
+  "isDefault": true,
+  "dateAdded": "2026-09-12T20:15:00Z"
+}

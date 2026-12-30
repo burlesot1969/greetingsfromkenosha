@@ -1,0 +1,99 @@
+---
+import { getCollection } from 'astro:content';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import SubstackStrip from '../../components/SubstackStrip.astro';
+import { SITE } from '../../data/site';
+
+const rawStops = await getCollection('stops');
+const stops = rawStops.map((e) => e.data);
+const fieldJournals = stops.filter((s) => s.type === 'field-journal');
+const totalStops = stops.length;
+const progressPct = Math.min(100, Math.round((fieldJournals.length / SITE.goalEditions) * 100));
+---
+
+<SiteLayout
+  title={`Interactive Visual Features | ${SITE.name}`}
+  description="Bespoke multimedia visual essays, timelines, and interactive stories celebrating Kenosha’s landmarks, murals, and neighborhood craft."
+  image="/assets/mural/mural-brick-craft.jpeg"
+>
+  <section class="page-banner">
+    <div class="container">
+      <span class="kicker kicker-light">Long-Form Multimedia Stories</span>
+      <h1>INTERACTIVE <span>FEATURES</span></h1>
+      <p>
+        Some Kenosha stories deserve more than a single postcard. Our bespoke visual features combine photography, interactive timelines, charts, and neighborhood voices into standalone digital exhibits.
+      </p>
+    </div>
+  </section>
+
+  <section class="pub-section">
+    <div class="container">
+      <div class="feature-spotlight">
+        <div class="feature-spotlight-img">
+          <img
+            src="/assets/mural/mural-brick-craft.jpeg"
+            alt="Close-up 4:3 photograph of the Forward Together mural painted across the brick wall on 56th Street"
+          />
+        </div>
+        <div>
+          <span class="kicker kicker-light">Feature 01 &bull; Companion to Field Journal No. 28</span>
+          <h2>
+            FORWARD TOGETHER: <span>THE HUMAN STORY BEHIND KENOSHA’S LIVING WALL</span>
+          </h2>
+          <p>
+            Over seven busy days in August 2025, Yonder (Don Krumpos &amp; Erin LaBonte), David Carpenter, and local scholarship painters turned the west brick wall of 630 56th Street into a shared neighborhood landmark. Explore the data, crew profiles, 7-day paint sprint, and anatomy of the wall.
+          </p>
+          <div style="display: flex; flex-wrap: wrap; gap: 0.75rem;">
+            <a href="/features/forward-together" class="btn-wpa btn-wpa-primary">
+              <span>Launch Visual Feature</span>
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="9 18 15 12 9 6"/>
+              </svg>
+            </a>
+            <a href="/stops/no-28-forward-together-mural" class="btn-wpa btn-wpa-outline">
+              <span>View Stop No. 28 Dossier</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="wpa-panel" style="margin-top: 2rem; text-align: center;">
+        <span class="kicker">Coming Along the Road to {SITE.goalEditions}</span>
+        <h2 style="font-size: 2rem; margin: 0.35rem 0 0.5rem;">More Milestone Visual Stories Ahead</h2>
+        <p style="color: var(--wpa-text-muted); max-width: 60ch; margin: 0 auto 1.35rem;">
+          Future interactive features will explore Kenosha’s Cream City brick heritage, the historic PCC streetcar loop, Simmons Island lighthouses, and milestone dispatches on the way to Field Journal No. {SITE.goalEditions}.
+        </p>
+
+        <div class="quiet-progress-wrap" style="margin: 0 auto 1.5rem;">
+          <div class="quiet-progress-head">
+            <span>The Road to {SITE.goalEditions} Field Journals</span>
+            <strong>{fieldJournals.length} of {SITE.goalEditions} Published ({progressPct}%)</strong>
+          </div>
+          <div
+            class="quiet-progress-bar"
+            role="progressbar"
+            aria-label="Field Journals published toward 100-edition goal"
+            aria-valuenow={fieldJournals.length}
+            aria-valuemin={0}
+            aria-valuemax={SITE.goalEditions}
+          >
+            <div class="quiet-progress-fill" style={`width: ${progressPct}%;`}></div>
+          </div>
+        </div>
+
+        <a href="/atlas" class="btn-wpa btn-wpa-teal">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true">
+            <polygon points="12 2 19 21 12 17 5 21 12 2"/>
+          </svg>
+          <span>Explore All {totalStops} Stops on the Atlas</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="pub-section" style="padding-top: 0;">
+    <div class="container">
+      <SubstackStrip />
+    </div>
+  </section>
+</SiteLayout>

@@ -1,0 +1,30 @@
+{
+  "id": "kenosha-11",
+  "slug": "no-11-joseph-mccarthy-transportation-center-54th-street-carhouse",
+  "type": "field-journal",
+  "title": "Joseph McCarthy Transportation Center (54th Street Carhouse)",
+  "address": "724 54th Street, Kenosha, WI 53140",
+  "lat": 42.58688,
+  "lng": -87.82069,
+  "edition": "No. 11",
+  "editionNum": 11,
+  "imageUrl": "/assets/Todd Burleson - 11.jpeg",
+  "summary": "Above the Bays: History and City Colors from the Mezzanine View\n\nStanding on the metal grating of the mezzanine above the inspection pits of the 54th Street Carhouse, damp concrete and aged shop grease tell the story of Kenosha’s resilient streetcars. Built on a foundation of crushed concrete salvaged from the demolished AMC Auto Plant and Simmons Bedding factories, Kenosha’s historic PCC streetcar line returned heavy iron to the downtown lakefront in 2000 after a 68-year absence.",
+  "link": "https://whereimaginationtakesflight.substack.com/p/above-the-bays-history-and-city-colors?r=4abqy&utm_campaign=post&utm_medium=web&showWelcomeOnShare=true",
+  "year": "2000",
+  "artist": "Todd Burleson",
+  "tags": [
+    "Streetcar",
+    "PCC Streetcars",
+    "Carhouse",
+    "Transit Center",
+    "54th Street",
+    "Historic Transit",
+    "Lakefront"
+  ],
+  "trails": [
+    "pearl-street-trilogy-rails"
+  ],
+  "isDefault": true,
+  "dateAdded": "2026-10-12T23:40:00Z"
+}

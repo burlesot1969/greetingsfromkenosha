@@ -1,0 +1,297 @@
+---
+import { getCollection } from 'astro:content';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import PostcardCard from '../components/PostcardCard.astro';
+import SubstackStrip from '../components/SubstackStrip.astro';
+import { SITE, PRESERVATION_PARTNERS } from '../data/site';
+
+const rawStops = await getCollection('stops');
+const stops = rawStops
+  .map((entry) => entry.data)
+  .sort((a, b) => {
+    if (a.type !== b.type) return a.type === 'waypoint' ? 1 : -1;
+    return (b.editionNum ?? -1) - (a.editionNum ?? -1);
+  });
+
+const fieldJournals = stops.filter((s) => s.type === 'field-journal');
+const stopById = new Map(stops.map((s) => [s.id, s]));
+const progressPct = Math.min(100, Math.round((fieldJournals.length / SITE.goalEditions) * 100));
+
+// Curated warm starter trio: Latest dispatch + Iconic Mural + Big Red Lighthouse
+const latestDispatch = fieldJournals[0];
+const starterStops = [
+  latestDispatch,
+  stopById.get('kenosha-00'),
+  stopById.get('kenosha-07')
+].filter((s): s is NonNullable<typeof s> => Boolean(s));
+---
+
+<SiteLayout
+  title={`${SITE.name} — A Living History & Architectural Atlas`}
+  description={SITE.description}
+  image="/assets/Todd Burleson - 00.jpeg"
+>
+  <!-- Warm, Unhurried Welcome Hero -->
+  <section class="welcome-hero">
+    <div class="container">
+      <div class="welcome-hero-grid">
+        <div class="welcome-hero-copy">
+          <div class="welcome-seal-row">
+            <img
+              src="/assets/bigred-seal-dark.svg"
+              alt="Kenosha North Pier Lighthouse — Big Red Seal"
+              width="62"
+              height="62"
+            />
+            <div>
+              <span class="kicker kicker-light">Kenosha, Wisconsin &bull; Living History Atlas</span>
+              <p style="font-size: 0.85rem; color: #C5D4E3; margin-top: 0.1rem;">
+                By Todd Burleson
+              </p>
+            </div>
+          </div>
+
+          <h1 class="welcome-title">
+            SLOW DOWN.<br />LOOK UP.<br /><span>SEE KENOSHA.</span>
+          </h1>
+
+          <p class="welcome-lead">
+            Every corner of Kenosha holds a memory etched in brick, stone, and lakefront breeze. Born from the sunny optimism of 1930s WPA travel posters, <em>Greetings from Kenosha</em> reimagines our ordinary monuments as vintage postcards—paired with stories about the people and places that give a city its soul.
+          </p>
+
+          <p class="welcome-sub">
+            Whether Kenosha is your lifelong home or you’re visiting from afar for inspiration on how to see your own community differently—welcome in.
+          </p>
+
+          <div class="welcome-actions">
+            <a href="/atlas" class="btn-wpa btn-wpa-map-pulse">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true">
+                <path d="M20.5 3l-.16.03L15 5.1 9 3 3.36 4.9c-.21.07-.36.25-.36.48V20.5c0 .28.22.5.5.5l.16-.03L9 18.9l6 2.1 5.64-1.9c.21-.07.36-.25.36-.48V3.5c0-.28-.22-.5-.5-.5zM15 19l-6-2.11V5l6 2.11V19z"/>
+              </svg>
+              <span>Enter the Interactive Map</span>
+            </a>
+            <a href="/dispatches" class="btn-wpa btn-wpa-outline">
+              <span>Explore the Dispatches</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="welcome-hero-visual">
+          <a href="/stops/no-00-greetings-from-kenosha-mural" class="welcome-postcard-frame" aria-label="Explore Field Journal No. 00: Greetings from Kenosha Mural">
+            <img
+              src="/assets/Todd Burleson - 00.jpeg"
+              alt="Greetings from Kenosha 1930s WPA-style postcard artwork"
+            />
+            <div class="welcome-postcard-caption">
+              <span>Field Journal No. 00 &bull; Where the Journey Begins</span>
+              <strong>Greetings from Kenosha Mural</strong>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gentle 3-Card Taste: A Few Places to Begin -->
+  <section class="pub-section welcome-band">
+    <div class="container">
+      <div class="welcome-section-intro">
+        <span class="kicker">A Place to Begin</span>
+        <h2 class="section-heading">Three Postcards to Start Your Walk</h2>
+        <p class="section-lead" style="margin: 0.5rem auto 0;">
+          Click any postcard to inspect its 1930s linen reverse, see where it sits on the map, and read the full story on Substack.
+        </p>
+      </div>
+
+      <div class="postcard-grid">
+        {starterStops.map((stop) => (
+          <PostcardCard stop={stop} />
+        ))}
+      </div>
+
+      <div class="quiet-progress-wrap">
+        <div class="quiet-progress-head">
+          <span>The Road to {SITE.goalEditions} Field Journals</span>
+          <strong>{fieldJournals.length} of {SITE.goalEditions} Published</strong>
+        </div>
+        <div
+          class="quiet-progress-bar"
+          role="progressbar"
+          aria-label="Field Journals published toward 100-edition goal"
+          aria-valuenow={fieldJournals.length}
+          aria-valuemin={0}
+          aria-valuemax={SITE.goalEditions}
+        >
+          <div class="quiet-progress-fill" style={`width: ${progressPct}%;`}></div>
+        </div>
+        <div style="margin-top: 1.5rem; display: flex; justify-content: center; gap: 0.75rem; flex-wrap: wrap;">
+          <a href="/dispatches" class="btn-wpa btn-wpa-navy">
+            <span>Browse All Dispatches</span>
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="9 18 15 12 9 6"/>
+            </svg>
+          </a>
+          <a href="/tours" class="btn-wpa btn-wpa-outline">
+            <span>Explore Walking Tours</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Three Calm Doorways Into the Project -->
+  <section class="pub-section pub-section-alt welcome-band">
+    <div class="container">
+      <div class="welcome-section-intro">
+        <span class="kicker">Ways to Explore</span>
+        <h2 class="section-heading">Step Inside the Project</h2>
+      </div>
+
+      <div class="doorways-grid">
+        <a href="/atlas" class="doorway-card doorway-card-map-pulse">
+          <div class="doorway-top-row">
+            <span class="doorway-num">01 &bull; The Map</span>
+            <span class="doorway-live-pill">Interactive</span>
+          </div>
+          <h3>The Interactive WPA Atlas</h3>
+          <p>
+            Wander Historic Downtown Kenosha and Simmons Island on a custom 1930s map—complete with flippable postcards and a vintage Era Radio Jukebox.
+          </p>
+          <span class="doorway-link">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true">
+              <polygon points="12 2 19 21 12 17 5 21 12 2"/>
+            </svg>
+            <span>Open the Interactive Atlas</span>
+          </span>
+        </a>
+
+        <a href="/about" class="doorway-card">
+          <span class="doorway-num">02 &bull; The Craft</span>
+          <h3>Behind the Postcards</h3>
+          <p>
+            Meet creator Todd Burleson and see how sidewalk photography, graphic poster design, and archival detective work come together on the road to 100 editions.
+          </p>
+          <span class="doorway-link">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+              <circle cx="12" cy="13" r="4"/>
+            </svg>
+            <span>Read About &amp; Craft</span>
+          </span>
+        </a>
+
+        <a href="/goods" class="doorway-card">
+          <span class="doorway-num">03 &bull; In Town</span>
+          <h3>Prints, Postcards &amp; Preservation</h3>
+          <p>
+            Explore matted black &amp; white fine art prints and debut WPA postcards launching at Olafson &amp; Porter Vintage Goods—supporting local Kenosha history organizations.
+          </p>
+          <span class="doorway-link">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 9l1.5-5h15L21 9"/>
+              <path d="M4 9v10a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V9"/>
+              <path d="M9 20v-6h6v6"/>
+            </svg>
+            <span>View Prints &amp; Local Stockists</span>
+          </span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- One Quiet Visual Feature Spotlight -->
+  <section class="pub-section welcome-band">
+    <div class="container">
+      <div class="feature-spotlight">
+        <div class="feature-spotlight-img">
+          <img
+            src="/assets/mural/mural-brick-craft.jpeg"
+            alt="Close-up 4:3 photograph of the Forward Together community mural on 56th Street in Kenosha"
+            loading="lazy"
+          />
+        </div>
+        <div>
+          <span class="kicker kicker-light">Special Visual Story</span>
+          <h2>
+            FORWARD TOGETHER: <span>KENOSHA’S LIVING WALL</span>
+          </h2>
+          <p>
+            Over seven busy days in August 2025, local painters turned a 65-year-old 56th Street brick wall into something the whole neighborhood looks up at. Take an interactive look at the crew, the timeline, and the wall itself.
+          </p>
+          <a href="/features/forward-together" class="btn-wpa btn-wpa-primary">
+            <span>Read the Visual Story</span>
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="9 18 15 12 9 6"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Giving Back to Kenosha Civic Pledge -->
+  <section class="pub-section pub-section-alt welcome-band">
+    <div class="container">
+      <div class="giveback-band">
+        <div class="giveback-header">
+          <img
+            src="/assets/bigred-seal-light.svg"
+            alt="Big Red Lighthouse Seal"
+            width="58"
+            height="58"
+          />
+          <span class="kicker">Rooted in Community &bull; Giving Back</span>
+          <h2 class="section-heading">Preserving the History We Celebrate</h2>
+          <p class="section-lead" style="margin: 0.5rem auto 0;">
+            <em>Greetings from Kenosha</em> isn’t only about documenting our city’s brick, stone, and lakefront memories—it’s about helping protect them. Proceeds from our fine art prints, postcards, and local keepsakes support three beloved local institutions keeping Kenosha’s story alive:
+          </p>
+        </div>
+
+        <div class="giveback-partners-grid">
+          {PRESERVATION_PARTNERS.map((partner) => (
+            <article class="giveback-partner-card">
+              <h3>{partner.name}</h3>
+              <p>{partner.description}</p>
+              <div class="partner-links-stack">
+                {partner.links.map((orgLink) => (
+                  <a
+                    href={orgLink.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="elegant-inline-link"
+                  >
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <circle cx="12" cy="12" r="10"/>
+                      <line x1="2" y1="12" x2="22" y2="12"/>
+                      <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+                    </svg>
+                    <span>{orgLink.label}</span>
+                  </a>
+                ))}
+              </div>
+            </article>
+          ))}
+        </div>
+
+        <div style="text-align: center; margin-top: 2rem;">
+          <a href="/goods#support" class="elegant-action-link">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+            </svg>
+            <span>See Local Prints, Postcards &amp; Ways to Give Back</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gentle Substack Invitation -->
+  <section class="pub-section">
+    <div class="container">
+      <SubstackStrip
+        heading="Join the Journey on Substack"
+        body="Every new Field Journal arrives first in your inbox—free to read, with room to share your own memories of Kenosha (or the town you call home)."
+      />
+    </div>
+  </section>
+</SiteLayout>

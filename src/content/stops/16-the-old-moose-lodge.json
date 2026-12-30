@@ -1,0 +1,34 @@
+{
+  "id": "kenosha-16",
+  "slug": "no-16-the-old-moose-lodge",
+  "type": "field-journal",
+  "title": "The Old Moose Lodge",
+  "address": "1010 56th Street, Kenosha, WI 53140",
+  "lat": 42.5845396,
+  "lng": -87.8236784,
+  "edition": "No. 16",
+  "editionNum": 16,
+  "imageUrl": "/assets/Todd Burleson - 16.jpeg",
+  "summary": "Built in 1926–1927 by architect Joseph Lindl for Loyal Order of Moose Lodge No. 286, this working-class limestone fortress became The Union Club in 1943 before serving as the Kenosha County Administration Building.",
+  "link": "https://whereimaginationtakesflight.substack.com/p/field-journal-no-16-the-old-moose?r=4abqy&utm_campaign=post&utm_medium=web&showWelcomeOnShare=true",
+  "year": "1926",
+  "artist": "Todd Burleson",
+  "tags": [
+    "The Old Moose Lodge",
+    "Loyal Order of Moose",
+    "Lodge No. 286",
+    "Joseph Lindl",
+    "The Union Club",
+    "Civic Center Historic District",
+    "56th Street",
+    "10th Avenue",
+    "Labor History",
+    "Historic Architecture",
+    "Kenosha History"
+  ],
+  "trails": [
+    "civic-center-stone-monuments"
+  ],
+  "isDefault": true,
+  "dateAdded": "2026-10-29T12:38:00Z"
+}

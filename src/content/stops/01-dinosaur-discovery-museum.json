@@ -1,0 +1,27 @@
+{
+  "id": "kenosha-01",
+  "slug": "no-01-dinosaur-discovery-museum",
+  "type": "field-journal",
+  "title": "Dinosaur Discovery Museum",
+  "address": "5608 10th Avenue, Kenosha, WI",
+  "lat": 42.5839345,
+  "lng": -87.8234616,
+  "edition": "No. 01",
+  "editionNum": 1,
+  "imageUrl": "/assets/Todd Burleson - 01.jpeg",
+  "summary": "The Stone Fortress That Walked Across the Square. Housed in a historic 1908 neoclassical federal post office building on Library Square, this unique institution explores the evolutionary link between meat-eating theropod dinosaurs and modern birds.",
+  "link": "https://whereimaginationtakesflight.substack.com/p/field-journal?r=4abqy&utm_campaign=post-expanded-share&utm_medium=web",
+  "year": "1908",
+  "artist": "Todd Burleson",
+  "tags": [
+    "Museum",
+    "Civic Center",
+    "Historic Architecture",
+    "Paleontology"
+  ],
+  "trails": [
+    "civic-center-stone-monuments"
+  ],
+  "isDefault": true,
+  "dateAdded": "2026-09-08T00:00:00Z"
+}

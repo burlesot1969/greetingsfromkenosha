@@ -1,0 +1,62 @@
+---
+interface StopData {
+  id: string;
+  slug: string;
+  type: 'field-journal' | 'waypoint';
+  title: string;
+  address: string;
+  edition: string;
+  editionNum: number | null;
+  imageUrl: string;
+  summary: string;
+  year: string;
+  trails: string[];
+  featureUrl?: string;
+  isStockist?: boolean;
+}
+
+interface Props {
+  stop: StopData;
+}
+
+const { stop } = Astro.props;
+const isWaypoint = stop.type === 'waypoint';
+const badgeText = isWaypoint ? '✦ Waypoint' : (stop.edition || 'No. 00');
+const imgSrc = stop.imageUrl || '/assets/waypoint-placeholder.svg';
+---
+
+<a
+  href={`/stops/${stop.slug}`}
+  class="postcard-card"
+  data-stop-type={stop.type}
+  data-trails={stop.trails.join(',')}
+  data-search={`${stop.edition} ${stop.title} ${stop.address} ${stop.year}`.toLowerCase()}
+>
+  <div class="postcard-card-media">
+    <img src={imgSrc} alt={`${badgeText}: ${stop.title}`} loading="lazy" decoding="async" />
+    <span class:list={['postcard-card-badge', { 'is-waypoint': isWaypoint }]}>
+      {badgeText}
+    </span>
+    {stop.featureUrl && (
+      <span class="postcard-card-ribbon">Interactive Feature</span>
+    )}
+    {!stop.featureUrl && stop.isStockist && (
+      <span class="postcard-card-ribbon" style="background: #2B6870;">Local Stockist</span>
+    )}
+  </div>
+
+  <div class="postcard-card-body">
+    <div class="postcard-card-meta">
+      <span>{stop.year}</span>
+      <span>{stop.address.replace(/, Kenosha, WI.*/i, '').replace(/ Kenosha WI.*/i, '')}</span>
+    </div>
+    <h3 class="postcard-card-title">{stop.title}</h3>
+    <p class="postcard-card-excerpt">{stop.summary}</p>
+    <div class="postcard-card-footer">
+      <span>Open Stop Dossier</span>
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="9 18 15 12 9 6"/>
+      </svg>
+    </div>
+  </div>
+</a>

@@ -1,0 +1,360 @@
+---
+import { getCollection } from 'astro:content';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import PostcardCard from '../../components/PostcardCard.astro';
+import SubstackStrip from '../../components/SubstackStrip.astro';
+import { SITE } from '../../data/site';
+import { TRAILS } from '../../data/trails';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('stops');
+  const sorted = entries
+    .map((e) => e.data)
+    .sort((a, b) => {
+      if (a.type !== b.type) return a.type === 'waypoint' ? 1 : -1;
+      return (a.editionNum ?? 999) - (b.editionNum ?? 999);
+    });
+
+  return sorted.map((stop, idx) => ({
+    params: { slug: stop.slug },
+    props: {
+      stop,
+      prevStop: idx > 0 ? sorted[idx - 1] : null,
+      nextStop: idx < sorted.length - 1 ? sorted[idx + 1] : null,
+      allStops: sorted
+    }
+  }));
+}
+
+const { stop, prevStop, nextStop, allStops } = Astro.props;
+const isWaypoint = stop.type === 'waypoint';
+const badgeLabel = isWaypoint ? '✦ Companion Waypoint' : stop.edition;
+const imgSrc = stop.imageUrl || '/assets/waypoint-placeholder.svg';
+
+function formatDMS(decimal: number, isLat: boolean) {
+  const dir = isLat ? (decimal >= 0 ? 'N' : 'S') : decimal >= 0 ? 'E' : 'W';
+  const abs = Math.abs(decimal);
+  const deg = Math.floor(abs);
+  const minFloat = (abs - deg) * 60;
+  const min = Math.floor(minFloat);
+  const sec = ((minFloat - min) * 60).toFixed(1);
+  return `${deg}°${String(min).padStart(2, '0')}'${sec.padStart(4, '0')}"${dir}`;
+}
+
+const dmsCoords = `${formatDMS(stop.lat, true)} ${formatDMS(stop.lng, false)}`;
+const matchingTrails = TRAILS.filter((t) => stop.trails.includes(t.id));
+const relatedStops = allStops
+  .filter(
+    (s) =>
+      s.id !== stop.id &&
+      s.trails.some((tid) => stop.trails.includes(tid))
+  )
+  .slice(0, 3);
+---
+
+<SiteLayout
+  title={`${badgeLabel}: ${stop.title} | ${SITE.name}`}
+  description={stop.summary}
+  image={imgSrc}
+  type="article"
+>
+  <section class="dossier-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/dispatches">Dispatches</a>
+        <span>/</span>
+        <span>{isWaypoint ? 'Waypoints' : 'Field Journals'}</span>
+        <span>/</span>
+        <span style="color: #FFF;">{badgeLabel}</span>
+      </nav>
+
+      <div class="dossier-grid">
+        <!-- Left: Interactive 3D Flippable Linen Postcard -->
+        <div>
+          <div class="dossier-postcard-stage">
+            <div
+              id="dossier-postcard-flipper"
+              class="dossier-postcard-flipper"
+              role="button"
+              tabindex="0"
+              aria-label="Flip postcard between artwork front and 1930s linen back"
+            >
+              <div class="dossier-face dossier-face-front">
+                <img src={imgSrc} alt={`${badgeLabel}: ${stop.title} WPA Postcard`} />
+              </div>
+
+              <div class="dossier-face dossier-face-back">
+                <div>
+                  <div class="dossier-back-top">
+                    <div class="dossier-postmark">
+                      <span>KENOSHA</span>
+                      <span>WIS.</span>
+                      <span>1936</span>
+                    </div>
+                    <div style="text-align: center; flex: 1; padding: 0 0.75rem;">
+                      <div style="font-family: var(--font-vintage-sans); font-size: 0.7rem; font-weight: 800; letter-spacing: 0.14em; color: var(--wpa-ink-navy);">
+                        POST CARD &bull; GREETINGS FROM KENOSHA
+                      </div>
+                      <div style="font-family: var(--font-display); font-size: 1.25rem; color: var(--wpa-terracotta-dark); letter-spacing: 0.06em;">
+                        {isWaypoint ? 'WAYPOINT EDITION' : `FIELD JOURNAL ${stop.edition.toUpperCase()}`}
+                      </div>
+                    </div>
+                    <div class="dossier-stamp">
+                      <div style="font-size: 0.62rem;">U.S. POSTAGE</div>
+                      <div style="font-size: 1.3rem;">3¢</div>
+                      <div style="font-size: 0.58rem;">WPA WIS.</div>
+                    </div>
+                  </div>
+
+                  <div class="dossier-back-cols">
+                    <div class="dossier-back-left">
+                      <span class="dossier-back-label">Curator Field Notes</span>
+                      <p>{stop.summary}</p>
+                    </div>
+                    <div>
+                      <span class="dossier-back-label">Landmark Destination</span>
+                      <div class="dossier-address-line">{stop.title}</div>
+                      <div class="dossier-address-line">{stop.address}</div>
+                      <div class="dossier-address-line">Kenosha, Wisconsin</div>
+                      <div class="dossier-address-line" style="font-size: 0.74rem; color: var(--wpa-teal-dark);">
+                        {dmsCoords}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div style="display: flex; align-items: center; gap: 0.65rem; padding-top: 0.85rem; margin-top: 0.85rem; border-top: 1px dashed rgba(29,45,68,0.3); font-size: 0.74rem; color: var(--wpa-text-muted);">
+                  <img src="/assets/bigred-seal-light.svg" alt="" width="28" height="28" aria-hidden="true" />
+                  <span>1930s WPA Style Linen Reproduction &bull; Art &amp; Photography by {stop.artist}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="dossier-flip-bar">
+            <button id="btn-dossier-flip" type="button" class="btn-wpa btn-wpa-outline">
+              <span>Flip Postcard Back &#10226;</span>
+            </button>
+            <span style="font-size: 0.82rem; color: #B7C7D8;">
+              Tip: Click the postcard or press <strong>F</strong> to inspect the 1930s linen reverse
+            </span>
+          </div>
+        </div>
+
+        <!-- Right: Editorial Metadata & Substack Bridge -->
+        <aside class="dossier-info-card">
+          <span class="kicker kicker-light">
+            {isWaypoint ? 'Companion Waypoint' : `Field Journal ${stop.edition}`} &bull; {stop.year}
+          </span>
+          <h1 class="dossier-title">{stop.title}</h1>
+          <p class="dossier-address">{stop.address}</p>
+
+          {stop.isStockist && (
+            <div style="background: rgba(43, 104, 112, 0.35); border: 1.5px solid var(--wpa-ochre-gold); border-radius: 7px; padding: 0.75rem 0.9rem; margin-bottom: 1.15rem; font-size: 0.88rem;">
+              <strong style="color: var(--wpa-ochre-gold);">Local Stockist Partner:</strong> Pick up Greetings from Kenosha pins, stickers, and postcards in person right here! <a href="/goods#stockists" style="color: #FFF; text-decoration: underline;">See local goods</a>
+            </div>
+          )}
+
+          <p class="dossier-summary">{stop.summary}</p>
+
+          <div class="dossier-cta-stack">
+            {stop.link && (
+              <a
+                href={stop.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-wpa btn-wpa-primary"
+              >
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
+                  <path d="M4 4h16v2.5H4V4zm0 4.5h16V11H4V8.5zm0 4.5h16v8l-8-4.5L4 21v-8z"/>
+                </svg>
+                <span>Read Full Field Journal on Substack</span>
+              </a>
+            )}
+            <a href={`/atlas#${stop.id}`} class="btn-wpa btn-wpa-teal">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true">
+                <polygon points="12 2 19 21 12 17 5 21 12 2"/>
+              </svg>
+              <span>Explore Pin on Interactive Atlas</span>
+            </a>
+            {stop.featureUrl && (
+              <a href={stop.featureUrl} class="btn-wpa btn-wpa-outline">
+                <span>{stop.featureTitle || 'Explore Companion Visual Feature'}</span>
+              </a>
+            )}
+          </div>
+
+          <div class="dossier-meta-grid">
+            <div>
+              <div class="dossier-meta-label">Era / Built</div>
+              <div class="dossier-meta-val">{stop.year}</div>
+            </div>
+            <div>
+              <div class="dossier-meta-label">Artwork Credit</div>
+              <div class="dossier-meta-val">{stop.artist}</div>
+            </div>
+            <div>
+              <div class="dossier-meta-label">Coordinates</div>
+              <div class="dossier-meta-val" style="font-family: monospace; font-size: 0.82rem;">{dmsCoords}</div>
+            </div>
+            <div>
+              <div class="dossier-meta-label">Directions</div>
+              <div class="dossier-meta-val">
+                <a
+                  href={`https://www.google.com/maps/search/?api=1&query=${stop.lat},${stop.lng}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style="color: var(--wpa-ochre-gold); text-decoration: underline;"
+                >
+                  Open in Google Maps
+                </a>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- Context, Trails & Tags -->
+  <section class="pub-section">
+    <div class="container">
+      <div class="two-col-editorial">
+        <div class="wpa-panel">
+          <span class="kicker">Story Context &amp; Themes</span>
+          <h2 style="font-size: 2rem; margin: 0.35rem 0 0.75rem;">Part of the Living Atlas</h2>
+          <p style="color: var(--wpa-text-muted); margin-bottom: 1rem;">
+            Each Stop Dossier anchors a landmark permanently at <code>greetingsfromkenosha.com</code>—connecting its 1930s WPA postcard art, exact street coordinates, neighborhood story trail, and the complete long-form Field Journal on Substack.
+          </p>
+
+          {stop.tags.length > 0 && (
+            <div class="tag-cloud" aria-label="Landmark tags">
+              {stop.tags.map((tag) => (
+                <span class="tag-chip">{tag}</span>
+              ))}
+            </div>
+          )}
+        </div>
+
+        <div class="wpa-panel">
+          <span class="kicker">Curated Walking Trail</span>
+          {matchingTrails.length > 0 ? (
+            matchingTrails.map((trail) => (
+              <div style="margin-top: 0.4rem;">
+                <h2 style="font-size: 1.85rem; line-height: 1.05; margin-bottom: 0.35rem;">{trail.title}</h2>
+                <p style="font-family: var(--font-serif); font-style: italic; color: var(--wpa-teal-dark); margin-bottom: 0.65rem;">
+                  {trail.subtitle} &bull; {trail.walkingEstimate}
+                </p>
+                <p style="font-size: 0.92rem; color: var(--wpa-text-muted); margin-bottom: 1rem;">
+                  {trail.description}
+                </p>
+                <div style="display: flex; flex-wrap: wrap; gap: 0.65rem;">
+                  <a href={`/atlas?tour=${trail.id}`} class="btn-wpa btn-wpa-teal">
+                    <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true">
+                      <polygon points="12 2 19 21 12 17 5 21 12 2"/>
+                    </svg>
+                    <span>Start Guided Tour</span>
+                  </a>
+                  <a href="/tours" class="btn-wpa btn-wpa-outline">All Tours</a>
+                </div>
+              </div>
+            ))
+          ) : (
+            <p style="color: var(--wpa-text-muted); margin-top: 0.5rem;">
+              Explore this stop alongside the full historic downtown grid on the Interactive Atlas.
+            </p>
+          )}
+        </div>
+      </div>
+
+      <!-- Prev / Next Edition Navigation -->
+      <div class="stop-nav-row">
+        {prevStop ? (
+          <a href={`/stops/${prevStop.slug}`} class="stop-nav-card">
+            <div class="stop-nav-dir">Previous Stop &bull; {prevStop.type === 'waypoint' ? 'Waypoint' : prevStop.edition}</div>
+            <div class="stop-nav-title">{prevStop.title}</div>
+          </a>
+        ) : <div />}
+
+        {nextStop ? (
+          <a href={`/stops/${nextStop.slug}`} class="stop-nav-card" style="text-align: right;">
+            <div class="stop-nav-dir">Next Stop &bull; {nextStop.type === 'waypoint' ? 'Waypoint' : nextStop.edition}</div>
+            <div class="stop-nav-title">{nextStop.title}</div>
+          </a>
+        ) : <div />}
+      </div>
+    </div>
+  </section>
+
+  {relatedStops.length > 0 && (
+    <section class="pub-section pub-section-alt">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <span class="kicker">Nearby Along This Trail</span>
+            <h2 class="section-heading">Keep Wandering Kenosha</h2>
+          </div>
+          <a href="/dispatches" class="btn-wpa btn-wpa-outline">All Dispatches</a>
+        </div>
+        <div class="postcard-grid">
+          {relatedStops.map((rel) => (
+            <PostcardCard stop={rel} />
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="pub-section">
+    <div class="container">
+      <SubstackStrip />
+    </div>
+  </section>
+</SiteLayout>
+
+<script>
+  const flipper = document.getElementById('dossier-postcard-flipper');
+  const flipBtn = document.getElementById('btn-dossier-flip');
+  let flipAudio: HTMLAudioElement | null = null;
+
+  const toggleFlip = () => {
+    if (!flipper) return;
+    const flipped = flipper.classList.toggle('is-flipped');
+    if (flipBtn) {
+      flipBtn.innerHTML = flipped
+        ? '<span>Show Postcard Artwork &#10226;</span>'
+        : '<span>Flip Postcard Back &#10226;</span>';
+    }
+    try {
+      if (!flipAudio) {
+        flipAudio = new Audio('/assets/card-flip.mp3');
+        flipAudio.volume = 0.35;
+      }
+      flipAudio.currentTime = 0;
+      flipAudio.play().catch(() => {});
+    } catch {}
+  };
+
+  if (flipper) {
+    flipper.addEventListener('click', toggleFlip);
+    flipper.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        toggleFlip();
+      }
+    });
+  }
+
+  if (flipBtn) {
+    flipBtn.addEventListener('click', toggleFlip);
+  }
+
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'f' || e.key === 'F') {
+      const tag = document.activeElement?.tagName;
+      if (tag !== 'INPUT' && tag !== 'TEXTAREA') {
+        toggleFlip();
+      }
+    }
+  });
+</script>

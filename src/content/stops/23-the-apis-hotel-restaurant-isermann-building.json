@@ -1,0 +1,37 @@
+{
+  "id": "kenosha-23",
+  "slug": "no-23-the-apis-hotel-restaurant-isermann-building",
+  "type": "field-journal",
+  "title": "The Apis Hotel & Restaurant (Isermann Building)",
+  "address": "614 56th Street, Kenosha, WI 53140",
+  "lat": 42.58522,
+  "lng": -87.8193723,
+  "edition": "No. 23",
+  "editionNum": 23,
+  "imageUrl": "/assets/Todd Burleson - 23.jpeg",
+  "summary": "Opened in 1914 at 614 56th Street as Isermann Brothers Clothiers with a Chicago School mezzanine and basement bowling alley, and later home to Furr by Us, it was restored by Paul Campagna as The Apis Hotel & Restaurant.",
+  "link": "https://whereimaginationtakesflight.substack.com/p/field-journal-no-23-apis-hotel-and?r=4abqy&utm_campaign=post&utm_medium=web&showWelcomeOnShare=true",
+  "year": "1914",
+  "artist": "Todd Burleson",
+  "tags": [
+    "The Apis Hotel & Restaurant",
+    "Apis Hotel & Restaurant",
+    "Isermann Building",
+    "Isermann Brothers Clothiers",
+    "National Bowling Alley",
+    "Furr by Us",
+    "Mary Kipp",
+    "Paul Campagna",
+    "Chicago School Architecture",
+    "56th Street",
+    "Market Street",
+    "Downtown",
+    "Historic Architecture",
+    "Kenosha History"
+  ],
+  "trails": [
+    "downtown-56th-street-second-acts"
+  ],
+  "isDefault": true,
+  "dateAdded": "2026-11-24T04:00:00Z"
+}

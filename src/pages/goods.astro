@@ -1,0 +1,456 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import SubstackStrip from '../components/SubstackStrip.astro';
+import {
+  SITE,
+  STOCKISTS,
+  MONOCHROME_PRINTS,
+  DEBUT_POSTCARDS,
+  PRESERVATION_PARTNERS
+} from '../data/site';
+---
+
+<SiteLayout
+  title={`Fine Art Prints, Postcards & Local Stockists | ${SITE.name}`}
+  description="Explore Todd Burleson’s Greetings from Kenosha Monochrome Edition matted black & white fine art prints and debut WPA postcards—launching in downtown Kenosha at Olafson & Porter Vintage Goods."
+  image="/assets/goods/monochrome-gallery-card.jpg"
+>
+  <section class="page-banner">
+    <div class="container">
+      <span class="kicker kicker-light">Fine Art Prints, Postcards &amp; Local Stockists</span>
+      <h1>GOODS, GALLERY PRINTS &amp; <span>GIVING BACK</span></h1>
+      <p>
+        Bring a piece of Kenosha’s living history home—starting with matted black &amp; white fine art photographs and vintage-inspired postcards at Olafson &amp; Porter Vintage Goods, with proceeds supporting local historic preservation.
+      </p>
+    </div>
+  </section>
+
+  <!-- Featured Debut: Monochrome Edition Fine Art Photography -->
+  <section id="monochrome" class="pub-section">
+    <div class="container">
+      <div class="monochrome-feature-grid">
+        <button
+          type="button"
+          class="monochrome-gallery-card-btn"
+          data-lightbox-src="/assets/goods/monochrome-gallery-card.jpg"
+          data-lightbox-title="Greetings from Kenosha — Monochrome Edition Gallery Card"
+          data-lightbox-caption="8×10 True Black & White Photographic Prints • Matted to 11×14 • Ready to Frame • Available at Olafson & Porter Vintage Goods"
+        >
+          <img
+            src="/assets/goods/monochrome-gallery-card.jpg"
+            alt="Todd Burleson Fine Art Photography — Greetings from Kenosha Monochrome Edition Gallery Card"
+          />
+        </button>
+
+        <div>
+          <span class="kicker">Debut Fine Art Release &bull; Launching at Olafson &amp; Porter</span>
+          <h2 class="section-heading" style="margin: 0.4rem 0 0.75rem;">
+            Monochrome Edition
+          </h2>
+          <p style="font-family: var(--font-serif); font-style: italic; font-size: 1.08rem; color: var(--wpa-teal-dark); margin-bottom: 1rem;">
+            8&times;10 True Black &amp; White Photographic Prints &bull; Matted to 11&times;14 &bull; Ready to Frame
+          </p>
+          <p style="color: var(--wpa-text-muted); margin-bottom: 1rem;">
+            Alongside the colorful 1930s WPA postcard series, the <strong>Monochrome Edition</strong> celebrates the quiet drama of Kenosha in pure silver-toned light and shadow—from breaking waves at North Pier Light to the cast-iron spiral staircase inside the 1866 Southport Lighthouse and PCC Car 4616 gliding past the harbor.
+          </p>
+          <p style="color: var(--wpa-text-muted); margin-bottom: 1.5rem;">
+            Each print is individually matted to a standard 11&times;14 frame size and available in person at <strong>Olafson &amp; Porter Vintage Goods</strong> (5000 7th Ave) in downtown Kenosha.
+          </p>
+          <div style="display: flex; flex-wrap: wrap; gap: 0.75rem;">
+            <a href="#stockists" class="elegant-action-link">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+              <span>Find at Olafson &amp; Porter</span>
+            </a>
+            <a href="#monochrome-gallery" class="elegant-action-link">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="2"/>
+                <circle cx="8.5" cy="8.5" r="1.5"/>
+                <polyline points="21 15 16 10 5 21"/>
+              </svg>
+              <span>Inspect All 5 Prints</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5 Matted Prints Gallery Grid -->
+      <div id="monochrome-gallery" class="monochrome-strip-wrap">
+        <div class="monochrome-strip-header">
+          <span class="kicker">Click Any Photograph to Inspect</span>
+          <p style="font-size: 0.9rem; color: var(--wpa-text-muted);">
+            Five inaugural fine art prints in the Monochrome Edition
+          </p>
+        </div>
+
+        <div class="monochrome-prints-grid">
+          {MONOCHROME_PRINTS.map((print) => (
+            <figure class="matted-print-card">
+              <button
+                type="button"
+                class="matted-print-frame"
+                data-lightbox-src={print.image}
+                data-lightbox-title={print.title}
+                data-lightbox-caption={`${print.caption} — 8×10 True Black & White Print, Matted to 11×14`}
+                aria-label={`Inspect ${print.title} fine art print`}
+              >
+                <div class="matted-print-mat">
+                  <img src={print.image} alt={print.title} loading="lazy" />
+                </div>
+              </button>
+              <figcaption class="matted-print-caption">
+                <strong>{print.title}</strong>
+                <span>{print.caption}</span>
+                {print.stopSlug && (
+                  <a href={`/stops/${print.stopSlug}`} class="elegant-inline-link elegant-inline-link-teal" style="margin-top: 0.35rem;">
+                    <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                      <circle cx="12" cy="10" r="3"/>
+                    </svg>
+                    <span>Explore Landmark Story</span>
+                  </a>
+                )}
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Debut Printed Postcards + Real Postcard Back -->
+  <section id="postcards" class="pub-section pub-section-alt">
+    <div class="container">
+      <div class="section-header-row">
+        <div>
+          <span class="kicker">Debut Print Edition &bull; Launching in Store</span>
+          <h2 class="section-heading">WPA Collector Postcards</h2>
+          <p class="section-lead">
+            Five flagship landmarks printed on tactile vintage-style card stock—complete with the Big Red seal and a scannable QR code on the reverse linking straight back to the map and stories.
+          </p>
+        </div>
+      </div>
+
+      <div class="debut-postcards-grid">
+        {DEBUT_POSTCARDS.map((card) => (
+          <a href={`/stops/${card.slug}`} class="debut-postcard-tile">
+            <div class="debut-postcard-img">
+              <img src={card.image} alt={`${card.edition}: ${card.title} Postcard`} loading="lazy" />
+            </div>
+            <div class="debut-postcard-meta">
+              <span class="kicker" style="font-size: 0.68rem;">{card.edition}</span>
+              <strong>{card.title}</strong>
+            </div>
+          </a>
+        ))}
+
+        <button
+          type="button"
+          class="debut-postcard-tile debut-postcard-back-tile"
+          data-lightbox-src="/assets/goods/postcard-back-print.jpg"
+          data-lightbox-title="Official Greetings from Kenosha Postcard Reverse"
+          data-lightbox-caption="Printed with the Big Red Lighthouse seal, scannable map QR code, and our pledge supporting the Kenosha History Center, Kenosha Public Museums, and Kenosha Streetcar Society."
+        >
+          <div class="debut-postcard-img">
+            <img src="/assets/goods/postcard-back-print.jpg" alt="Printed reverse of Greetings from Kenosha postcard with Big Red seal and QR code" loading="lazy" />
+          </div>
+          <div class="debut-postcard-meta">
+            <span class="kicker" style="font-size: 0.68rem;">Printed Reverse</span>
+            <strong>Big Red Seal &amp; QR Map Link</strong>
+          </div>
+        </button>
+      </div>
+
+      <!-- Keepsakes & Upcoming Online POD Row -->
+      <div class="goods-showcase-grid" style="margin-top: 2.5rem;">
+        <article class="goods-item-card">
+          <div class="goods-item-img goods-item-img-seal">
+            <img
+              src="/assets/bigred-seal-dark.svg"
+              alt="Big Red Kenosha North Pier Lighthouse Circular Seal — Enamel Pin Artwork"
+              style="width: 175px; height: 175px;"
+            />
+          </div>
+          <div class="goods-item-body">
+            <span class="kicker">Local Kenosha Exclusive</span>
+            <h3>Big Red Lighthouse Enamel Pin</h3>
+            <p style="font-size: 0.92rem; color: var(--wpa-text-muted); flex: 1;">
+              Our signature circular pin honoring the iconic 1906 Kenosha North Pierhead Light. Crafted in small batches exclusively for local Kenosha stockists.
+            </p>
+            <a href="#stockists" class="elegant-action-link">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+              <span>Find in Kenosha Shops</span>
+            </a>
+          </div>
+        </article>
+
+        <article class="goods-item-card">
+          <div class="goods-item-img">
+            <img
+              src="/assets/logo-sticker-emblem.png"
+              alt="Greetings from Kenosha Circular Vintage Emblem Sticker"
+              style="max-height: 185px;"
+            />
+          </div>
+          <div class="goods-item-body">
+            <span class="kicker">In Stores &amp; Coming Online</span>
+            <h3>WPA Emblem Die-Cut Stickers</h3>
+            <p style="font-size: 0.92rem; color: var(--wpa-text-muted); flex: 1;">
+              Thick, weatherproof vinyl stickers featuring the Greetings from Kenosha circular emblem—built for water bottles, notebooks, laptops, and travel coolers.
+            </p>
+            <a href="#stockists" class="elegant-action-link">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 9l1.5-5h15L21 9"/>
+                <path d="M4 9v10a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V9"/>
+                <path d="M9 20v-6h6v6"/>
+              </svg>
+              <span>View Local Stockists</span>
+            </a>
+          </div>
+        </article>
+
+        <article class="goods-item-card">
+          <div class="goods-item-img" style="padding: 0;">
+            <img
+              src="/assets/Todd Burleson - 00.jpeg"
+              alt="Greetings from Kenosha WPA Postcard Art Prints"
+              style="width: 100%; height: 100%; object-fit: cover;"
+            />
+          </div>
+          <div class="goods-item-body">
+            <span class="kicker">Online POD Coming Soon</span>
+            <h3>Online Print-on-Demand Shop</h3>
+            <p style="font-size: 0.92rem; color: var(--wpa-text-muted); flex: 1;">
+              Living outside Kenosha? Archival WPA poster prints, stickers, and fine art editions shipped straight to your door are coming soon via our print-on-demand storefront.
+            </p>
+            <a
+              href={SITE.substackSeriesUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="elegant-action-link"
+            >
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true">
+                <path d="M4 4h16v2.5H4V4zm0 4.5h16V11H4V8.5zm0 4.5h16v8l-8-4.5L4 21v-8z"/>
+              </svg>
+              <span>Get Launch Notice on Substack</span>
+            </a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Local Stockists Directory -->
+  <section id="stockists" class="pub-section">
+    <div class="container">
+      <div class="section-header-row">
+        <div>
+          <span class="kicker">Find Us Locally in Kenosha</span>
+          <h2 class="section-heading">Downtown Stockists &amp; Partners</h2>
+          <p class="section-lead">
+            Supporting local independent shops is part of the mission. Pick up Monochrome Edition prints, postcards, and keepsakes in person while you explore historic downtown.
+          </p>
+        </div>
+      </div>
+
+      <div class="two-col-editorial">
+        <div style="display: flex; flex-direction: column; gap: 1.25rem;">
+          {STOCKISTS.map((shop) => (
+            <article class="wpa-panel">
+              <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 0.5rem;">
+                <span class="kicker">{shop.neighborhood}</span>
+                <span style="background: var(--wpa-sage-dark); color: #FFF; font-family: var(--font-vintage-sans); font-size: 0.7rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.22rem 0.6rem; border-radius: 4px;">
+                  Launching Soon in Store
+                </span>
+              </div>
+              <h3 style="font-size: 2rem; margin-bottom: 0.25rem;">{shop.name}</h3>
+              <p style="font-family: var(--font-vintage-sans); font-weight: 700; font-size: 0.88rem; color: var(--wpa-teal-dark); margin-bottom: 0.85rem;">
+                {shop.address}
+              </p>
+              <p style="color: var(--wpa-text-muted); margin-bottom: 1rem;">{shop.note}</p>
+              <div class="tag-cloud" style="margin-bottom: 1.25rem;">
+                {shop.items.map((item) => (
+                  <span class="tag-chip">{item}</span>
+                ))}
+              </div>
+              {shop.stopSlug && (
+                <a href={`/stops/${shop.stopSlug}`} class="elegant-action-link">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="5" width="18" height="14" rx="2"/>
+                    <path d="M3 10h18"/>
+                  </svg>
+                  <span>Read Field Journal No. 03</span>
+                </a>
+              )}
+            </article>
+          ))}
+        </div>
+
+        <aside class="wpa-panel" style="background: var(--wpa-cream-bg);">
+          <span class="kicker">Carry Greetings from Kenosha</span>
+          <h3 style="font-size: 1.85rem; margin: 0.35rem 0 0.75rem;">Run a Local Shop, Museum Gift Shop, or Have a Connection?</h3>
+          <p style="font-size: 0.94rem; color: var(--wpa-text-muted); margin-bottom: 1rem;">
+            We’re thoughtfully expanding to <strong>2–4 local Kenosha shops, museum gift shops, and visitor spots</strong> this year through simple consignment arrangements—featuring matted fine art prints, postcards, stickers, and Big Red enamel pins.
+          </p>
+          <p style="font-size: 0.92rem; color: var(--wpa-text-muted); margin-bottom: 1.35rem;">
+            Know a shop owner, museum buyer, or downtown space where <em>Greetings from Kenosha</em> would feel right at home? I’d love to connect.
+          </p>
+          <div class="elegant-link-list">
+            <a
+              href={SITE.creatorSiteUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="elegant-link-row"
+            >
+              <span class="elegant-link-icon elegant-link-icon-light" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                  <polyline points="22,6 12,13 2,6"/>
+                </svg>
+              </span>
+              <span class="elegant-link-text">
+                <strong>Connect with Todd Burleson</strong>
+                <small>Reach out via toddburlesonwonders.com</small>
+              </span>
+            </a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- Support & Give Back Section -->
+  <section id="support" class="pub-section pub-section-alt">
+    <div class="container">
+      <div class="section-header-row">
+        <div>
+          <span class="kicker">Preserving Kenosha Together</span>
+          <h2 class="section-heading">Support &amp; Give Back</h2>
+          <p class="section-lead">
+            As printed on the back of every postcard, proceeds from Greetings from Kenosha goods help support the <strong>Kenosha History Center</strong>, <strong>Kenosha Public Museums</strong>, and the <strong>Kenosha Streetcar Society</strong>—the local stewards protecting our city’s history.
+          </p>
+        </div>
+      </div>
+
+      <!-- Row 1: Three Preservation Beneficiaries Side-by-Side -->
+      <div class="giveback-partners-grid">
+        {PRESERVATION_PARTNERS.map((partner) => (
+          <article class="giveback-partner-card">
+            <span class="kicker" style="font-size: 0.68rem; margin-bottom: 0.3rem;">Direct Tax-Deductible Giving</span>
+            <h3>{partner.name}</h3>
+            <p>{partner.description}</p>
+            <div class="partner-links-stack">
+              {partner.links.map((orgLink) => (
+                <a href={orgLink.url} target="_blank" rel="noopener noreferrer" class="elegant-inline-link">
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10"/>
+                    <line x1="2" y1="12" x2="22" y2="12"/>
+                    <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+                  </svg>
+                  <span>{orgLink.label}</span>
+                </a>
+              ))}
+              <a href={`/stops/${partner.stopSlug}`} class="elegant-inline-link elegant-inline-link-teal">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                  <circle cx="12" cy="10" r="3"/>
+                </svg>
+                <span>View Stop Dossier</span>
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <!-- Row 2: Wide Horizontal Fuel the Living Atlas Banner -->
+      <article class="wpa-panel creator-card support-horizontal-banner">
+        <div>
+          <span class="kicker kicker-light">Fuel the Living Atlas</span>
+          <h3 style="color: #FFF; font-size: 2rem; margin: 0.35rem 0 0.65rem;">Support the Road to 100 Field Journals</h3>
+          <p style="color: #D7E1EC; font-size: 0.95rem; max-width: 62ch; margin-bottom: 1rem;">
+            Every Field Journal takes hours of sidewalk photography, archival newspaper digging, poster craft, and writing. Three easy ways to help keep the project independent and growing:
+          </p>
+          <ul class="support-horizontal-list">
+            <li>&#10022; Subscribe (free or paid) to <strong>Where Imagination Takes Flight</strong> on Substack.</li>
+            <li>&#10022; Pick up Monochrome Edition prints, postcards, and pins at our local Kenosha stockists.</li>
+            <li>&#10022; Share your favorite Stop Dossier with a neighbor, friend, or former Kenoshan.</li>
+          </ul>
+        </div>
+        <div class="support-horizontal-cta">
+          <a
+            href={SITE.substackSeriesUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="elegant-link-row elegant-link-row-dark"
+          >
+            <span class="elegant-link-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor">
+                <path d="M4 4h16v2.5H4V4zm0 4.5h16V11H4V8.5zm0 4.5h16v8l-8-4.5L4 21v-8z"/>
+              </svg>
+            </span>
+            <span class="elegant-link-text">
+              <strong>Subscribe on Substack</strong>
+              <small>Join free or become a paid supporter</small>
+            </span>
+          </a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="pub-section">
+    <div class="container">
+      <SubstackStrip />
+    </div>
+  </section>
+
+  <!-- Clean Fine Art Print Lightbox Modal -->
+  <div id="gallery-lightbox" class="gallery-lightbox" role="dialog" aria-modal="true" aria-label="Enlarged Print View" style="display: none;">
+    <button id="gallery-lightbox-close" class="gallery-lightbox-close" type="button" aria-label="Close enlarged print">&times;</button>
+    <div class="gallery-lightbox-inner">
+      <img id="gallery-lightbox-img" src="" alt="" />
+      <div class="gallery-lightbox-meta">
+        <strong id="gallery-lightbox-title"></strong>
+        <p id="gallery-lightbox-caption"></p>
+      </div>
+    </div>
+  </div>
+</SiteLayout>
+
+<script>
+  const modal = document.getElementById('gallery-lightbox');
+  const closeBtn = document.getElementById('gallery-lightbox-close');
+  const imgEl = document.getElementById('gallery-lightbox-img') as HTMLImageElement | null;
+  const titleEl = document.getElementById('gallery-lightbox-title');
+  const captionEl = document.getElementById('gallery-lightbox-caption');
+
+  const closeModal = () => {
+    if (modal) modal.style.display = 'none';
+  };
+
+  document.querySelectorAll('[data-lightbox-src]').forEach((trigger) => {
+    trigger.addEventListener('click', () => {
+      if (!modal || !imgEl) return;
+      imgEl.src = trigger.getAttribute('data-lightbox-src') || '';
+      imgEl.alt = trigger.getAttribute('data-lightbox-title') || '';
+      if (titleEl) titleEl.textContent = trigger.getAttribute('data-lightbox-title') || '';
+      if (captionEl) captionEl.textContent = trigger.getAttribute('data-lightbox-caption') || '';
+      modal.style.display = 'flex';
+    });
+  });
+
+  if (closeBtn) closeBtn.addEventListener('click', closeModal);
+  if (modal) {
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+  }
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeModal();
+  });
+</script>

@@ -1,0 +1,39 @@
+{
+  "id": "kenosha-27",
+  "slug": "no-27-the-kenosha-theater",
+  "type": "field-journal",
+  "title": "The Kenosha Theater",
+  "address": "5919 6th Avenue, Kenosha, WI 53140",
+  "lat": 42.582024,
+  "lng": -87.817756,
+  "edition": "No. 27",
+  "editionNum": 27,
+  "imageUrl": "/assets/Todd Burleson - 27.jpeg",
+  "summary": "Opened September 1, 1927 by Universal Pictures co-founder Carl Laemmle and designed by architect Larry P. Larsen in the Spanish atmospheric style, this 2,400-seat movie palace featured a constellation-lit dome and Wurlitzer pipe organ—later shuttered under a 30-year deed restriction in 1963 and kept standing for over four decades by the Baas family.",
+  "link": "https://whereimaginationtakesflight.substack.com/p/field-journal-no-27-the-kenosha-theater",
+  "year": "1927",
+  "artist": "Todd Burleson",
+  "tags": [
+    "The Kenosha Theater",
+    "Kenosha Theatre",
+    "5919 6th Avenue",
+    "6th Avenue",
+    "Carl Laemmle",
+    "Universal Pictures",
+    "Larry P. Larsen",
+    "Spanish Revival",
+    "Atmospheric Theater",
+    "Movie Palace",
+    "Wurlitzer Pipe Organ",
+    "Baas Family",
+    "Historic Architecture",
+    "Downtown",
+    "Theater & Entertainment",
+    "Kenosha History"
+  ],
+  "trails": [
+    "downtown-56th-street-second-acts"
+  ],
+  "isDefault": true,
+  "dateAdded": "2026-12-15T23:20:00Z"
+}

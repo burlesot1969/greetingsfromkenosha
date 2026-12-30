@@ -1,0 +1,35 @@
+{
+  "id": "kenosha-17",
+  "slug": "no-17-kenosha-county-courthouse",
+  "type": "field-journal",
+  "title": "Kenosha County Courthouse",
+  "address": "912 56th Street, Kenosha, WI 53140",
+  "lat": 42.5849079,
+  "lng": -87.8229201,
+  "edition": "No. 17",
+  "editionNum": 17,
+  "imageUrl": "/assets/Todd Burleson - 17.jpeg",
+  "summary": "Dedicated in 1925 and designed by Joseph Lindl, Charles Lesser, and Albert J. Scholtz, this Neoclassical Indiana limestone landmark is anchored by 22 colossal stone columns and a newly restored 1925 leaded glass skylight.",
+  "link": "https://whereimaginationtakesflight.substack.com/p/field-journal-no-17-the-kenosha-county?r=4abqy&utm_campaign=post&utm_medium=web&showWelcomeOnShare=true",
+  "year": "1925",
+  "artist": "Todd Burleson",
+  "tags": [
+    "Kenosha County Courthouse",
+    "Joseph Lindl",
+    "Charles Lesser",
+    "Albert J. Scholtz",
+    "Neoclassical Architecture",
+    "Civic Center Historic District",
+    "56th Street",
+    "Judge Bode",
+    "John R. Collins",
+    "Ceremonial Courtroom",
+    "Historic Architecture",
+    "Kenosha History"
+  ],
+  "trails": [
+    "civic-center-stone-monuments"
+  ],
+  "isDefault": true,
+  "dateAdded": "2026-11-03T16:50:00Z"
+}

@@ -1,0 +1,32 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { SITE } from '../data/site';
+---
+
+<SiteLayout
+  title={`Off the Map (404) | ${SITE.name}`}
+  description="That landmark or page couldn’t be found on our historic downtown Kenosha map."
+>
+  <section class="pub-section" style="padding: 5rem 0;">
+    <div class="container" style="max-width: 680px; text-align: center;">
+      <div class="wpa-panel">
+        <img
+          src="/assets/bigred-seal-light.svg"
+          alt="Big Red Lighthouse Seal"
+          width="88"
+          height="88"
+          style="margin: 0 auto 1rem;"
+        />
+        <span class="kicker">Surveyor’s Note &bull; Error 404</span>
+        <h1 class="section-heading" style="margin: 0.45rem 0 0.75rem;">You’ve Wandered Off the Map</h1>
+        <p style="color: var(--wpa-text-muted); margin-bottom: 1.5rem;">
+          The street corner or postcard you’re looking for may have moved as we launched our standalone home at <strong>greetingsfromkenosha.com</strong>. Let’s get you back to Lake Michigan.
+        </p>
+        <div style="display: flex; justify-content: center; gap: 0.75rem; flex-wrap: wrap;">
+          <a href="/" class="btn-wpa btn-wpa-primary">Return to Homepage</a>
+          <a href="/atlas" class="btn-wpa btn-wpa-teal">Open Interactive Atlas</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</SiteLayout>
