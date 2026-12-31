@@ -1,0 +1,328 @@
+---
+const PRESETS = [
+  { code: '5B-H926', label: '1945 Kenosha Large-Letter' },
+  { code: '4B-H1191', label: '1944 Lincoln Park, Kenosha' },
+  { code: '0B-H417', label: '1940 Washington Park, Kenosha' },
+  { code: '4B-H225', label: '1944 Oklahoma City Large-Letter' },
+  { code: '8A-H1344', label: '1938 Michigan Large-Letter' },
+  { code: '7A-H3531', label: '1937 Columbus, Ohio Linen' },
+  { code: '2C-H1403', label: '1952 Johnson Wax, Racine' }
+];
+---
+
+<div class="widget-shell" id="curt-teich-decoder">
+  <div class="widget-header">
+    <div>
+      <span class="kicker kicker-light">Archival Detective Tool &bull; Curt Teich &amp; Co. (Chicago)</span>
+      <h3>Curt Teich Date-Code Decoder</h3>
+    </div>
+    <span class="widget-header-hint">
+      Look in the bottom corner or stamp box of any 1931–1978 Curt Teich card
+    </span>
+  </div>
+
+  <div class="widget-body">
+    <div class="decoder-grid">
+    <!-- Left Column: Input + Quick Presets + Compact Decoded Stamp Ledger -->
+    <div class="decoder-left-col">
+      <div>
+        <label
+          for="gfk-teich-input"
+          style="display: block; font-family: var(--font-vintage-sans); font-size: 0.74rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--wpa-ink-navy); margin-bottom: 0.45rem;"
+        >
+          Enter a Curt Teich Production Code
+        </label>
+        <input
+          id="gfk-teich-input"
+          type="text"
+          value="5B-H926"
+          placeholder="e.g. 5B-H926 or 2C-H1403"
+          autocomplete="off"
+          spellcheck="false"
+          class="decoder-ledger-input"
+        />
+
+        <p style="font-size: 0.8rem; color: var(--wpa-text-muted); margin-top: 0.75rem;">
+          <strong>Quick-Click Archival Presets (1930s &ndash; 1950s):</strong>
+        </p>
+        <div class="decoder-presets" id="gfk-teich-presets">
+          {PRESETS.map((p, i) => (
+            <button
+              type="button"
+              class:list={['decoder-preset-btn', { active: i === 0 }]}
+              data-code={p.code}
+            >
+              {p.code}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <!-- Decoded Ledger Readout (stacked directly below presets — zero dead space) -->
+      <div class="decoder-readout-box" id="gfk-teich-readout" aria-live="polite">
+        <!-- Populated live by pure JS -->
+      </div>
+    </div>
+
+    <!-- Right Column: Full-Size Archival Postcard Stage (or Live Stamp-Box Blueprint for Custom Codes) -->
+    <div class="decoder-visual-col" id="gfk-teich-visual">
+      <!-- Populated live by pure JS -->
+    </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  interface KnownCard {
+    title: string;
+    caption: string;
+    front: string;
+    back?: string;
+    backCaption?: string;
+  }
+
+  const KNOWN_CARDS: Record<string, KnownCard> = {
+    '5BH926': {
+      title: '1945 "Greetings from Kenosha Wisconsin" (Large-Letter)',
+      caption: 'Spot 5B-H926 printed in the bottom-right corner of the front! Flip to inspect the matching Bishop Post Card Co. of Racine reverse.',
+      front: '/assets/features/linen-texture/kenosha-large-letter-5b-h926.webp',
+      back: '/assets/features/linen-texture/kenosha-large-letter-back.webp',
+      backCaption: 'Reverse of 5B-H926: Published for Bishop Post Card Co. of Racine, Wisconsin, with Curt Teich’s "C.T. Art-Colortone" dividing spine.'
+    },
+    '4BH1191': {
+      title: '1944 "3002 — Lincoln Park, Kenosha, Wisconsin"',
+      caption: 'Peak wartime Curt Teich linen saturation—hand-tinted autumn foliage and peach clouds over Kenosha’s Lincoln Park bridge.',
+      front: '/assets/features/linen-texture/kenosha-lincoln-park-4b-h1191.webp'
+    },
+    '0BH417': {
+      title: '1940 "1975 — Washington Park, Kenosha, Wisconsin"',
+      caption: 'Printed in the opening year of the 1940s ("0B")—look at the pond and sky to see the fine crosshatched linen ridges.',
+      front: '/assets/features/linen-texture/kenosha-washington-park-0b-h417.webp'
+    },
+    '4BH225': {
+      title: '1944 "Greetings from Oklahoma City, Oklahoma" (Large-Letter)',
+      caption: 'Classic WWII-era Curt Teich Large-Letter layout—notice the same bold 3D block lettering and saturated primary palette as Kenosha’s card.',
+      front: '/assets/features/linen-texture/oklahoma-city-4b-h225.webp'
+    },
+    '8AH1344': {
+      title: '1938 "Greetings from Michigan" (Large-Letter)',
+      caption: 'Great Lakes sister edition from the late Depression ("8A")—each letter frames a regional view in bright Art-Colortone dye.',
+      front: '/assets/features/linen-texture/michigan-large-letter-8a-h1344.webp'
+    },
+    '7AH3531': {
+      title: '1937 Deshler Wallick Hotel & A.I.U. Citadel, Columbus, Ohio',
+      caption: 'Mid-Depression ("7A") architectural linen card showing Curt Teich’s signature retouched skies and dramatic shadows.',
+      front: '/assets/features/linen-texture/linen-columbus-7a-h3531.webp'
+    },
+    '2CH1403': {
+      title: '1952 S. C. Johnson & Son Administration & Research Center, Racine',
+      caption: 'Frank Lloyd Wright’s iconic Racine landmark just 15 minutes up the lake from Kenosha—printed in the late "C" linen decade.',
+      front: '/assets/features/linen-texture/racine-johnson-wax-2c-h1403.webp',
+      back: '/assets/features/linen-texture/racine-johnson-wax-2c-h1403-back.webp',
+      backCaption: 'Reverse mailed from Racine on June 20, 1955—with the classic Johnson’s Paste Wax tin and "C.T. Art-Colortone" spine down the center.'
+    }
+  };
+
+  const DECADES: Record<string, { base: number; label: string; era: string }> = {
+    A: { base: 1930, label: '1930s', era: 'Great Depression & WPA Linen Era' },
+    B: { base: 1940, label: '1940s', era: 'WWII & Postwar Linen Heyday' },
+    C: { base: 1950, label: '1950s', era: 'Late Linen & Early Chrome Transition' },
+    D: { base: 1960, label: '1960s', era: 'Mid-Century Curteichcolor Chrome' },
+    E: { base: 1970, label: '1970s', era: 'Final Decade of Curt Teich Printing (closed 1978)' }
+  };
+
+  const SERIES: Record<string, { name: string; note: string }> = {
+    H: {
+      name: 'C.T. Art-Colortone (Linen)',
+      note: 'The "H" designates Curt Teich’s patented embossed linen-finish color series introduced in 1931.'
+    },
+    K: {
+      name: 'Curteichcolor 3-D (Photochrome)',
+      note: 'The "K" marks Curt Teich’s glossy postwar natural-color Photochrome series.'
+    },
+    N: {
+      name: 'Specialty Photo / Collotype',
+      note: 'The "N" typically signifies photographic or specialty halftone print runs.'
+    }
+  };
+
+  const input = document.getElementById('gfk-teich-input') as HTMLInputElement | null;
+  const readout = document.getElementById('gfk-teich-readout');
+  const visual = document.getElementById('gfk-teich-visual');
+  const presetBtns = Array.from(document.querySelectorAll('#gfk-teich-presets .decoder-preset-btn'));
+
+  let showingBack = false;
+
+  function renderVisualStage(known: KnownCard | undefined, rawCode: string, parsedYear?: number, parsedEra?: string) {
+    if (!visual) return;
+
+    if (known) {
+      const hasBack = Boolean(known.back);
+      visual.innerHTML = `
+        <div class="decoder-stage-top">
+          <span class="kicker" style="color: var(--wpa-ink-navy);">${known.title}</span>
+          ${hasBack ? `
+            <div class="back-variant-toggle" role="group" aria-label="View front or reverse of matched postcard">
+              <button type="button" class="back-variant-btn ${!showingBack ? 'active' : ''}" id="gfk-dec-front">Front</button>
+              <button type="button" class="back-variant-btn ${showingBack ? 'active' : ''}" id="gfk-dec-back">Reverse</button>
+            </div>
+          ` : ''}
+        </div>
+        <div class="decoder-card-stage ${hasBack ? 'is-flippable' : ''}" id="gfk-dec-stage" ${hasBack ? 'tabindex="0" role="button" aria-label="Click to flip between front and reverse"' : ''}>
+          <div class="decoder-flip-inner ${showingBack && hasBack ? 'is-flipped' : ''}" id="gfk-dec-flip">
+            <div class="decoder-flip-face">
+              <img src="${known.front}" alt="${known.title} front scan" />
+            </div>
+            ${hasBack ? `
+              <div class="decoder-flip-face decoder-flip-back">
+                <img src="${known.back}" alt="${known.title} reverse scan" />
+              </div>
+            ` : ''}
+          </div>
+        </div>
+        <p class="decoder-stage-caption" id="gfk-dec-caption">
+          ${showingBack && known.backCaption ? known.backCaption : known.caption}
+        </p>
+      `;
+
+      if (hasBack) {
+        const flipTo = (back: boolean) => {
+          showingBack = back;
+          const inner = document.getElementById('gfk-dec-flip');
+          const fBtn = document.getElementById('gfk-dec-front');
+          const bBtn = document.getElementById('gfk-dec-back');
+          const cap = document.getElementById('gfk-dec-caption');
+          if (inner) inner.classList.toggle('is-flipped', showingBack);
+          if (fBtn) fBtn.classList.toggle('active', !showingBack);
+          if (bBtn) bBtn.classList.toggle('active', showingBack);
+          if (cap) cap.textContent = showingBack && known.backCaption ? known.backCaption : known.caption;
+        };
+        document.getElementById('gfk-dec-front')?.addEventListener('click', () => flipTo(false));
+        document.getElementById('gfk-dec-back')?.addEventListener('click', () => flipTo(true));
+        const stage = document.getElementById('gfk-dec-stage');
+        stage?.addEventListener('click', () => flipTo(!showingBack));
+        stage?.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            flipTo(!showingBack);
+          }
+        });
+      }
+      return;
+    }
+
+    // Custom / shoebox code — show live Stamp-Box Specimen Diagram
+    const displayCode = rawCode || '5B-H926';
+    visual.innerHTML = `
+      <div class="decoder-stage-top">
+        <span class="kicker" style="color: var(--wpa-ink-navy);">Live Stamp-Box Specimen</span>
+      </div>
+      <div class="decoder-specimen-stage">
+        <div class="decoder-specimen-card">
+          <div class="decoder-specimen-head">POST CARD</div>
+          <div class="decoder-specimen-stamp">
+            <span>PLACE<br />STAMP<br />HERE</span>
+            <strong class="decoder-specimen-code">${displayCode}</strong>
+          </div>
+          <div class="decoder-specimen-spine">GENUINE CURTEICH-CHICAGO "C.T. ART-COLORTONE"</div>
+          <div class="decoder-specimen-note">
+            ${parsedYear
+              ? `<strong>${parsedYear}</strong> &mdash; ${parsedEra || 'Curt Teich Press Run'}`
+              : 'Type any 1931–1978 Teich code from your own collection to decode its print year.'}
+          </div>
+        </div>
+      </div>
+      <p class="decoder-stage-caption">
+        Not in our Kenosha preset collection yet—check the bottom corner or inside the stamp box of your card for a matching code like <code>${displayCode}</code>.
+      </p>
+    `;
+  }
+
+  function decodeAndRender() {
+    if (!input || !readout) return;
+    showingBack = false;
+    const raw = (input.value || '').trim().toUpperCase();
+    const compact = raw.replace(/[^A-Z0-9]/g, '');
+
+    presetBtns.forEach((b) => {
+      const codeCompact = (b.getAttribute('data-code') || '').replace(/[^A-Z0-9]/g, '');
+      b.classList.toggle('active', codeCompact === compact);
+    });
+
+    if (!compact) {
+      readout.innerHTML = `<p style="color: #C7D4E2; font-size: 0.92rem;">Type any Curt Teich code (like <strong>5B-H926</strong> or <strong>2C-H1403</strong>) or tap an archival preset above to decode its exact print year.</p>`;
+      renderVisualStage(undefined, '');
+      return;
+    }
+
+    const match = compact.match(/^([0-9])([A-E])([A-Z])?([0-9]*)$/);
+    if (!match) {
+      readout.innerHTML = `
+        <span class="kicker kicker-light">Archival Detective Note</span>
+        <h4 style="font-family: var(--font-display); font-size: 1.65rem; color: #FFF; margin: 0.3rem 0;">Unrecognized Teich Format</h4>
+        <p style="color: #D2DCE6; font-size: 0.88rem; line-height: 1.55;">
+          Standard Curt Teich codes start with a <strong>year digit (0–9)</strong> plus a <strong>decade letter</strong> (<code>A</code> = 1930s, <code>B</code> = 1940s, <code>C</code> = 1950s)—like <code>5B-H926</code> (1945) or <code>2C-H1403</code> (1952).
+        </p>
+      `;
+      renderVisualStage(undefined, raw);
+      return;
+    }
+
+    const yearDigit = parseInt(match[1], 10);
+    const decadeLetter = match[2];
+    const seriesLetter = match[3] || '';
+    const jobNum = match[4] || '';
+
+    if (decadeLetter === 'A' && yearDigit === 0) {
+      readout.innerHTML = `
+        <span class="kicker kicker-light">Archival Detective Note</span>
+        <h4 style="font-family: var(--font-display); font-size: 1.65rem; color: #FFF; margin: 0.3rem 0;">Before Letter Codes Began</h4>
+        <p style="color: #D2DCE6; font-size: 0.88rem; line-height: 1.55;">
+          Curt Teich launched its letter-year coding system in <strong>1931</strong> (<code>1A</code>), so <code>0A</code> was never issued. Try <code>1A-H...</code> through <code>9A-H...</code> for 1931–1939!
+        </p>
+      `;
+      renderVisualStage(undefined, raw);
+      return;
+    }
+
+    const decade = DECADES[decadeLetter];
+    const fullYear = decade.base + yearDigit;
+    const series = seriesLetter ? SERIES[seriesLetter] : null;
+    const known = KNOWN_CARDS[compact];
+
+    readout.innerHTML = `
+      <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap;">
+        <div style="display: flex; align-items: baseline; gap: 0.65rem;">
+          <span class="decoder-year-big">${fullYear}</span>
+          <span style="font-family: var(--font-vintage-sans); font-size: 0.76rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #FFF; background: var(--wpa-terracotta); padding: 0.22rem 0.55rem; border-radius: 4px;">
+            ${decade.label}
+          </span>
+        </div>
+        <span style="font-size: 0.8rem; color: #C5D4E3;">${decade.era}</span>
+      </div>
+
+      <div class="decoder-anatomy-row">
+        <span class="decoder-chip"><strong>${yearDigit}</strong> = Ends in ${yearDigit}</span>
+        <span class="decoder-chip"><strong>${decadeLetter}</strong> = ${decade.label}</span>
+        ${seriesLetter ? `<span class="decoder-chip"><strong>${seriesLetter}</strong> = ${series ? series.name : 'Series ' + seriesLetter}</span>` : ''}
+        ${jobNum ? `<span class="decoder-chip"><strong>#${jobNum}</strong> = Job #</span>` : ''}
+      </div>
+
+      ${series ? `<p style="font-size: 0.85rem; color: #DCE5EE; line-height: 1.52;">${series.note}</p>` : ''}
+    `;
+
+    renderVisualStage(known, raw, fullYear, decade.era);
+  }
+
+  if (input) {
+    input.addEventListener('input', decodeAndRender);
+  }
+  presetBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      if (!input) return;
+      input.value = btn.getAttribute('data-code') || '';
+      decodeAndRender();
+    });
+  });
+  decodeAndRender();
+</script>

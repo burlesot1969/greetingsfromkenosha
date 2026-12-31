@@ -5,7 +5,12 @@ export default defineConfig({
   site: 'https://greetingsfromkenosha.com',
   output: 'static',
   trailingSlash: 'never',
-  integrations: [sitemap()],
+  integrations: [
+    sitemap({
+      // Exclude unlisted Feature 02 until Substack Part 1 publishes
+      filter: (page) => !page.includes('/features/ordinary-monuments-linen-texture')
+    })
+  ],
   build: {
     assets: '_astro'
   }

@@ -1,0 +1,234 @@
+---
+const MONUMENTS = [
+  {
+    id: 'washington-park',
+    code: '0B-H417',
+    year: '1940',
+    title: '1975 — Washington Park, Kenosha, Wisconsin',
+    front: '/assets/features/linen-texture/kenosha-washington-park-0b-h417.webp',
+    caption:
+      'Look closely at the pond and sky—the fine crosshatched linen weave is unmistakably visible.',
+    detail:
+      'Printed in 1940 ("0B") by Curt Teich & Co. in Chicago. Toggle the circular loupe to inspect the fine horizontal-and-vertical linen embossing pressed across the sky and water.'
+  },
+  {
+    id: 'lincoln-park',
+    code: '4B-H1191',
+    year: '1944',
+    title: '3002 — Lincoln Park, Kenosha, Wisconsin',
+    front: '/assets/features/linen-texture/kenosha-lincoln-park-4b-h1191.webp',
+    caption:
+      'Hand-tinted autumn foliage, glowing peach clouds, and the stone park bridge in peak wartime linen saturation.',
+    detail:
+      'Printed in 1944 ("4B") at the height of Curt Teich’s Art-Colortone era. Notice how retouchers painted warm coral clouds and saturated golden leaves right over a black-and-white field photograph.'
+  },
+  {
+    id: 'kenosha-large-letter',
+    code: '5B-H926',
+    year: '1945',
+    title: 'Greetings from Kenosha, Wisconsin (Large-Letter)',
+    front: '/assets/features/linen-texture/kenosha-large-letter-5b-h926.webp',
+    caption:
+      'Classic Curt Teich Large-Letter design distributed locally by Bishop Post Card Co. of Racine.',
+    detail:
+      'Printed in 1945 ("5B") for Bishop Post Card Co. of Racine—notice production code 5B-H926 in the bottom-right margin and the iconic block letters framing Kenosha parks and lakefront views.'
+  }
+];
+---
+
+<div class="archival-trio-grid" id="gfk-monuments-grid">
+  {MONUMENTS.map((card, idx) => (
+    <figure
+      class="archival-figure archival-figure-interactive"
+      role="button"
+      tabindex="0"
+      data-monument-idx={idx}
+      aria-label={`Inspect ${card.year} ${card.title} full scan`}
+    >
+      <div class="archival-figure-img">
+        <img
+          src={card.front}
+          alt={`${card.year} Curt Teich linen postcard ${card.title} code ${card.code}`}
+          loading="lazy"
+        />
+        <span class="archival-hover-pill">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+          </svg>
+          Inspect Full Scan
+        </span>
+      </div>
+      <figcaption>
+        <strong>{card.year} &bull; Code {card.code}</strong>
+        <em>{card.title}.</em> {card.caption}
+      </figcaption>
+    </figure>
+  ))}
+</div>
+
+<!-- Single-Card Full-Screen Archival Lightbox with Live Circular Loupe -->
+<div
+  id="gfk-monument-lightbox"
+  class="archival-lightbox"
+  role="dialog"
+  aria-modal="true"
+  aria-hidden="true"
+  aria-labelledby="gfk-lb-title"
+>
+  <div class="archival-lightbox-backdrop" id="gfk-lb-backdrop"></div>
+  <div class="archival-lightbox-panel">
+    <div class="archival-lb-topbar">
+      <div>
+        <span class="kicker kicker-light" id="gfk-lb-code">1945 &bull; CODE 5B-H926</span>
+        <h3 id="gfk-lb-title" style="font-family: var(--font-display); font-size: 1.65rem; color: #FFF; line-height: 1.08; margin-top: 0.15rem;"></h3>
+      </div>
+
+      <div class="archival-lb-actions">
+        <button type="button" class="archival-lb-btn" id="gfk-lb-loupe-btn" aria-pressed="false">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+          </svg>
+          <span id="gfk-lb-loupe-text">Linen Loupe (2.8&times;)</span>
+        </button>
+
+        <button type="button" class="archival-lb-close" id="gfk-lb-close" aria-label="Close postcard viewer">
+          &times;
+        </button>
+      </div>
+    </div>
+
+    <div class="archival-lb-stage-wrap">
+      <div class="archival-lb-stage" id="gfk-lb-stage">
+        <img id="gfk-lb-img" src="" alt="" />
+        <div class="optical-loupe-lens" id="gfk-lb-lens" aria-hidden="true">
+          <span class="optical-loupe-badge">2.8&times;</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="archival-lb-footer">
+      <p id="gfk-lb-detail" style="font-size: 0.9rem; color: #D7E2EE; line-height: 1.55;"></p>
+      <button type="button" class="archival-lb-btn" id="gfk-lb-back-btn">
+        Done &bull; Back to Cards
+      </button>
+    </div>
+  </div>
+</div>
+
+<script define:vars={{ MONUMENTS }}>
+  const grid = document.getElementById('gfk-monuments-grid');
+  const lightbox = document.getElementById('gfk-monument-lightbox');
+  const backdrop = document.getElementById('gfk-lb-backdrop');
+  const closeBtn = document.getElementById('gfk-lb-close');
+  const backBtn = document.getElementById('gfk-lb-back-btn');
+  const codeEl = document.getElementById('gfk-lb-code');
+  const titleEl = document.getElementById('gfk-lb-title');
+  const detailEl = document.getElementById('gfk-lb-detail');
+  const imgEl = document.getElementById('gfk-lb-img');
+  const stageEl = document.getElementById('gfk-lb-stage');
+  const lensEl = document.getElementById('gfk-lb-lens');
+  const loupeBtn = document.getElementById('gfk-lb-loupe-btn');
+  const loupeText = document.getElementById('gfk-lb-loupe-text');
+
+  let loupeOn = false;
+  const ZOOM = 2.8;
+
+  function openLightbox(idx) {
+    const item = MONUMENTS[idx];
+    if (!item || !imgEl) return;
+    imgEl.src = item.front;
+    imgEl.alt = `${item.year} ${item.title}`;
+    if (codeEl) codeEl.textContent = `${item.year} • CODE ${item.code}`;
+    if (titleEl) titleEl.textContent = item.title;
+    if (detailEl) detailEl.textContent = item.detail;
+    if (lensEl) lensEl.classList.remove('is-visible');
+
+    if (lightbox) {
+      lightbox.classList.add('is-open');
+      lightbox.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    }
+  }
+
+  function closeLightbox() {
+    if (lightbox) {
+      lightbox.classList.remove('is-open');
+      lightbox.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    }
+    loupeOn = false;
+    if (loupeBtn) loupeBtn.setAttribute('aria-pressed', 'false');
+    if (loupeText) loupeText.textContent = 'Linen Loupe (2.8×)';
+    if (stageEl) stageEl.classList.remove('loupe-active');
+    if (lensEl) lensEl.classList.remove('is-visible');
+  }
+
+  function positionLens(clientX, clientY) {
+    if (!loupeOn || !imgEl || !stageEl || !lensEl) return;
+    const imgRect = imgEl.getBoundingClientRect();
+    const stageRect = stageEl.getBoundingClientRect();
+    const ix = clientX - imgRect.left;
+    const iy = clientY - imgRect.top;
+
+    if (ix < -8 || iy < -8 || ix > imgRect.width + 8 || iy > imgRect.height + 8) {
+      lensEl.classList.remove('is-visible');
+      return;
+    }
+
+    const clampedX = Math.max(0, Math.min(imgRect.width, ix));
+    const clampedY = Math.max(0, Math.min(imgRect.height, iy));
+    const r = lensEl.offsetWidth / 2 || 86;
+
+    lensEl.style.left = `${clientX - stageRect.left}px`;
+    lensEl.style.top = `${clientY - stageRect.top}px`;
+    lensEl.style.backgroundImage = `url("${imgEl.currentSrc || imgEl.src}")`;
+    lensEl.style.backgroundSize = `${imgRect.width * ZOOM}px ${imgRect.height * ZOOM}px`;
+    lensEl.style.backgroundPosition = `${r - clampedX * ZOOM}px ${r - clampedY * ZOOM}px`;
+    lensEl.classList.add('is-visible');
+  }
+
+  if (grid) {
+    grid.querySelectorAll('[data-monument-idx]').forEach((el) => {
+      const idx = parseInt(el.getAttribute('data-monument-idx') || '0', 10);
+      el.addEventListener('click', () => openLightbox(idx));
+      el.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openLightbox(idx);
+        }
+      });
+    });
+  }
+
+  backdrop?.addEventListener('click', closeLightbox);
+  closeBtn?.addEventListener('click', closeLightbox);
+  backBtn?.addEventListener('click', closeLightbox);
+
+  loupeBtn?.addEventListener('click', () => {
+    loupeOn = !loupeOn;
+    loupeBtn.setAttribute('aria-pressed', loupeOn ? 'true' : 'false');
+    if (loupeText) loupeText.textContent = loupeOn ? 'Loupe Active (Move Over Card)' : 'Linen Loupe (2.8×)';
+    if (stageEl) stageEl.classList.toggle('loupe-active', loupeOn);
+    if (loupeOn && imgEl) {
+      const rect = imgEl.getBoundingClientRect();
+      positionLens(rect.left + rect.width * 0.55, rect.top + rect.height * 0.35);
+    } else if (lensEl) {
+      lensEl.classList.remove('is-visible');
+    }
+  });
+
+  stageEl?.addEventListener('pointermove', (e) => positionLens(e.clientX, e.clientY));
+  stageEl?.addEventListener('pointerdown', (e) => {
+    if (loupeOn) positionLens(e.clientX, e.clientY);
+  });
+  stageEl?.addEventListener('pointerleave', () => {
+    if (lensEl) lensEl.classList.remove('is-visible');
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (!lightbox?.classList.contains('is-open')) return;
+    if (e.key === 'Escape') closeLightbox();
+  });
+</script>

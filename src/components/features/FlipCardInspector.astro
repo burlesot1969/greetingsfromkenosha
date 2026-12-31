@@ -1,0 +1,328 @@
+---
+---
+
+<div class="widget-shell" id="flip-card-inspector">
+  <div class="widget-header">
+    <div>
+      <span class="kicker kicker-light">Tactile Comparison &bull; 1945 vs. 2026</span>
+      <h3>Front &amp; Back Flip-Card Inspector</h3>
+    </div>
+    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.55rem;">
+      <button type="button" id="gfk-flip-both-btn" class="widget-header-btn">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="23 4 23 10 17 10"/>
+          <polyline points="1 20 1 14 7 14"/>
+          <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
+        </svg>
+        <span>Flip Both Cards</span>
+      </button>
+
+      <button
+        type="button"
+        id="gfk-loupe-btn"
+        aria-pressed="false"
+        class="btn-wpa btn-wpa-primary"
+        style="padding: 0.45rem 0.95rem; font-size: 0.76rem;"
+      >
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"/>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+        <span id="gfk-loupe-label">Inspect Paper Grain (Loupe)</span>
+      </button>
+
+      <div id="gfk-zoom-group" class="back-variant-toggle" role="group" aria-label="Magnifying loupe power" style="display: none;">
+        <button type="button" class="back-variant-btn active" data-zoom="2.6">2.6&times;</button>
+        <button type="button" class="back-variant-btn" data-zoom="4">4&times;</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="widget-body">
+
+  <!-- Live Loupe Banner (appears cleanly when optical loupe is active) -->
+  <div id="gfk-loupe-banner" class="loupe-active-banner" style="display: none;">
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; color: var(--wpa-ochre-gold);">
+      <circle cx="11" cy="11" r="8"/>
+      <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+    </svg>
+    <span>
+      <strong>Optical Loupe Active:</strong> Glide your cursor (or drag your finger) across <strong>either postcard</strong>—front or reverse—to inspect Curt Teich’s 1945 embossed linen weave against modern flat-ink WPA artwork. Use the <em>Flip</em> buttons below to inspect the backs under the lens!
+    </span>
+  </div>
+
+  <div class="flip-stage-grid">
+    <!-- LEFT: Real 1945 Curt Teich Kenosha Linen Card -->
+    <div class="flip-col">
+      <div class="flip-col-head">
+        <span class="kicker" style="color: var(--wpa-teal-dark);">1945 Curt Teich Linen &bull; Code 5B-H926</span>
+        <span style="font-size: 0.78rem; color: var(--wpa-text-muted);">Bishop Post Card Co., Racine</span>
+      </div>
+
+      <div class="flip-3d-scene" data-loupe-scene="gfk-card-archival">
+        <div
+          id="gfk-card-archival"
+          class="flip-3d-card"
+          role="button"
+          tabindex="0"
+          aria-label="Flip 1945 Greetings from Kenosha Curt Teich postcard"
+        >
+          <div class="flip-3d-face">
+            <img
+              data-face="front"
+              src="/assets/features/linen-texture/kenosha-large-letter-5b-h926.webp"
+              alt="1945 Curt Teich Large-Letter Greetings from Kenosha Wisconsin linen postcard front (code 5B-H926)"
+            />
+          </div>
+          <div class="flip-3d-face flip-3d-back">
+            <img
+              data-face="back"
+              id="gfk-archival-back-img"
+              src="/assets/features/linen-texture/kenosha-large-letter-back.webp"
+              alt="Authentic 1945 Curt Teich C.T. Art-Colortone divided postcard reverse"
+            />
+          </div>
+        </div>
+        <!-- Real Circular Optical Magnifying Loupe Overlay (outside 3D flip so it never mirrors!) -->
+        <div class="optical-loupe-lens" aria-hidden="true">
+          <span class="optical-loupe-badge">2.6&times;</span>
+        </div>
+      </div>
+
+      <div class="flip-controls-bar">
+        <button type="button" class="elegant-action-link gfk-single-flip" data-target="gfk-card-archival">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="23 4 23 10 17 10"/>
+            <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+          </svg>
+          <span>Flip 1945 Card</span>
+        </button>
+
+        <span class="ba-side-pill">Authentic 5B-H926 Reverse</span>
+      </div>
+    </div>
+
+    <!-- RIGHT: Real Modern Field Journal No. 00 -->
+    <div class="flip-col">
+      <div class="flip-col-head">
+        <span class="kicker">Modern Edition &bull; Field Journal No. 00</span>
+        <span style="font-size: 0.78rem; color: var(--wpa-text-muted);">5500 Sixth Ave, Kenosha</span>
+      </div>
+
+      <div class="flip-3d-scene" data-loupe-scene="gfk-card-modern">
+        <div
+          id="gfk-card-modern"
+          class="flip-3d-card"
+          role="button"
+          tabindex="0"
+          aria-label="Flip modern Greetings from Kenosha Field Journal No. 00 postcard"
+        >
+          <div class="flip-3d-face modern-front">
+            <img
+              data-face="front"
+              src="/assets/Todd Burleson - 00.jpeg"
+              alt="Greetings from Kenosha Field Journal No. 00 Mural WPA postcard front"
+            />
+          </div>
+          <div class="flip-3d-face flip-3d-back">
+            <img
+              data-face="back"
+              src="/assets/goods/postcard-back-print.jpg"
+              alt="Modern Greetings from Kenosha printed postcard reverse with Big Red Lighthouse seal and QR code"
+            />
+          </div>
+        </div>
+        <!-- Real Circular Optical Magnifying Loupe Overlay -->
+        <div class="optical-loupe-lens" aria-hidden="true">
+          <span class="optical-loupe-badge">2.6&times;</span>
+        </div>
+      </div>
+
+      <div class="flip-controls-bar">
+        <button type="button" class="elegant-action-link gfk-single-flip" data-target="gfk-card-modern">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="23 4 23 10 17 10"/>
+            <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+          </svg>
+          <span>Flip Modern No. 00 Card</span>
+        </button>
+
+        <a href="/stops/no-00-greetings-from-kenosha-mural" class="elegant-inline-link elegant-inline-link-teal">
+          <span>Open Stop No. 00 Dossier</span>
+        </a>
+      </div>
+    </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const inspectorRoot = document.getElementById('flip-card-inspector');
+  let flipAudio: HTMLAudioElement | null = null;
+  let loupeEnabled = false;
+  let loupeZoom = 2.6;
+
+  function playCardSound() {
+    try {
+      if (!flipAudio) {
+        flipAudio = new Audio('/assets/card-flip.mp3');
+        flipAudio.volume = 0.32;
+      }
+      flipAudio.currentTime = 0;
+      flipAudio.play().catch(() => {});
+    } catch {}
+  }
+
+  function hideAllLenses() {
+    inspectorRoot?.querySelectorAll('.optical-loupe-lens').forEach((l) => l.classList.remove('is-visible'));
+  }
+
+  function flipElement(id: string | null) {
+    if (!id) return;
+    const el = document.getElementById(id);
+    if (!el) return;
+    hideAllLenses();
+    el.classList.toggle('is-flipped');
+    playCardSound();
+  }
+
+  ['gfk-card-archival', 'gfk-card-modern'].forEach((id) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.addEventListener('click', () => {
+      // While the optical loupe is active, don't accidentally flip the card when inspecting/tapping
+      if (loupeEnabled) return;
+      flipElement(id);
+    });
+    el.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        flipElement(id);
+      }
+    });
+  });
+
+  inspectorRoot?.querySelectorAll('.gfk-single-flip').forEach((btn) => {
+    btn.addEventListener('click', () => flipElement(btn.getAttribute('data-target')));
+  });
+
+  const flipBothBtn = document.getElementById('gfk-flip-both-btn');
+  if (flipBothBtn) {
+    flipBothBtn.addEventListener('click', () => {
+      const c1 = document.getElementById('gfk-card-archival');
+      const c2 = document.getElementById('gfk-card-modern');
+      if (!c1 || !c2) return;
+      hideAllLenses();
+      const shouldFlip = !(c1.classList.contains('is-flipped') && c2.classList.contains('is-flipped'));
+      c1.classList.toggle('is-flipped', shouldFlip);
+      c2.classList.toggle('is-flipped', shouldFlip);
+      playCardSound();
+    });
+  }
+
+  // Real Circular Optical Magnifying Loupe Logic
+  const scenes = inspectorRoot ? Array.from(inspectorRoot.querySelectorAll<HTMLElement>('[data-loupe-scene]')) : [];
+
+  function updateSceneLens(scene: HTMLElement, clientX: number, clientY: number) {
+    if (!loupeEnabled) return;
+    const cardId = scene.getAttribute('data-loupe-scene');
+    const cardEl = cardId ? document.getElementById(cardId) : null;
+    const lens = scene.querySelector<HTMLElement>('.optical-loupe-lens');
+    if (!cardEl || !lens) return;
+
+    const isFlipped = cardEl.classList.contains('is-flipped');
+    const activeImg = cardEl.querySelector<HTMLImageElement>(isFlipped ? 'img[data-face="back"]' : 'img[data-face="front"]');
+    if (!activeImg) return;
+
+    const imgRect = activeImg.getBoundingClientRect();
+    const sceneRect = scene.getBoundingClientRect();
+    const ix = clientX - imgRect.left;
+    const iy = clientY - imgRect.top;
+
+    if (ix < -8 || iy < -8 || ix > imgRect.width + 8 || iy > imgRect.height + 8) {
+      lens.classList.remove('is-visible');
+      return;
+    }
+
+    const clampedX = Math.max(0, Math.min(imgRect.width, ix));
+    const clampedY = Math.max(0, Math.min(imgRect.height, iy));
+    const r = lens.offsetWidth / 2 || 84;
+
+    lens.style.left = `${clientX - sceneRect.left}px`;
+    lens.style.top = `${clientY - sceneRect.top}px`;
+    lens.style.backgroundImage = `url("${activeImg.currentSrc || activeImg.src}")`;
+    lens.style.backgroundSize = `${imgRect.width * loupeZoom}px ${imgRect.height * loupeZoom}px`;
+    lens.style.backgroundPosition = `${r - clampedX * loupeZoom}px ${r - clampedY * loupeZoom}px`;
+    const badge = lens.querySelector('.optical-loupe-badge');
+    if (badge) badge.textContent = `${loupeZoom}×`;
+    lens.classList.add('is-visible');
+  }
+
+  scenes.forEach((scene) => {
+    scene.addEventListener('pointermove', (e) => updateSceneLens(scene, e.clientX, e.clientY));
+    scene.addEventListener('pointerdown', (e) => {
+      if (loupeEnabled) updateSceneLens(scene, e.clientX, e.clientY);
+    });
+    scene.addEventListener('pointerleave', () => {
+      scene.querySelector('.optical-loupe-lens')?.classList.remove('is-visible');
+    });
+  });
+
+  const loupeBtn = document.getElementById('gfk-loupe-btn');
+  const loupeLabel = document.getElementById('gfk-loupe-label');
+  const loupeBanner = document.getElementById('gfk-loupe-banner');
+  const zoomGroup = document.getElementById('gfk-zoom-group');
+
+  if (loupeBtn) {
+    loupeBtn.addEventListener('click', () => {
+      loupeEnabled = !loupeEnabled;
+      loupeBtn.setAttribute('aria-pressed', loupeEnabled ? 'true' : 'false');
+      if (loupeLabel) {
+        loupeLabel.textContent = loupeEnabled ? 'Turn Off Loupe' : 'Inspect Paper Grain (Loupe)';
+      }
+      if (loupeBanner) loupeBanner.style.display = loupeEnabled ? 'flex' : 'none';
+      if (zoomGroup) zoomGroup.style.display = loupeEnabled ? 'inline-flex' : 'none';
+      scenes.forEach((s) => s.classList.toggle('loupe-active', loupeEnabled));
+
+      if (loupeEnabled && scenes[0]) {
+        // Show an immediate resting optical loupe preview right over the 1945 Kenosha sky & letter K!
+        const firstCard = document.getElementById('gfk-card-archival');
+        const img = firstCard?.querySelector<HTMLImageElement>(
+          firstCard.classList.contains('is-flipped') ? 'img[data-face="back"]' : 'img[data-face="front"]'
+        );
+        if (img) {
+          const rect = img.getBoundingClientRect();
+          updateSceneLens(scenes[0], rect.left + rect.width * 0.34, rect.top + rect.height * 0.42);
+        }
+      } else {
+        hideAllLenses();
+      }
+    });
+  }
+
+  // Zoom level selector (2.6x / 4x)
+  if (zoomGroup) {
+    const zBtns = Array.from(zoomGroup.querySelectorAll('.back-variant-btn'));
+    zBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        zBtns.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        loupeZoom = parseFloat(btn.getAttribute('data-zoom') || '2.6');
+        inspectorRoot?.querySelectorAll('.optical-loupe-badge').forEach((b) => {
+          b.textContent = `${loupeZoom}×`;
+        });
+        // Refresh resting preview on the first scene if visible
+        if (loupeEnabled && scenes[0]) {
+          const firstCard = document.getElementById('gfk-card-archival');
+          const img = firstCard?.querySelector<HTMLImageElement>(
+            firstCard.classList.contains('is-flipped') ? 'img[data-face="back"]' : 'img[data-face="front"]'
+          );
+          if (img) {
+            const rect = img.getBoundingClientRect();
+            updateSceneLens(scenes[0], rect.left + rect.width * 0.34, rect.top + rect.height * 0.42);
+          }
+        }
+      });
+    });
+  }
+</script>

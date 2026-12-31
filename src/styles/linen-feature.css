@@ -1,0 +1,1388 @@
+/* ==========================================================================
+   Feature 02: Ordinary Monuments, Linen Texture
+   Tactile 1930s WPA Editorial + Interactive Widgets Stylesheet
+   ========================================================================== */
+
+.linen-sticky-nav {
+  position: sticky;
+  top: 63px;
+  z-index: 400;
+  background: rgba(29, 45, 68, 0.96);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-bottom: 2px solid var(--wpa-ochre-gold);
+  color: var(--wpa-cream-paper);
+}
+
+.linen-sticky-inner {
+  max-width: 1152px;
+  margin: 0 auto;
+  padding: 0.55rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  overflow-x: auto;
+}
+
+.linen-sticky-links {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  white-space: nowrap;
+  font-family: var(--font-vintage-sans);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.linen-sticky-links a {
+  text-decoration: none;
+  color: #D7E2EE;
+  transition: color 0.15s ease;
+}
+
+.linen-sticky-links a:hover {
+  color: var(--wpa-ochre-gold);
+}
+
+.linen-hero {
+  background: linear-gradient(145deg, #162438 0%, #1D2D44 58%, #264B56 100%);
+  color: var(--wpa-cream-paper);
+  padding: 3.5rem 0 4rem;
+  border-bottom: 4px solid var(--wpa-ochre-gold);
+}
+
+.linen-hero-inner {
+  max-width: 1152px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.linen-hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 5.8vw, 4.6rem);
+  line-height: 0.96;
+  letter-spacing: 0.03em;
+  color: #FFF;
+  margin: 0.65rem 0 0.85rem;
+}
+
+.linen-hero-title span {
+  color: var(--wpa-ochre-gold);
+}
+
+.linen-hero-sub {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.1rem, 1.8vw, 1.38rem);
+  color: #EFE5D1;
+  max-width: 62ch;
+  line-height: 1.5;
+  margin-bottom: 2.25rem;
+}
+
+/* Side-by-Side Hero Pairing: Real 1945 Kenosha Linen + Modern No. 00 */
+.linen-hero-pairing {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  align-items: stretch;
+}
+
+@media (max-width: 780px) {
+  .linen-hero-pairing {
+    grid-template-columns: 1fr;
+  }
+}
+
+.linen-hero-card {
+  background: rgba(251, 248, 241, 0.07);
+  border: 2px solid rgba(220, 161, 52, 0.55);
+  border-radius: 10px;
+  padding: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.linen-hero-img-box {
+  aspect-ratio: 4 / 3;
+  background: #111D2D;
+  border-radius: 6px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.45rem;
+}
+
+.linen-hero-img-box img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.45));
+}
+
+.linen-hero-img-box.is-modern img {
+  clip-path: inset(2px round 12px);
+}
+
+.linen-hero-caption {
+  font-size: 0.84rem;
+  color: #CFDCE8;
+  line-height: 1.45;
+}
+
+.linen-hero-caption strong {
+  color: var(--wpa-ochre-gold);
+}
+
+/* Editorial Essay Container */
+.essay-container {
+  max-width: 1152px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.essay-prose {
+  max-width: 740px;
+  margin: 0 auto;
+  font-size: 1.08rem;
+  line-height: 1.78;
+  color: var(--wpa-text-dark);
+}
+
+.essay-prose p {
+  margin-bottom: 1.35rem;
+}
+
+.essay-prose a {
+  color: var(--wpa-terracotta-dark);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: 600;
+}
+
+.essay-prose a:hover {
+  color: var(--wpa-teal-dark);
+}
+
+.essay-section {
+  padding: 3.75rem 0;
+  scroll-margin-top: 120px;
+}
+
+.essay-section-alt {
+  background: var(--wpa-cream-paper);
+  border-top: 2px solid var(--wpa-border-color);
+  border-bottom: 2px solid var(--wpa-border-color);
+}
+
+.essay-chapter-head {
+  max-width: 740px;
+  margin: 0 auto 1.75rem;
+}
+
+.essay-chapter-head h2 {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.8vw, 2.85rem);
+  color: var(--wpa-ink-navy);
+  line-height: 1.04;
+  margin-top: 0.35rem;
+}
+
+.essay-pullquote {
+  max-width: 740px;
+  margin: 2rem auto;
+  padding: 1.25rem 1.5rem;
+  border-left: 5px solid var(--wpa-terracotta);
+  background: var(--wpa-cream-paper);
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.2rem;
+  line-height: 1.55;
+  color: var(--wpa-ink-navy);
+  border-radius: 0 8px 8px 0;
+}
+
+/* Archival Side-by-Side Photo Figures */
+.archival-duo-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+  margin: 2.25rem auto;
+}
+
+.archival-trio-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.4rem;
+  margin: 2.25rem auto;
+}
+
+@media (max-width: 820px) {
+  .archival-duo-grid,
+  .archival-trio-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.archival-figure {
+  background: var(--wpa-cream-paper);
+  border: 2px solid var(--wpa-ink-navy);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: var(--shadow-wpa-sm);
+  display: flex;
+  flex-direction: column;
+}
+
+.archival-figure-img {
+  aspect-ratio: 4 / 3;
+  background: #162438;
+  padding: 0.6rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 1.5px solid var(--wpa-border-color);
+}
+
+.archival-figure-img img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.42));
+}
+
+.archival-figure figcaption {
+  padding: 0.85rem 1rem;
+  font-size: 0.86rem;
+  color: var(--wpa-text-muted);
+  line-height: 1.5;
+}
+
+.archival-figure figcaption strong {
+  display: block;
+  color: var(--wpa-ink-navy);
+  font-family: var(--font-vintage-sans);
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 0.2rem;
+}
+
+/* Responsive YouTube Craft Video Card */
+.video-feature-card {
+  max-width: 820px;
+  margin: 2.5rem auto;
+  background: var(--wpa-ink-navy);
+  border: 3px solid var(--wpa-ochre-gold);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: var(--shadow-wpa-card);
+}
+
+.video-embed-ratio {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #0F1A29;
+}
+
+.video-embed-ratio iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.video-feature-caption {
+  padding: 0.9rem 1.25rem;
+  color: #D7E2EE;
+  font-size: 0.86rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+/* ==========================================================================
+   WIDGET SHELLS & HIGH-CONTRAST 7-ERA POSTCARD STAMP TIMELINE
+   ========================================================================== */
+.widget-shell {
+  background: #EFE7D5;
+  border: 2.5px solid var(--wpa-ink-navy);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 6px 6px 0 rgba(29, 45, 68, 0.18);
+  margin: 2.5rem auto;
+}
+
+.widget-header {
+  background: var(--wpa-ink-navy);
+  color: var(--wpa-cream-paper);
+  border-bottom: 3px solid var(--wpa-ochre-gold);
+  padding: 1.2rem 1.65rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.widget-header h3 {
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 3vw, 2.2rem);
+  line-height: 1.04;
+  color: #FFF;
+  margin-top: 0.2rem;
+}
+
+.widget-header-hint {
+  font-size: 0.82rem;
+  color: #C9D7E5;
+}
+
+.widget-header-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: rgba(251, 248, 241, 0.1);
+  color: #FFF;
+  border: 1.5px solid rgba(220, 161, 52, 0.65);
+  border-radius: 999px;
+  padding: 0.42rem 0.9rem;
+  font-family: var(--font-vintage-sans);
+  font-size: 0.74rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.widget-header-btn:hover {
+  background: var(--wpa-ochre-gold);
+  color: var(--wpa-ink-navy);
+}
+
+.widget-body {
+  padding: 1.6rem 1.65rem 1.75rem;
+}
+
+@media (max-width: 640px) {
+  .widget-header,
+  .widget-body {
+    padding-left: 1.15rem;
+    padding-right: 1.15rem;
+  }
+}
+
+/* Before & After March 1, 1907 Bench Badges & Captions */
+.ba-era-badge {
+  display: inline-block;
+  font-family: var(--font-vintage-sans);
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 0.22rem 0.62rem;
+  border-radius: 4px;
+}
+
+.ba-era-before {
+  background: var(--wpa-ink-navy);
+  color: var(--wpa-ochre-gold);
+}
+
+.ba-era-after {
+  background: var(--wpa-teal-dark);
+  color: #FFF;
+}
+
+.ba-side-pill {
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--wpa-ink-navy);
+  background: #FBF8F1;
+  border: 1px solid rgba(29, 45, 68, 0.25);
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+}
+
+.ba-caption {
+  font-size: 0.85rem;
+  color: var(--wpa-text-dark);
+  line-height: 1.52;
+  background: #FBF8F1;
+  border-left: 3.5px solid var(--wpa-ochre-gold);
+  border-radius: 0 6px 6px 0;
+  padding: 0.65rem 0.85rem;
+}
+
+/* Dark Archival Stamp Tray — All 7 Eras Fit Cleanly with High Contrast */
+.eras-stamp-tray {
+  background: #142235;
+  padding: 0.9rem 1.4rem;
+  border-bottom: 2px solid var(--wpa-ink-navy);
+}
+
+.eras-stamp-rail {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+@media (max-width: 860px) {
+  .eras-stamp-rail {
+    grid-template-columns: repeat(auto-fit, minmax(118px, 1fr));
+  }
+}
+
+.era-stamp-btn {
+  width: 100%;
+  min-width: 0;
+  background: #FBF8F1;
+  color: var(--wpa-ink-navy);
+  border: 2px dashed rgba(29, 45, 68, 0.35);
+  border-radius: 7px;
+  padding: 0.55rem 0.55rem;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.16s ease, background 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.era-stamp-btn:hover {
+  transform: translateY(-2px);
+  background: #FFF;
+  border-color: var(--wpa-ochre-gold);
+}
+
+.era-stamp-btn[aria-selected="true"] {
+  background: var(--wpa-terracotta);
+  color: #FFF;
+  border-style: solid;
+  border-color: var(--wpa-ochre-gold);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.32);
+  transform: translateY(-2px);
+}
+
+.era-stamp-dates {
+  display: block;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 0.69rem;
+  font-weight: 800;
+  color: var(--wpa-terracotta-dark);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.era-stamp-btn[aria-selected="true"] .era-stamp-dates {
+  color: #FFE09A;
+}
+
+.era-stamp-label {
+  display: block;
+  font-family: var(--font-vintage-sans);
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  margin-top: 0.15rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.era-inspect-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 2rem;
+  align-items: center;
+}
+
+@media (max-width: 820px) {
+  .era-inspect-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+}
+
+.era-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 0.65rem;
+}
+
+.era-date-pill {
+  background: var(--wpa-ink-navy);
+  color: var(--wpa-ochre-gold);
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 0.24rem 0.65rem;
+  border-radius: 4px;
+}
+
+.era-hallmark-text {
+  font-family: var(--font-vintage-sans);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--wpa-teal-dark);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.era-panel-title {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  color: var(--wpa-ink-navy);
+  line-height: 1.05;
+  margin-bottom: 0.6rem;
+}
+
+.era-collector-tip {
+  margin-top: 1.15rem;
+  padding: 0.95rem 1.1rem;
+  background: #FBF8F1;
+  border: 1.5px solid rgba(29, 45, 68, 0.22);
+  border-left: 5px solid var(--wpa-terracotta);
+  border-radius: 0 7px 7px 0;
+  box-shadow: 0 3px 8px rgba(29, 45, 68, 0.07);
+}
+
+.era-collector-tip-label {
+  font-family: var(--font-vintage-sans);
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--wpa-terracotta-dark);
+  margin-bottom: 0.25rem;
+}
+
+.era-visual-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.era-side-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+
+.era-flip-hint-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: transparent;
+  border: 1.5px solid var(--wpa-ink-navy);
+  border-radius: 999px;
+  padding: 0.3rem 0.72rem;
+  font-family: var(--font-vintage-sans);
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--wpa-ink-navy);
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.era-flip-hint-btn:hover {
+  background: var(--wpa-ink-navy);
+  color: var(--wpa-ochre-gold);
+}
+
+.era-flip-scene {
+  perspective: 1200px;
+}
+
+.era-flip-card {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  transform-style: preserve-3d;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  cursor: pointer;
+}
+
+.era-flip-card.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.era-flip-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  background: #162438;
+  border: 2px solid var(--wpa-ink-navy);
+  border-radius: 8px;
+  padding: 0.65rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.era-flip-face img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.42));
+}
+
+.era-flip-back {
+  transform: rotateY(180deg);
+}
+
+.era-blueprint-row {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.65rem 0.85rem;
+  background: #FBF8F1;
+  border: 1.5px solid rgba(29, 45, 68, 0.22);
+  border-radius: 8px;
+}
+
+.era-blueprint-svg {
+  width: 82px;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   WIDGET 2: CURT TEICH DATE-CODE DECODER
+   ========================================================================== */
+.decoder-grid {
+  display: grid;
+  grid-template-columns: 0.96fr 1.04fr;
+  gap: 1.85rem;
+  align-items: start;
+}
+
+@media (max-width: 860px) {
+  .decoder-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.decoder-left-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.decoder-ledger-input {
+  width: 100%;
+  padding: 0.78rem 1rem;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 1.2rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--wpa-ink-navy);
+  background: #FFF;
+  border: 2.5px solid var(--wpa-ink-navy);
+  border-radius: 8px;
+  box-shadow: inset 0 2px 6px rgba(29, 45, 68, 0.08);
+}
+
+.decoder-ledger-input:focus {
+  outline: none;
+  border-color: var(--wpa-terracotta);
+}
+
+.decoder-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.42rem;
+  margin-top: 0.55rem;
+}
+
+.decoder-preset-btn {
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 0.36rem 0.65rem;
+  border-radius: 6px;
+  border: 1.5px solid var(--wpa-border-color);
+  background: var(--wpa-cream-bg);
+  color: var(--wpa-ink-navy);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.decoder-preset-btn:hover,
+.decoder-preset-btn.active {
+  background: var(--wpa-ink-navy);
+  color: var(--wpa-ochre-gold);
+  border-color: var(--wpa-ink-navy);
+}
+
+.decoder-readout-box {
+  background: var(--wpa-ink-navy);
+  color: var(--wpa-cream-paper);
+  border: 2.5px solid var(--wpa-ochre-gold);
+  border-radius: 10px;
+  padding: 1.15rem 1.3rem;
+}
+
+.decoder-year-big {
+  font-family: var(--font-display);
+  font-size: 3rem;
+  line-height: 0.92;
+  color: var(--wpa-ochre-gold);
+  letter-spacing: 0.04em;
+}
+
+.decoder-anatomy-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 0.75rem 0;
+  padding-top: 0.7rem;
+  border-top: 1px solid rgba(251, 248, 241, 0.18);
+}
+
+.decoder-chip {
+  font-size: 0.76rem;
+  padding: 0.26rem 0.58rem;
+  border-radius: 5px;
+  background: rgba(251, 248, 241, 0.1);
+  border: 1px solid rgba(220, 161, 52, 0.35);
+  color: #E7EEF5;
+}
+
+.decoder-chip strong {
+  font-family: 'Courier New', Courier, monospace;
+  color: var(--wpa-ochre-gold);
+}
+
+/* Right Column: Full-Size Archival Postcard Showcase */
+.decoder-visual-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.decoder-stage-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  min-height: 28px;
+}
+
+.decoder-card-stage {
+  perspective: 1200px;
+}
+
+.decoder-card-stage.is-flippable {
+  cursor: pointer;
+}
+
+.decoder-flip-inner {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  transform-style: preserve-3d;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.decoder-flip-inner.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.decoder-flip-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  background: #162438;
+  border: 2.5px solid var(--wpa-ink-navy);
+  border-radius: 10px;
+  padding: 0.7rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 24px rgba(19, 31, 48, 0.22);
+}
+
+.decoder-flip-face img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.44));
+}
+
+.decoder-flip-back {
+  transform: rotateY(180deg);
+}
+
+.decoder-stage-caption {
+  font-size: 0.83rem;
+  color: var(--wpa-text-muted);
+  line-height: 1.5;
+}
+
+/* Custom Shoebox Code Specimen Blueprint */
+.decoder-specimen-stage {
+  aspect-ratio: 4 / 3;
+  background: #162438;
+  border: 2.5px solid var(--wpa-ink-navy);
+  border-radius: 10px;
+  padding: 1.15rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.decoder-specimen-card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: #F4EAD3;
+  border: 2px solid #D1BE94;
+  border-radius: 4px;
+  padding: 1rem 1.2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: var(--wpa-ink-navy);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+}
+
+.decoder-specimen-head {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  letter-spacing: 0.14em;
+  text-align: center;
+  color: var(--wpa-ink-navy);
+  opacity: 0.85;
+}
+
+.decoder-specimen-stamp {
+  position: absolute;
+  top: 0.85rem;
+  right: 0.9rem;
+  width: 78px;
+  height: 88px;
+  border: 2px dashed var(--wpa-terracotta);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  text-align: center;
+  font-family: var(--font-vintage-sans);
+  font-size: 0.58rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--wpa-text-muted);
+  background: rgba(251, 248, 241, 0.85);
+}
+
+.decoder-specimen-code {
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 0.78rem;
+  font-weight: 900;
+  color: var(--wpa-terracotta-dark);
+  background: rgba(220, 161, 52, 0.25);
+  padding: 0.12rem 0.28rem;
+  border-radius: 3px;
+}
+
+.decoder-specimen-spine {
+  font-family: var(--font-vintage-sans);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-align: center;
+  color: var(--wpa-teal-dark);
+  border-top: 1px dashed rgba(29, 45, 68, 0.25);
+  border-bottom: 1px dashed rgba(29, 45, 68, 0.25);
+  padding: 0.4rem 0;
+}
+
+.decoder-specimen-note {
+  font-size: 0.84rem;
+  color: var(--wpa-ink-navy);
+  text-align: center;
+}
+
+/* ==========================================================================
+   WIDGET 3: DUAL 3D FLIP-CARD INSPECTOR + REAL 2X LINEN LOUPE
+   ========================================================================== */
+.flip-stage-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2rem;
+}
+
+@media (max-width: 820px) {
+  .flip-stage-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.flip-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.flip-col-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.flip-3d-scene {
+  position: relative;
+  perspective: 1400px;
+}
+
+.flip-3d-scene.loupe-active {
+  cursor: none;
+  touch-action: none;
+}
+
+.flip-3d-scene.loupe-active .flip-3d-card {
+  cursor: none;
+}
+
+.loupe-active-banner {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  background: var(--wpa-ink-navy);
+  color: #E7EEF5;
+  border: 2px solid var(--wpa-ochre-gold);
+  border-radius: 8px;
+  padding: 0.65rem 1rem;
+  margin-bottom: 1.25rem;
+  font-size: 0.84rem;
+  line-height: 1.45;
+}
+
+.loupe-active-banner strong {
+  color: var(--wpa-ochre-gold);
+}
+
+/* ==========================================================================
+   REAL CIRCULAR BRASS-RIMMED OPTICAL MAGNIFYING LOUPE
+   ========================================================================== */
+.optical-loupe-lens {
+  position: absolute;
+  width: 172px;
+  height: 172px;
+  border-radius: 50%;
+  border: 4px solid #DCA134;
+  box-shadow:
+    0 0 0 2px #1D2D44,
+    0 14px 34px rgba(0, 0, 0, 0.55),
+    inset 0 0 18px rgba(29, 45, 68, 0.25);
+  background-color: #162438;
+  background-repeat: no-repeat;
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(0.92);
+  opacity: 0;
+  transition: opacity 0.14s ease, transform 0.14s ease;
+  z-index: 30;
+  overflow: hidden;
+}
+
+.optical-loupe-lens.is-visible {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+/* Subtle optical glass glare + crosshair ticks */
+.optical-loupe-lens::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.04) 38%, transparent 65%);
+  pointer-events: none;
+}
+
+.optical-loupe-lens::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 16px;
+  height: 16px;
+  transform: translate(-50%, -50%);
+  border: 1px solid rgba(220, 161, 52, 0.55);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.optical-loupe-badge {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(29, 45, 68, 0.9);
+  color: var(--wpa-ochre-gold);
+  border: 1px solid rgba(220, 161, 52, 0.65);
+  border-radius: 999px;
+  padding: 0.1rem 0.45rem;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+}
+
+/* ==========================================================================
+   SECTION 3: INTERACTIVE KENOSHA MONUMENTS CARDS & FULL-SCREEN LIGHTBOX
+   ========================================================================== */
+.archival-figure-interactive {
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.archival-figure-interactive:hover,
+.archival-figure-interactive:focus-visible {
+  transform: translateY(-4px);
+  border-color: var(--wpa-terracotta);
+  box-shadow: 0 12px 26px rgba(29, 45, 68, 0.22);
+  outline: none;
+}
+
+.archival-figure-interactive .archival-figure-img {
+  position: relative;
+}
+
+.archival-hover-pill {
+  position: absolute;
+  bottom: 0.6rem;
+  right: 0.6rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: rgba(29, 45, 68, 0.9);
+  color: var(--wpa-ochre-gold);
+  border: 1.5px solid rgba(220, 161, 52, 0.75);
+  border-radius: 999px;
+  padding: 0.28rem 0.65rem;
+  font-family: var(--font-vintage-sans);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.archival-figure-interactive:hover .archival-hover-pill {
+  background: var(--wpa-ochre-gold);
+  color: var(--wpa-ink-navy);
+}
+
+.archival-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+}
+
+.archival-lightbox.is-open {
+  display: flex;
+}
+
+.archival-lightbox-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(13, 21, 33, 0.88);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.archival-lightbox-panel {
+  position: relative;
+  z-index: 2;
+  width: min(980px, 100%);
+  max-height: 92vh;
+  background: #162438;
+  border: 2.5px solid var(--wpa-ochre-gold);
+  border-radius: 12px;
+  padding: 1.25rem 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+  overflow: hidden;
+}
+
+.archival-lb-topbar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.archival-lb-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.archival-lb-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: rgba(251, 248, 241, 0.1);
+  color: #FFF;
+  border: 1.5px solid rgba(220, 161, 52, 0.65);
+  border-radius: 999px;
+  padding: 0.38rem 0.85rem;
+  font-family: var(--font-vintage-sans);
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.archival-lb-btn:hover,
+.archival-lb-btn[aria-pressed="true"] {
+  background: var(--wpa-ochre-gold);
+  color: var(--wpa-ink-navy);
+}
+
+.archival-lb-close {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(251, 248, 241, 0.35);
+  background: transparent;
+  color: #FFF;
+  font-size: 1.35rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.archival-lb-close:hover {
+  background: var(--wpa-terracotta);
+  border-color: var(--wpa-terracotta);
+}
+
+.archival-lb-stage-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.archival-lb-stage {
+  position: relative;
+  flex: 1;
+  min-height: 300px;
+  max-height: 60vh;
+  background: #0F1A29;
+  border-radius: 8px;
+  padding: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.archival-lb-stage.loupe-active {
+  cursor: none;
+  touch-action: none;
+}
+
+.archival-lb-stage img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 55vh;
+  filter: drop-shadow(0 12px 26px rgba(0, 0, 0, 0.55));
+}
+
+.archival-lb-nav {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: 1.5px solid rgba(220, 161, 52, 0.65);
+  background: rgba(29, 45, 68, 0.85);
+  color: var(--wpa-ochre-gold);
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.archival-lb-nav:hover {
+  background: var(--wpa-ochre-gold);
+  color: var(--wpa-ink-navy);
+}
+
+.archival-lb-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid rgba(251, 248, 241, 0.16);
+}
+
+.flip-3d-card {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  transform-style: preserve-3d;
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  cursor: pointer;
+}
+
+.flip-3d-card.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.flip-3d-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  background: #162438;
+  border: 2.5px solid var(--wpa-ink-navy);
+  border-radius: 10px;
+  padding: 0.65rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 12px 28px rgba(19, 31, 48, 0.24);
+}
+
+.flip-3d-face img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.45));
+}
+
+.flip-3d-face.modern-front img {
+  clip-path: inset(2px round 13px);
+}
+
+.flip-3d-back {
+  transform: rotateY(180deg);
+}
+
+.flip-controls-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.back-variant-toggle {
+  display: inline-flex;
+  border: 1.5px solid var(--wpa-border-color);
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--wpa-cream-bg);
+}
+
+.back-variant-btn {
+  border: none;
+  background: transparent;
+  padding: 0.32rem 0.65rem;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--wpa-text-muted);
+  cursor: pointer;
+}
+
+.back-variant-btn.active {
+  background: var(--wpa-ink-navy);
+  color: var(--wpa-ochre-gold);
+}
+
+/* Real 2x Linen Loupe Drawer */
+.linen-loupe-drawer {
+  margin-top: 1.75rem;
+  padding: 1.35rem;
+  background: var(--wpa-ink-navy);
+  color: var(--wpa-cream-paper);
+  border: 2px solid var(--wpa-ochre-gold);
+  border-radius: 10px;
+}
+
+.linen-loupe-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.15fr;
+  gap: 1.25rem;
+  align-items: center;
+}
+
+@media (max-width: 820px) {
+  .linen-loupe-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.loupe-crop-card {
+  text-align: center;
+}
+
+.loupe-crop-circle {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 2.5px solid var(--wpa-ochre-gold);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+}
+
+.loupe-crop-circle img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.loupe-crop-label {
+  font-family: var(--font-vintage-sans);
+  font-size: 0.74rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--wpa-ochre-gold);
+  margin-top: 0.55rem;
+}

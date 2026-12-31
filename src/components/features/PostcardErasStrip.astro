@@ -1,0 +1,314 @@
+---
+import eras from '../../data/postcardEras.json';
+---
+
+<div class="widget-shell" id="postcard-eras-widget">
+  <div class="widget-header">
+    <div>
+      <span class="kicker kicker-light">Interactive Timeline &bull; 1870 to Today</span>
+      <h3>The 7 Eras of the American Postcard</h3>
+    </div>
+    <span class="widget-header-hint">
+      Tap any vintage stamp &mdash; click the scan to flip front &amp; reverse
+    </span>
+  </div>
+
+  <!-- High-Contrast Navy Stamp Tray (All 7 Eras Fit Cleanly Across Desktop Width) -->
+  <div class="eras-stamp-tray">
+    <div class="eras-stamp-rail" id="gfk-eras-rail" role="tablist" aria-label="Seven Eras of the American Postcard">
+      {eras.map((era, idx) => (
+        <button
+          type="button"
+          role="tab"
+          class="era-stamp-btn"
+          data-era-index={idx}
+          aria-selected={idx === 5 ? 'true' : 'false'}
+        >
+          <span class="era-stamp-dates">{era.dateRange}</span>
+          <span class="era-stamp-label">{era.shortLabel}</span>
+        </button>
+      ))}
+    </div>
+  </div>
+
+  <div class="widget-body">
+    <!-- Dynamic Inspection Panel (Defaults to Linen Era: Index 5) -->
+    <div class="era-inspect-grid" role="tabpanel" id="gfk-era-panel">
+    <div>
+      <div class="era-meta-row">
+        <span class="era-date-pill" id="gfk-era-date">{eras[5].dateRange}</span>
+        <span class="era-hallmark-text" id="gfk-era-hallmark">{eras[5].legalHallmark}</span>
+      </div>
+
+      <h4 class="era-panel-title" id="gfk-era-title">{eras[5].eraName}</h4>
+      <p id="gfk-era-summary" style="color: var(--wpa-text-muted); font-size: 0.96rem; line-height: 1.65;">
+        {eras[5].summary}
+      </p>
+
+      <div class="era-collector-tip">
+        <div class="era-collector-tip-label">Olafson &amp; Porter Bin Tip &bull; How to Spot It</div>
+        <p id="gfk-era-tip" style="font-size: 0.92rem; color: var(--wpa-ink-navy); font-weight: 500;">
+          {eras[5].collectorsTip}
+        </p>
+      </div>
+    </div>
+
+    <div class="era-visual-col">
+      <!-- Front / Back Toggle Bar (visible whenever an era has both front & back scans) -->
+      <div class="era-side-bar" id="gfk-era-side-bar">
+        <div class="back-variant-toggle" role="group" aria-label="View front or reverse of archival scan">
+          <button type="button" class="back-variant-btn active" id="gfk-era-show-front">Front</button>
+          <button type="button" class="back-variant-btn" id="gfk-era-show-back">Reverse</button>
+        </div>
+        <button type="button" class="era-flip-hint-btn" id="gfk-era-flip-btn" aria-label="Flip postcard between front and reverse">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+            <path d="M3 3v5h5" />
+            <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16" />
+            <path d="M16 16h5v5" />
+          </svg>
+          Flip Scan
+        </button>
+      </div>
+
+      <!-- Flippable Archival Scan Stage -->
+      <div class="era-flip-scene" id="gfk-era-scan-frame">
+        <div class="era-flip-card" id="gfk-era-flip-card" tabindex="0" role="button" aria-label="Click to flip between front and reverse of this archival postcard">
+          <div class="era-flip-face era-flip-front">
+            <img
+              id="gfk-era-img"
+              src={eras[5].image}
+              alt={eras[5].imageCaption}
+            />
+            <div id="gfk-era-missing" style="display: none; text-align: center; padding: 1.5rem; color: #C7D4E2;">
+              <div style="font-family: var(--font-vintage-sans); font-size: 0.72rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--wpa-ochre-gold); margin-bottom: 0.35rem;">
+                Archival Scan Needed
+              </div>
+              <div id="gfk-era-missing-label" style="font-size: 0.86rem; line-height: 1.45;"></div>
+            </div>
+          </div>
+          <div class="era-flip-face era-flip-back">
+            <img
+              id="gfk-era-back-img"
+              src={eras[5].backImage}
+              alt={eras[5].backCaption}
+            />
+          </div>
+        </div>
+      </div>
+
+      <p id="gfk-era-img-caption" style="font-size: 0.82rem; color: var(--wpa-text-muted); line-height: 1.48;">
+        {eras[5].imageCaption}
+      </p>
+
+      <!-- Minimal Postal Blueprint Diagram (Undivided vs. Divided Back) -->
+      <div class="era-blueprint-row">
+        <div id="gfk-era-blueprint" class="era-blueprint-svg" aria-hidden="true"></div>
+        <div style="font-size: 0.8rem; color: var(--wpa-text-muted); line-height: 1.4;">
+          <strong id="gfk-era-blueprint-title" style="display: block; color: var(--wpa-ink-navy); font-family: var(--font-vintage-sans); text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.72rem;">
+            Divided Linen Reverse (1931–1945)
+          </strong>
+          <span id="gfk-era-blueprint-desc">
+            Vertical spine splits note &amp; address, with embossed linen weave and stamp-box code.
+          </span>
+        </div>
+      </div>
+    </div>
+    </div>
+  </div>
+</div>
+
+<script define:vars={{ eras }}>
+  const rail = document.getElementById('gfk-eras-rail');
+  const dateEl = document.getElementById('gfk-era-date');
+  const hallmarkEl = document.getElementById('gfk-era-hallmark');
+  const titleEl = document.getElementById('gfk-era-title');
+  const summaryEl = document.getElementById('gfk-era-summary');
+  const tipEl = document.getElementById('gfk-era-tip');
+  const imgEl = document.getElementById('gfk-era-img');
+  const backImgEl = document.getElementById('gfk-era-back-img');
+  const missingEl = document.getElementById('gfk-era-missing');
+  const missingLabelEl = document.getElementById('gfk-era-missing-label');
+  const captionEl = document.getElementById('gfk-era-img-caption');
+  const bpEl = document.getElementById('gfk-era-blueprint');
+  const bpTitleEl = document.getElementById('gfk-era-blueprint-title');
+  const bpDescEl = document.getElementById('gfk-era-blueprint-desc');
+  const sideBarEl = document.getElementById('gfk-era-side-bar');
+  const showFrontBtn = document.getElementById('gfk-era-show-front');
+  const showBackBtn = document.getElementById('gfk-era-show-back');
+  const flipHintBtn = document.getElementById('gfk-era-flip-btn');
+  const flipCardEl = document.getElementById('gfk-era-flip-card');
+
+  let currentIdx = 5;
+  let showingBack = false;
+
+  function getBlueprint(backType) {
+    if (backType === 'undivided') {
+      return {
+        title: 'Undivided Reverse (Pre-Mar 1, 1907)',
+        desc: 'Entire back reserved strictly for address lines—no center divider allowed.',
+        svg: `<svg viewBox="0 0 88 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="2" y="2" width="84" height="52" rx="3" fill="#FBF8F1" stroke="#1D2D44" stroke-width="2"/>
+          <rect x="66" y="7" width="14" height="16" stroke="#C45934" stroke-width="1.4" stroke-dasharray="2 2"/>
+          <line x1="12" y1="28" x2="76" y2="28" stroke="#1D2D44" stroke-width="1.4" opacity="0.55"/>
+          <line x1="12" y1="37" x2="76" y2="37" stroke="#1D2D44" stroke-width="1.4" opacity="0.55"/>
+          <line x1="12" y1="46" x2="76" y2="46" stroke="#1D2D44" stroke-width="1.4" opacity="0.55"/>
+        </svg>`
+      };
+    }
+    if (backType === 'linen') {
+      return {
+        title: 'Divided Linen Reverse (1931–1945)',
+        desc: 'Vertical spine splits note & address, with embossed linen weave and stamp-box code.',
+        svg: `<svg viewBox="0 0 88 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="2" y="2" width="84" height="52" rx="3" fill="#F2E7CF" stroke="#C45934" stroke-width="2"/>
+          <line x1="44" y1="8" x2="44" y2="48" stroke="#1D2D44" stroke-width="2"/>
+          <rect x="66" y="7" width="14" height="16" fill="#FBF8F1" stroke="#C45934" stroke-width="1.5"/>
+          <line x1="10" y1="20" x2="36" y2="20" stroke="#2B6870" stroke-width="1.4"/>
+          <line x1="10" y1="28" x2="34" y2="28" stroke="#2B6870" stroke-width="1.4"/>
+          <line x1="10" y1="36" x2="30" y2="36" stroke="#2B6870" stroke-width="1.4"/>
+          <line x1="50" y1="30" x2="78" y2="30" stroke="#1D2D44" stroke-width="1.3" opacity="0.6"/>
+          <line x1="50" y1="38" x2="78" y2="38" stroke="#1D2D44" stroke-width="1.3" opacity="0.6"/>
+          <line x1="50" y1="46" x2="78" y2="46" stroke="#1D2D44" stroke-width="1.3" opacity="0.6"/>
+        </svg>`
+      };
+    }
+    if (backType === 'chrome') {
+      return {
+        title: 'Modern Divided Reverse (1939–Today)',
+        desc: 'Divided back with printed caption block (or modern QR map link & studio mark).',
+        svg: `<svg viewBox="0 0 88 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="2" y="2" width="84" height="52" rx="3" fill="#FFFFFF" stroke="#1D2D44" stroke-width="2"/>
+          <line x1="44" y1="8" x2="44" y2="48" stroke="#1D2D44" stroke-width="1.6"/>
+          <rect x="9" y="10" width="28" height="12" rx="2" fill="#E3EAEF"/>
+          <rect x="66" y="7" width="14" height="16" stroke="#1D2D44" stroke-width="1.3"/>
+          <line x1="50" y1="32" x2="78" y2="32" stroke="#1D2D44" stroke-width="1.2" opacity="0.5"/>
+          <line x1="50" y1="40" x2="78" y2="40" stroke="#1D2D44" stroke-width="1.2" opacity="0.5"/>
+        </svg>`
+      };
+    }
+    return {
+      title: 'Divided Reverse (Mar 1, 1907+)',
+      desc: 'Center line separates personal message (left) from address (right), freeing the full front.',
+      svg: `<svg viewBox="0 0 88 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="2" y="2" width="84" height="52" rx="3" fill="#FBF8F1" stroke="#1D2D44" stroke-width="2"/>
+        <line x1="44" y1="8" x2="44" y2="48" stroke="#C45934" stroke-width="2"/>
+        <rect x="66" y="7" width="14" height="16" stroke="#1D2D44" stroke-width="1.4" stroke-dasharray="2 2"/>
+        <line x1="10" y1="22" x2="35" y2="22" stroke="#2B6870" stroke-width="1.3" stroke-dasharray="2 2"/>
+        <line x1="10" y1="30" x2="32" y2="30" stroke="#2B6870" stroke-width="1.3" stroke-dasharray="2 2"/>
+        <line x1="50" y1="30" x2="78" y2="30" stroke="#1D2D44" stroke-width="1.3" opacity="0.55"/>
+        <line x1="50" y1="38" x2="78" y2="38" stroke="#1D2D44" stroke-width="1.3" opacity="0.55"/>
+        <line x1="50" y1="46" x2="78" y2="46" stroke="#1D2D44" stroke-width="1.3" opacity="0.55"/>
+      </svg>`
+    };
+  }
+
+  function setSide(isBack) {
+    const era = eras[currentIdx];
+    if (!era || !era.backImage) {
+      showingBack = false;
+      if (flipCardEl) flipCardEl.classList.remove('is-flipped');
+      return;
+    }
+    showingBack = isBack;
+    if (flipCardEl) flipCardEl.classList.toggle('is-flipped', showingBack);
+    if (showFrontBtn) showFrontBtn.classList.toggle('active', !showingBack);
+    if (showBackBtn) showBackBtn.classList.toggle('active', showingBack);
+    if (captionEl) {
+      captionEl.textContent = showingBack && era.backCaption ? era.backCaption : era.imageCaption;
+    }
+  }
+
+  function renderEra(index) {
+    const era = eras[index];
+    if (!era) return;
+    currentIdx = index;
+    showingBack = false;
+    if (flipCardEl) flipCardEl.classList.remove('is-flipped');
+
+    if (rail) {
+      rail.querySelectorAll('.era-stamp-btn').forEach((btn, i) => {
+        btn.setAttribute('aria-selected', i === index ? 'true' : 'false');
+      });
+    }
+    if (dateEl) dateEl.textContent = era.dateRange;
+    if (hallmarkEl) hallmarkEl.textContent = era.legalHallmark;
+    if (titleEl) titleEl.textContent = era.eraName;
+    if (summaryEl) summaryEl.textContent = era.summary;
+    if (tipEl) tipEl.textContent = era.collectorsTip;
+
+    const hasBack = Boolean(era.image && era.backImage);
+    if (sideBarEl) sideBarEl.style.display = hasBack ? 'flex' : 'none';
+    if (flipCardEl) {
+      flipCardEl.style.cursor = hasBack ? 'pointer' : 'default';
+      flipCardEl.setAttribute('tabindex', hasBack ? '0' : '-1');
+    }
+    if (showFrontBtn) showFrontBtn.classList.add('active');
+    if (showBackBtn) showBackBtn.classList.remove('active');
+
+    if (imgEl && missingEl) {
+      if (era.image) {
+        imgEl.src = era.image;
+        imgEl.alt = era.imageCaption;
+        imgEl.style.display = 'block';
+        missingEl.style.display = 'none';
+      } else {
+        imgEl.style.display = 'none';
+        missingEl.style.display = 'block';
+        if (missingLabelEl) missingLabelEl.textContent = era.imageCaption;
+      }
+    }
+    if (backImgEl) {
+      if (era.backImage) {
+        backImgEl.src = era.backImage;
+        backImgEl.alt = era.backCaption || `${era.eraName} reverse`;
+      } else {
+        backImgEl.removeAttribute('src');
+        backImgEl.alt = '';
+      }
+    }
+    if (captionEl) captionEl.textContent = era.imageCaption;
+
+    const bp = getBlueprint(era.backType);
+    if (bpEl) bpEl.innerHTML = bp.svg;
+    if (bpTitleEl) bpTitleEl.textContent = bp.title;
+    if (bpDescEl) bpDescEl.textContent = bp.desc;
+  }
+
+  if (showFrontBtn) showFrontBtn.addEventListener('click', () => setSide(false));
+  if (showBackBtn) showBackBtn.addEventListener('click', () => setSide(true));
+  if (flipHintBtn) flipHintBtn.addEventListener('click', () => setSide(!showingBack));
+  if (flipCardEl) {
+    flipCardEl.addEventListener('click', () => {
+      if (eras[currentIdx]?.backImage) setSide(!showingBack);
+    });
+    flipCardEl.addEventListener('keydown', (e) => {
+      if ((e.key === 'Enter' || e.key === ' ') && eras[currentIdx]?.backImage) {
+        e.preventDefault();
+        setSide(!showingBack);
+      }
+    });
+  }
+
+  if (rail) {
+    const btns = Array.from(rail.querySelectorAll('.era-stamp-btn'));
+    btns.forEach((btn, idx) => {
+      btn.addEventListener('click', () => renderEra(idx));
+      btn.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          const next = (idx + 1) % btns.length;
+          renderEra(next);
+          btns[next].focus();
+        } else if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          const prev = (idx - 1 + btns.length) % btns.length;
+          renderEra(prev);
+          btns[prev].focus();
+        }
+      });
+    });
+  }
+
+  renderEra(5);
+</script>

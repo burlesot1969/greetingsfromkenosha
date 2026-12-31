@@ -9,13 +9,15 @@ interface Props {
   description?: string;
   image?: string;
   type?: 'website' | 'article';
+  noindex?: boolean;
 }
 
 const {
   title = `${SITE.name} — ${SITE.tagline}`,
   description = SITE.description,
   image = '/assets/Todd Burleson - 00.jpeg',
-  type = 'website'
+  type = 'website',
+  noindex = false
 } = Astro.props;
 
 const currentPath = Astro.url.pathname;
@@ -32,6 +34,7 @@ const ogImageUrl = image.startsWith('http')
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{title}</title>
   <meta name="description" content={description} />
+  {noindex && <meta name="robots" content="noindex, nofollow" />}
   <link rel="canonical" href={canonicalUrl} />
 
   <!-- Open Graph -->

@@ -1,0 +1,251 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import SubstackStrip from '../../components/SubstackStrip.astro';
+import BeforeAfter1907 from '../../components/features/BeforeAfter1907.astro';
+import PostcardErasStrip from '../../components/features/PostcardErasStrip.astro';
+import CurtTeichDecoder from '../../components/features/CurtTeichDecoder.astro';
+import KenoshaMonumentsGallery from '../../components/features/KenoshaMonumentsGallery.astro';
+import FlipCardInspector from '../../components/features/FlipCardInspector.astro';
+import { SITE } from '../../data/site';
+import '../../styles/linen-feature.css';
+---
+
+<SiteLayout
+  title={`Ordinary Monuments, Linen Texture | ${SITE.name}`}
+  description="One-cent mail rules, Midwestern pressrooms, Curt Teich date codes, and why sending a Kenosha postcard still feels like time travel. Includes three interactive archival tools."
+  image="/assets/features/linen-texture/kenosha-large-letter-5b-h926.webp"
+  type="article"
+  noindex={true}
+>
+  <!-- Sticky Chapter Jump Bar -->
+  <nav class="linen-sticky-nav" aria-label="Feature Sections">
+    <div class="linen-sticky-inner">
+      <div class="linen-sticky-links">
+        <a href="#postal-laws">1. The 7 Eras</a>
+        <a href="#midwest-pressrooms">2. Teich Decoder</a>
+        <a href="#kenosha-in-linen">3. Kenosha in Linen</a>
+        <a href="#then-and-now">4. Flip &amp; Loupe</a>
+      </div>
+      <div class="linen-sticky-links">
+        <a href="/stops/no-00-greetings-from-kenosha-mural" style="color: var(--wpa-ochre-gold);">Stop No. 00</a>
+        <a href="/atlas">Interactive Atlas</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Feature Hero -->
+  <header class="linen-hero">
+    <div class="linen-hero-inner">
+      <span class="kicker kicker-light">Special Feature 02 &bull; Part 1 of 2 &bull; Postcard History &amp; Craft</span>
+      <h1 class="linen-hero-title">
+        ORDINARY MONUMENTS,<br /><span>LINEN TEXTURE</span>
+      </h1>
+      <p class="linen-hero-sub">
+        One-Cent Mail Rules, Midwestern Pressrooms, and Why Sending a Postcard Still Feels Like Time Travel
+      </p>
+
+      <!-- Authentic Side-by-Side Hero Pairing -->
+      <div class="linen-hero-pairing">
+        <figure class="linen-hero-card">
+          <div class="linen-hero-img-box">
+            <img
+              src="/assets/features/linen-texture/kenosha-large-letter-5b-h926.webp"
+              alt="1945 Curt Teich Large-Letter Greetings from Kenosha Wisconsin linen postcard (code 5B-H926)"
+            />
+          </div>
+          <figcaption class="linen-hero-caption">
+            <strong>1945 Archival Linen (Code 5B-H926):</strong> Genuine Curt Teich &amp; Co. Large-Letter <em>&ldquo;Greetings from Kenosha Wisconsin&rdquo;</em> published for Bishop Post Card Co. of Racine.
+          </figcaption>
+        </figure>
+
+        <figure class="linen-hero-card">
+          <div class="linen-hero-img-box is-modern">
+            <img
+              src="/assets/Todd Burleson - 00.jpeg"
+              alt="Greetings from Kenosha Field Journal No. 00 Mural WPA postcard by Todd Burleson"
+            />
+          </div>
+          <figcaption class="linen-hero-caption">
+            <strong>2026 Field Journal No. 00:</strong> <em>Greetings from Kenosha Mural</em> (5500 Sixth Ave) &mdash; original photography and 1930s WPA-style posterization by Todd Burleson.
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </header>
+
+  <!-- Opening Essay + Section 1: Postal Laws & The 7 Eras -->
+  <section id="postal-laws" class="essay-section">
+    <div class="essay-container">
+      <div class="essay-prose">
+        <p>
+          If you spend ten minutes flipping through the vintage postcard bins at <a href="/goods#stockists">Olafson &amp; Porter Vintage Goods</a> downtown, your fingertips notice the difference before your eyes do. Those old cards have real weight. You can feel the woven crosshatch pressed into the cardstock, almost like heavy linen fabric, and the ink sits soft and warm right on the surface.
+        </p>
+        <p>
+          Now compare that to the souvenir postcards sitting on a spinner rack at a highway rest stop today. Most modern cards are loud, gaudy, and coated in a slick plastic gloss that fights your pen from the first word. Try writing a quick note on the back and your ballpoint smears across the finish before you even get to the address.
+        </p>
+        <p>
+          Sending a postcard today feels a little like time travel. It feels ancient, almost stubborn, in a world of instant texts and vanishing photos. Somewhere between digging through those downtown bins, falling down late-night rabbit holes in the Library of Congress archives, and browsing vintage sellers on Etsy, I got completely hooked on how this humble little rectangle evolved.
+        </p>
+        <p>
+          That obsession is a big reason <a href="/"><em>Greetings from Kenosha</em></a> exists in the first place. It all started with <a href="/stops/no-00-greetings-from-kenosha-mural">Field Journal No. 00</a>, Kelly Witte’s 2018 mural on the old Jockey Factory Store building at 5500 Sixth Avenue. Seeing those giant block letters packed with Kenosha streetcars and the Southport Light Station made me want to look closer at the century-old craft sitting right behind them.
+        </p>
+      </div>
+
+      <!-- Interactive Before & After March 1, 1907 Flippable Bench -->
+      <BeforeAfter1907 />
+
+      <div class="essay-chapter-head">
+        <span class="kicker">Section 01 &bull; Federal Rules &amp; Collecting Eras</span>
+        <h2>How One-Cent Mail Laws Shaped the American Postcard</h2>
+      </div>
+
+      <div class="essay-prose">
+        <p>
+          The American postcard did not start out as the full-bleed souvenir we know today. Its entire layout was shaped by quirky federal postal laws. Back in 1861, Congress allowed privately printed cards to travel through the mail without an envelope, and by 1873 the government started issuing its own one-cent &ldquo;postal cards.&rdquo; People bought 200,000 of them in New York City in two and a half hours.
+        </p>
+        <p>
+          Private printers, though, got stuck with a two-cent postage rate and a strict set of rules. Even after the 1893 World’s Fair in Chicago sparked a national craze for architectural souvenir cards, and even after Congress finally gave private cards one-cent parity in 1898, you still were not allowed to write a message on the back. That side was strictly for the address.
+        </p>
+        <p>
+          If you wanted to say hello, you had to cram your handwriting into a skinny blank margin right next to the picture on the front. Everything changed on <strong>March 1, 1907</strong>. That was the day the U.S. Post Office finally authorized the &ldquo;divided back,&rdquo; drawing a simple vertical line down the middle of the reverse. Messages went on the left, addresses went on the right, and the front was finally free for edge-to-edge artwork.
+        </p>
+        <p>
+          Combined with Rural Free Delivery reaching farmsteads and Kodak’s 1903 pocket camera letting local photographers print their own Real Photo Postcards straight from negatives, the market exploded. In a single year ending in June 1908, Americans mailed nearly <strong>700 million postcards</strong>. Then World War I hit. A naval blockade cut off the German printers and dyes that had supplied three-quarters of the American market, forcing domestic pressrooms to scramble through the ink-saving &ldquo;White Border&rdquo; years of the 1910s and 1920s while they figured out what came next.
+        </p>
+      </div>
+
+      <!-- INTERACTIVE COMPONENT 1: 7-Era Postcard Stamp Timeline -->
+      <PostcardErasStrip />
+    </div>
+  </section>
+
+  <!-- Section 2: Midwestern Pressrooms & The Curt Teich Decoder -->
+  <section id="midwest-pressrooms" class="essay-section essay-section-alt">
+    <div class="essay-container">
+      <div class="essay-chapter-head">
+        <span class="kicker">Section 02 &bull; Chicago, Kenosha &amp; Milwaukee</span>
+        <h2>Midwestern Pressrooms &amp; the Linen Breakthrough</h2>
+      </div>
+
+      <div class="essay-prose">
+        <p>
+          The breakthrough that saved American postcard craft happened right in our own backyard. The capital of the postcard world was not New York or Los Angeles. It was the Midwest rail corridor running from Chicago right past Kenosha up to Milwaukee.
+        </p>
+        <p>
+          German immigrant printers built three regional powerhouses along this stretch of Lake Michigan: <strong>Curt Teich &amp; Co.</strong> in Chicago, and <strong>E.C. Kropp Co.</strong> and <strong>L.L. Cook Co.</strong> in Milwaukee. In 1931, right in the teeth of the Great Depression, Curt Teich rolled out his <em>C.T. Art-Colortone</em> process and kicked off the Linen Era. He had a practical problem to solve. Bright new synthetic dyes from France looked muddy and blurry on smooth paper, so Teich printed on high-rag cardstock and ran the sheets through heavy steel rollers to emboss a fine linen weave into the surface.
+        </p>
+        <p>
+          Those tiny raised ridges gave the ink more surface area to dry fast and crisp without smudging. Even more fascinating is what happened before a single card ever hit the press. Surviving production files at the <a href="https://www.newberry.org/collection/research-guide/curt-teich-postcard-archives-collection" target="_blank" rel="noopener noreferrer">Newberry Library</a> in Chicago show that a single postcard order passed through roughly <strong>300 hands</strong> in Teich’s retouching room.
+        </p>
+      </div>
+
+      <!-- Embedded Vintage Postcard Craft Video -->
+      <div class="video-feature-card">
+        <div class="video-embed-ratio">
+          <iframe
+            src="https://www.youtube.com/embed/_EAIeW3z62I"
+            title="How Vintage Linen Postcards Were Hand-Tinted and Printed"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen
+            loading="lazy"
+          ></iframe>
+        </div>
+        <div class="video-feature-caption">
+          <span><strong>Inside the Craft:</strong> Watch how hand-retouching and color work turned black-and-white field photography into glowing mid-century souvenir art.</span>
+          <a href="https://www.youtube.com/watch?v=_EAIeW3z62I" target="_blank" rel="noopener noreferrer" style="color: var(--wpa-ochre-gold); font-weight: 700; text-decoration: none;">
+            Watch on YouTube
+          </a>
+        </div>
+      </div>
+
+      <div class="essay-prose">
+        <p>
+          Salesmen on the road shot ordinary black-and-white photos of Main Streets and diners, sometimes mailing actual fabric swatches of lobby carpet back to Chicago so the colorists would get the shade right. Then the retouchers went to work with airbrushes, gouache, and scraping knives. They scrubbed out tangled power lines, utility poles, and parked jalopies. They stretched buildings to look grander, added American flags to empty poles, and painted glowing peach clouds over gray Midwestern skies.
+        </p>
+      </div>
+
+      <blockquote class="essay-pullquote">
+        &ldquo;Eliminate all people, cars and the like&hellip; add possible two or three stream-lined cars.&rdquo;
+        <div style="font-family: var(--font-sans); font-style: normal; font-size: 0.82rem; font-weight: 600; color: var(--wpa-text-muted); margin-top: 0.45rem;">
+          1936 Curt Teich salesman’s retouching note for Jack Dempsey’s Restaurant, New York &mdash; deliberate civic optimism you could buy for a penny and drop in a mailbox.
+        </div>
+      </blockquote>
+
+      <!-- INTERACTIVE COMPONENT 2: Curt Teich Date-Code Decoder -->
+      <CurtTeichDecoder />
+    </div>
+  </section>
+
+  <!-- Section 3: Kenosha in Linen (Real Archival Showcase) -->
+  <section id="kenosha-in-linen" class="essay-section">
+    <div class="essay-container">
+      <div class="essay-chapter-head">
+        <span class="kicker">Section 03 &bull; Along the Lake Michigan Rail Corridor</span>
+        <h2>Kenosha’s Own Linen Monuments</h2>
+      </div>
+
+      <div class="essay-prose">
+        <p>
+          Kenosha sat squarely in the middle of that corridor, and the Chicago and Milwaukee pressrooms documented our city thoroughly. Surviving 1930s and 1940s linen cards turned everyday Kenosha corners into small monuments. Daniel Burnham’s domed Simmons Library sat behind impossibly lush green lawns. The sprawling brick plants of Nash Motors and the quiet bridges of Lincoln Park and Washington Park glowed under flawless blue skies.
+        </p>
+        <p>
+          In 1945, Curt Teich printed Kenosha’s own Large-Letter card (code <code>5B-H926</code>, distributed locally by Bishop Post Card Co. of Racine), packing lakefront views, park bridges, and civic landmarks inside giant three-dimensional block letters spelling out <em>&ldquo;Greetings from Kenosha Wisconsin.&rdquo;</em> Even documentary photographer Walker Evans, a man famous for stark, unvarnished photographs of the Great Depression, quietly collected thousands of these vernacular cards because they captured exactly how American towns wanted to be seen.
+        </p>
+      </div>
+
+      <!-- Interactive Kenosha 1940–1945 Curt Teich Trio with Lightbox, Flip & Live Loupe -->
+      <KenoshaMonumentsGallery />
+
+      <div class="essay-prose">
+        <p>
+          That hand-crafted era started fading after 1939, when Photochrome cards arrived using color film transparencies. By the 1950s, slick, glossy Chrome cards had taken over the racks. They were sharp and cheap to print, and they showed every power line and overcast cloud exactly as the shutter caught it. What disappeared in that trade was the touch of the human hand.
+        </p>
+        <p>
+          That quiet space between a real sidewalk photograph and a hand-crafted piece of local storytelling is where <em>Greetings from Kenosha</em> lives today. Thirty Field Journals into our Road to 100, every stop still starts on foot with a camera, then pairs the neighborhood history on Substack with a flippable 1930s linen reverse on our <a href="/atlas">Interactive WPA Atlas</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4: Interactive Front/Back Flip-Card Inspector & Closing -->
+  <section id="then-and-now" class="essay-section essay-section-alt">
+    <div class="essay-container">
+      <div class="essay-chapter-head">
+        <span class="kicker">Section 04 &bull; Then &amp; Now</span>
+        <h2>Compare a 1945 Kenosha Linen Card Against Today’s Edition</h2>
+      </div>
+
+      <!-- INTERACTIVE COMPONENT 3: Dual 3D Flip-Card Inspector + Real 2x Linen Loupe -->
+      <FlipCardInspector />
+
+      <div class="essay-prose" style="margin-top: 2.5rem;">
+        <p>
+          This new year, those cards are finally stepping off the screen and back onto a real shop counter, right where they belong. Debut printed postcards from our Field Journals, along with matted black-and-white fine art prints, are launching in town at <a href="/goods#stockists">Olafson &amp; Porter Vintage Goods</a>. Just like the Midwestern cards of the 1930s celebrated civic pride along the lakefront, proceeds from these keepsakes go directly back to the <a href="https://www.kenoshahistorycenter.org/" target="_blank" rel="noopener noreferrer">Kenosha History Center</a>, <a href="https://museums.kenosha.org/" target="_blank" rel="noopener noreferrer">Kenosha Public Museums</a>, and the <a href="https://kenoshastreetcarsociety.com/" target="_blank" rel="noopener noreferrer">Kenosha Streetcar Society</a>.
+        </p>
+        <p>
+          There is still nothing quite like picking up a real pen, writing three honest lines on textured cardstock that actually holds the ink, and sending a piece of your hometown across the miles. The linen postcard gave this project its tactile bones—and in <strong>Part 2</strong> of this special feature, we will look at the other 1930s powerhouse that shaped the bold flat ink inside every frame: the artists of the Works Progress Administration.
+        </p>
+      </div>
+
+      <!-- Sources & Visual Credits -->
+      <div class="wpa-panel" style="max-width: 820px; margin: 2.5rem auto 0; background: var(--wpa-cream-bg);">
+        <span class="kicker">Source &amp; Visual Credits</span>
+        <ul style="margin-top: 0.75rem; padding-left: 1.2rem; font-size: 0.9rem; color: var(--wpa-text-muted); line-height: 1.65;">
+          <li><strong>Original Artwork &amp; Photography:</strong> Base photography, digital vector illustration, and final postcard layouts by Todd Burleson, 2026.</li>
+          <li><strong>Archival Collections &amp; Historical Records:</strong> The <a href="https://www.newberry.org/collection/research-guide/curt-teich-postcard-archives-collection" target="_blank" rel="noopener noreferrer" style="color: var(--wpa-terracotta-dark); font-weight: 600;">Newberry Library Curt Teich Postcard Archives Collection</a> (Chicago), Library of Congress Prints &amp; Photographs Division, Wikimedia Commons, and <em>Postcard America: Curt Teich and the Imaging of a Nation, 1931–1950</em> by Jeffrey L. Meikle.</li>
+          <li><strong>Community Preservation:</strong> Proceeds from physical prints and postcards support the Kenosha History Center, Kenosha Public Museums, and Kenosha Streetcar Society.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Substack Bridge Strip -->
+  <section class="pub-section">
+    <div class="container">
+      <SubstackStrip
+        heading="Do You Still Have a Shoebox of Old Kenosha Postcards?"
+        body="Part 2—exploring 1930s WPA poster art and flat-color screenprinting—will publish completely free right here and on Substack. Join the free dispatch anytime for a quiet heads-up when it drops, or share your favorite vintage Kenosha card in the comments."
+      />
+    </div>
+  </section>
+</SiteLayout>
