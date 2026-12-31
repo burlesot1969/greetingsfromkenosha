@@ -4,8 +4,9 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
 import SubstackStrip from '../../components/SubstackStrip.astro';
 import { SITE } from '../../data/site';
 
-// Flip to true when Part 1 publishes on Substack to display Feature 02 publicly on /features
+// Flip to true when Part 1 / Part 2 publish on Substack to display publicly on /features
 const SHOW_FEATURE_02 = false;
+const SHOW_FEATURE_02_PART_2 = false;
 
 const rawStops = await getCollection('stops');
 const stops = rawStops.map((e) => e.data);
@@ -31,6 +32,39 @@ const progressPct = Math.min(100, Math.round((fieldJournals.length / SITE.goalEd
 
   <section class="pub-section">
     <div class="container">
+      <!-- Feature 02 Part 2: Visual Democracy in Flat Ink (hidden until Substack Part 2 publishes) -->
+      {SHOW_FEATURE_02_PART_2 && (
+        <div class="feature-spotlight" style="margin-bottom: 2rem;">
+          <div class="feature-spotlight-img" style="background: #162438; display: flex; align-items: center; justify-content: center; padding: 0.65rem;">
+            <img
+              src="/assets/features/wpa-posters/lighthouse-wpa.webp"
+              alt="Field Journal No. 07 Kenosha North Pier Lighthouse WPA poster postcard"
+              style="width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 5px;"
+            />
+          </div>
+          <div>
+            <span class="kicker kicker-light">Feature 02 &bull; Part 2 &bull; WPA Poster Craft &amp; Silkscreen Lab</span>
+            <h2>
+              VISUAL DEMOCRACY <span>IN FLAT INK</span>
+            </h2>
+            <p>
+              College backpacks, school library walls, and how 1930s WPA silkscreens shaped Greetings from Kenosha. Drag the North Pier Lighthouse Before &amp; After slider, pull four opaque silkscreen passes, and explore the 1930s Convergence Matrix.
+            </p>
+            <div style="display: flex; flex-wrap: wrap; gap: 0.75rem;">
+              <a href="/features/visual-democracy-in-flat-ink" class="btn-wpa btn-wpa-primary">
+                <span>Explore Part 2 &amp; Labs</span>
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="9 18 15 12 9 6"/>
+                </svg>
+              </a>
+              <a href="/stops/no-07-kenosha-north-pier-lighthouse" class="btn-wpa btn-wpa-outline">
+                <span>View Stop No. 07 Dossier</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      )}
+
       <!-- Feature 02: Ordinary Monuments, Linen Texture (hidden until Substack Part 1 publishes) -->
       {SHOW_FEATURE_02 && (
         <div class="feature-spotlight" style="margin-bottom: 2rem;">

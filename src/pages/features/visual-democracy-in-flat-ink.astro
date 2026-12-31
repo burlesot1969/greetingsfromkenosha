@@ -1,0 +1,414 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import SubstackStrip from '../../components/SubstackStrip.astro';
+import FlattenedRealismSlider from '../../components/features/FlattenedRealismSlider.astro';
+import SqueegeePassExplorer from '../../components/features/SqueegeePassExplorer.astro';
+import ConvergenceMatrix from '../../components/features/ConvergenceMatrix.astro';
+import WpaWatchlistShelf from '../../components/features/WpaWatchlistShelf.astro';
+import { SITE } from '../../data/site';
+import '../../styles/linen-feature.css';
+import '../../styles/wpa-feature.css';
+---
+
+<SiteLayout
+  title={`Visual Democracy in Flat Ink | ${SITE.name}`}
+  description="College backpacks, library walls, and how 1930s WPA silkscreens shaped Greetings from Kenosha. Includes interactive Before & After Lighthouse slider, 4-pass Squeegee Explorer, Convergence Matrix, and WPA Watchlist."
+  image="/assets/features/wpa-posters/lighthouse-wpa.webp"
+  type="article"
+  noindex={true}
+>
+  <!-- Series Navigation Bar (Top) -->
+  <div class="series-nav-bar" aria-label="Special Feature Series Navigation">
+    <div class="series-nav-inner">
+      <div class="series-nav-links">
+        <a href="/features/ordinary-monuments-linen-texture">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="15 18 9 12 15 6" />
+          </svg>
+          Part 1: Ordinary Monuments, Linen Texture
+        </a>
+        <span class="series-nav-pill">Now Reading: Part 2</span>
+      </div>
+      <div class="series-nav-links">
+        <a href="/features">All Interactive Features</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Chapter Jump Bar -->
+  <nav class="linen-sticky-nav" aria-label="Feature Sections">
+    <div class="linen-sticky-inner">
+      <div class="linen-sticky-links">
+        <a href="#civic-mission">1. Civic Mission</a>
+        <a href="#silkscreen-mechanics">2. Pull the Squeegee</a>
+        <a href="#wpa-convergence">3. 1930s Convergence</a>
+        <a href="#north-pier-slider">4. No. 07 Slider</a>
+        <a href="#wpa-watchlist">5. Watchlist</a>
+      </div>
+      <div class="linen-sticky-links">
+        <a href="/stops/no-07-kenosha-north-pier-lighthouse" style="color: var(--wpa-ochre-gold);">Stop No. 07</a>
+        <a href="/atlas">Interactive Atlas</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Feature Hero -->
+  <header class="linen-hero">
+    <div class="linen-hero-inner">
+      <span class="kicker kicker-light">Special Feature &bull; Part 2 of 2 &bull; WPA Poster Art &amp; Civic Craft</span>
+      <h1 class="linen-hero-title">
+        VISUAL DEMOCRACY<br /><span>IN FLAT INK</span>
+      </h1>
+      <p class="linen-hero-sub">
+        College Backpacks, Library Walls, and How 1930s WPA Silkscreens Shaped <em>Greetings from Kenosha</em>
+      </p>
+
+      <!-- Hero Side-by-Side Pairing: 1938 National Park Service WPA Poster + Field Journal No. 07 -->
+      <div class="wpa-hero-pairing">
+        <figure class="linen-hero-card">
+          <div class="wpa-poster-frame">
+            <img
+              src="/assets/features/wpa-posters/wpa-yellowstone-1938.webp"
+              alt="1938 National Park Service WPA silkscreen poster for Yellowstone National Park Ranger Naturalist Service"
+            />
+          </div>
+          <figcaption class="linen-hero-caption">
+            <strong>1938 National Park Service WPA Poster:</strong> <em>Yellowstone National Park (Ranger Naturalist Service)</em> &bull; Western Museum Laboratories, Berkeley (Library of Congress).
+          </figcaption>
+        </figure>
+
+        <figure class="linen-hero-card">
+          <div class="wpa-poster-frame is-card">
+            <img
+              src="/assets/features/wpa-posters/lighthouse-wpa.webp"
+              alt="Greetings from Kenosha Field Journal No. 07 Kenosha North Pier Lighthouse WPA postcard by Todd Burleson"
+            />
+          </div>
+          <figcaption class="linen-hero-caption">
+            &ldquo;Greetings from Kenosha No. 07: Kenosha North Pier Lighthouse (Simmons Island Park).&rdquo; Original photography and digital WPA-style posterization by Todd Burleson, paired with the 1930s federal poster tradition that inspired it.
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </header>
+
+  <!-- Section 1: Civic Mission & Library Walls -->
+  <section id="civic-mission" class="essay-section">
+    <div class="essay-container">
+      <div class="essay-prose">
+        <p>
+          Back in college, whenever I headed out to California to go backpacking, those classic National Park posters seemed to be everywhere. They hung in trailhead lodges, visitor centers, and small-town cafes. At twenty years old, I walked right past them without giving them a second thought. I did not appreciate what I was looking at then the way I do today.
+        </p>
+        <p>
+          Years later, those bold shapes caught up with me in a completely different room. When I moved from the classroom into my first school library, I hung reproductions of vintage WPA reading posters right on the walls. Spending 14 years surrounded by those clean lines, flat colors, and sturdy block letters did something quiet to my eye. Without me even planning it, that 1930s graphic language settled into the way I frame a photograph and tell a story.
+        </p>
+        <p>
+          In the <a href="/features/ordinary-monuments-linen-texture">first half of this feature</a>, we looked at how commercial pressrooms in Chicago and Milwaukee turned everyday Midwestern towns into textured linen postcards. At the exact same time, a parallel visual revolution was happening inside federal workshops across the country. Between 1935 and 1943, the Works Progress Administration put thousands of unemployed painters, illustrators, and printmakers back to work under Franklin D. Roosevelt's New Deal.
+        </p>
+      </div>
+
+      <!-- Archival Illinois FAP Library Posters Duo -->
+      <div class="wpa-portrait-duo">
+        <figure class="archival-figure">
+          <div class="wpa-portrait-img">
+            <img
+              src="/assets/features/wpa-posters/wpa-keeping-up-with-science.webp"
+              alt="Shari Weisberg Illinois Federal Art Project WPA poster Keeping Up with Science from the Library of Congress"
+              loading="lazy"
+            />
+          </div>
+          <figcaption>
+            <strong>Shari Weisberg &bull; Federal Art Project WPA, Illinois</strong>
+            <em>Keeping Up with Science</em> (Library of Congress) &mdash; pairing a book, microscope, and radiating eye in flat geometric silkscreen planes.
+          </figcaption>
+        </figure>
+
+        <figure class="archival-figure">
+          <div class="wpa-portrait-img">
+            <img
+              src="/assets/features/wpa-posters/wpa-story-hour-club.webp"
+              alt="Illinois WPA Art Project Chicago poster A Trip Around the World Story Hour Club WPA Library Center"
+              loading="lazy"
+            />
+          </div>
+          <figcaption>
+            <strong>Illinois WPA Art Project &bull; Chicago</strong>
+            <em>A Trip Around the World &mdash; Story Hour Club</em> (WPA Library Center, Library of Congress).
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="essay-prose">
+        <p>
+          Seven percent of the WPA budget went to "Fed One," a group of four arts programs covering writers, theater, music, and the Federal Art Project. Together they created roughly 475,000 artworks, but the Poster Division had a reach that nothing else could match. Murals stayed bolted to a single school or post office wall. Posters traveled straight into everyday neighborhoods.
+        </p>
+        <p>
+          Starting as a small New York City work-relief unit in 1934, the Poster Division grew into seventeen states and Washington, D.C. by 1938. Those workshops turned out more than two million prints from roughly 35,000 original designs. Chicago's unit alone eventually printed up to 1,500 posters a day in as many as eight colors for about a dime apiece. Because paper and cardboard wear down fast, fewer than 2,000 original WPA posters survive today, less than one percent of everything they designed.
+        </p>
+      </div>
+
+      <blockquote class="essay-pullquote">
+        &ldquo;The government unwittingly launched a movement to improve the commercial poster and raise it to a true art form.&rdquo; &mdash; Richard Floethe, Art Director of the New York City WPA Poster Division (1936&ndash;1939)
+      </blockquote>
+
+      <div class="essay-prose">
+        <p>
+          In practice, those posters fought what a 1939 agency report called a "pictorial war on disease, crime, noise and vandalism." Artists designed stark graphics urging smallpox vaccinations alongside warm, inviting posters for free art classes and public libraries. Right next door in Illinois, artist Shari Weisberg paired a book, a microscope, and a stylized eye with radiating white rings for <em>Keeping Up with Science</em>, while her <em>Story Hour Club</em> poster sent kids sailing across the world on the back of an open book. As a former elementary school librarian, it is impossible to look at those prints and not smile at how seriously they took a child's curiosity.
+        </p>
+      </div>
+
+      <!-- Inline Click-to-Load Video 1: Graphic Art of the WPA -->
+      <div class="inline-yt-card">
+        <div class="watchlist-media">
+          <button
+            type="button"
+            class="yt-facade-btn inline-yt-trigger"
+            data-yt-id="f5L760-scAA"
+            data-yt-title="Graphic Art of the WPA — Montana Historical Society"
+            aria-label="Play Graphic Art of the WPA on YouTube"
+          >
+            <img
+              src="https://i.ytimg.com/vi/f5L760-scAA/hqdefault.jpg"
+              alt="Video thumbnail for Graphic Art of the WPA"
+              loading="lazy"
+            />
+            <span class="yt-facade-play" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor">
+                <polygon points="8 5 19 12 8 19 8 5" />
+              </svg>
+            </span>
+            <span class="yt-facade-tag">Play Video</span>
+          </button>
+        </div>
+        <div class="video-feature-caption">
+          <span><strong>Graphic Art of the WPA:</strong> Free documentary from the Montana Historical Society exploring regional WPA print workshops.</span>
+          <a href="https://www.youtube.com/watch?v=f5L760-scAA" target="_blank" rel="noopener noreferrer" style="color: var(--wpa-ochre-gold); font-weight: 700; text-decoration: none;">
+            Watch on YouTube
+          </a>
+        </div>
+      </div>
+
+      <div class="essay-prose">
+        <p>
+          The most famous chapter of that mission began in August 1938, when the National Park Service teamed up with the WPA at the Western Museum Laboratories in Berkeley, California. Artist Chester Don Powell and screen printer Dale Miller produced fourteen National Park designs, covering Grand Teton, Yellowstone, Yosemite, Grand Canyon, Zion, Mount Rainier, Glacier, and Fort Marion, before World War II shut the shop down in 1941. They printed tiny runs of 50 to 100 copies at twelve cents each and sent them out to Chambers of Commerce to encourage Americans to see their own public lands.
+        </p>
+        <p>
+          Once the war started, the workshops were folded into the Office of War Information to print wartime graphics and design camouflage. Thirty-five years later, only 36 original park posters were known to exist. One of them was rescued from an old barn at Grand Teton National Park in 1973 by a seasonal ranger named Doug Leen, who eventually tracked down archival negatives in Harpers Ferry, West Virginia, and brought the lost series back to life.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: Silkscreen Mechanics & "Pull the Squeegee" Interactive Lab -->
+  <section id="silkscreen-mechanics" class="essay-section essay-section-alt">
+    <div class="essay-container">
+      <div class="essay-chapter-head">
+        <span class="kicker">Section 02 &bull; Anthony Velonis &amp; Serigraphy</span>
+        <h2>How Silkscreen Constraints Forged a Modernist Style</h2>
+      </div>
+
+      <div class="essay-prose">
+        <p>
+          The unmistakable look of a WPA poster did not happen by accident. It came directly from the physical limits of a workshop squeegee. Before 1936, WPA artists painted and lettered posters one by one by hand, a slow process that could never keep up with demand.
+        </p>
+        <p>
+          That changed in 1936 when Anthony Velonis, a painter who used to make commercial show cards for Stern Brothers department store in New York, adapted industrial silkscreen printing for the Poster Division. He wrote the 1937 and 1939 manuals that taught WPA art centers across the country how to run a screen shop, and in 1940 he helped coin the word "serigraph" to separate fine-art silkscreen from commercial sign work.
+        </p>
+      </div>
+
+      <!-- Inline Click-to-Load Video 2: 1934: A New Deal for Artists -->
+      <div class="inline-yt-card">
+        <div class="watchlist-media">
+          <button
+            type="button"
+            class="yt-facade-btn inline-yt-trigger"
+            data-yt-id="vG4fqOaoRKs"
+            data-yt-title="1934: A New Deal for Artists — Smithsonian American Art Museum"
+            aria-label="Play 1934: A New Deal for Artists on YouTube"
+          >
+            <img
+              src="https://i.ytimg.com/vi/vG4fqOaoRKs/hqdefault.jpg"
+              alt="Video thumbnail for 1934: A New Deal for Artists"
+              loading="lazy"
+            />
+            <span class="yt-facade-play" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor">
+                <polygon points="8 5 19 12 8 19 8 5" />
+              </svg>
+            </span>
+            <span class="yt-facade-tag">Play Video</span>
+          </button>
+        </div>
+        <div class="video-feature-caption">
+          <span><strong>1934: A New Deal for Artists:</strong> Smithsonian American Art Museum documentary on the federal art workshops.</span>
+          <a href="https://www.youtube.com/watch?v=vG4fqOaoRKs" target="_blank" rel="noopener noreferrer" style="color: var(--wpa-ochre-gold); font-weight: 700; text-decoration: none;">
+            Watch on YouTube
+          </a>
+        </div>
+      </div>
+
+      <div class="essay-prose">
+        <p>
+          Silk mesh could not hold fine photographic shading or delicate pencil lines. Every artist had to strip a complex landscape down to clean silhouettes and flat, opaque layers of ink pulled one screen at a time, usually four to eight passes from light base coats to dark shadows. When they wanted a glowing sunset or deep lake water, printers laid two inks side by side on the same screen and pulled a "split-fountain" pass that blended the colors in bold bands.
+        </p>
+      </div>
+
+      <!-- INTERACTIVE COMPONENT 2: "Pull the Squeegee" Silkscreen Pass Explorer -->
+      <SqueegeePassExplorer />
+    </div>
+  </section>
+
+  <!-- Section 3: 1930s Convergence Matrix (WPA vs. Linen Postcards) -->
+  <section id="wpa-convergence" class="essay-section">
+    <div class="essay-container">
+      <div class="essay-chapter-head">
+        <span class="kicker">Section 03 &bull; Bauhaus, Art Deco &amp; Flattened Realism</span>
+        <h2>Where Federal Silkscreens Met Chicago Linen Postcards</h2>
+      </div>
+
+      <div class="essay-prose">
+        <p>
+          Richard Floethe had trained at the Bauhaus in Germany, so those gritty shop mechanics collided with European modernism, Russian Constructivist angles, and stripped-down American Art Deco. Instead of tucking titles neatly underneath a picture, artists cut thick geometric block letters right into the stencils and ran them across colored bands or diagonals. It was the exact same "flattened realism" that Curt Teich's retouchers were perfecting on Chicago linen postcards at the very same moment. Both mediums scrubbed away the clutter so the essential shape of a place could stand forward and speak clearly from across the street.
+        </p>
+      </div>
+
+      <!-- INTERACTIVE COMPONENT 3: 1930s Convergence Matrix -->
+      <ConvergenceMatrix />
+    </div>
+  </section>
+
+  <!-- Section 4: Field Journal No. 07 Before & After Slider + Forward Together -->
+  <section id="north-pier-slider" class="essay-section essay-section-alt">
+    <div class="essay-container">
+      <div class="essay-chapter-head">
+        <span class="kicker">Section 04 &bull; Simmons Island &amp; 56th Street</span>
+        <h2>From Sidewalk Lens to Flat Ink in Kenosha</h2>
+      </div>
+
+      <div class="essay-prose">
+        <p>
+          That visual discipline is the backbone of <a href="/"><em>Greetings from Kenosha</em></a>. Whenever I walk to the very end of 50th Street on Simmons Island for <a href="/stops/no-07-kenosha-north-pier-lighthouse">Field Journal No. 07</a>, I feel that 1938 park poster instinct kick in immediately. You walk past the white clapboard Coast Guard Station and the Kenosha History Center's old pump house until the pavement gives way to beach sand.
+        </p>
+      </div>
+
+      <!-- INTERACTIVE COMPONENT 1: "Flattened Realism" Before & After Slider -->
+      <FlattenedRealismSlider />
+
+      <div class="essay-prose">
+        <p>
+          From there, you step out onto wave-washed concrete with the harbor on your right and open Lake Michigan stretching ahead. Looking up from a low angle at that 1906 red tower against the lake sky, the scene practically breaks itself into flat color planes and sharp silhouettes. You do not have to invent drama out there. You just have to clear away the visual noise and let the iron, water, and light hold the frame.
+        </p>
+      </div>
+
+      <!-- Local Living Wall Feature Pairing -->
+      <div class="living-wall-split">
+        <div class="essay-prose" style="margin: 0;">
+          <p>
+            That WPA spirit is not just about old lighthouses or 1920s bank buildings, either. It is alive on our downtown blocks right now. In our special visual story <a href="/features/forward-together"><em>Forward Together: Kenosha's Living Wall</em></a>, we spent seven busy days in August 2025 watching local painters turn a 65-year-old brick wall on 56th Street into a landmark the whole neighborhood looks up at. Standing on the sidewalk watching paint hit old brick, you could feel the exact same civic energy that drove the community mural and poster workshops ninety years ago.
+          </p>
+          <p>
+            Today, thirty Field Journals into our Road to 100, that 1930s thread ties the whole project together, from the custom <a href="/atlas">Interactive WPA Atlas</a> with its flippable cards and Era Radio Jukebox to the physical prints and debut postcards hitting the counter at <a href="/goods">Olafson &amp; Porter Vintage Goods</a>. Proceeds from those local keepsakes go straight back to the <a href="https://www.kenoshahistorycenter.org/" target="_blank" rel="noopener noreferrer">Kenosha History Center</a>, <a href="https://museums.kenosha.org/" target="_blank" rel="noopener noreferrer">Kenosha Public Museums</a>, and the <a href="https://kenoshastreetcarsociety.com/" target="_blank" rel="noopener noreferrer">Kenosha Streetcar Society</a>. Nearly a century after WPA artists proved that ten-cent prints could turn everyday American places into shared civic treasures, the invitation on our sidewalks is still the same: slow down, look up, and see the city standing right in front of you.
+          </p>
+        </div>
+
+        <figure class="living-wall-photo">
+          <img
+            src="/assets/features/wpa-posters/forward-together-painter.webp"
+            alt="Local muralist painting bold yellow, red, and blue waves on the 56th Street brick wall during Forward Together in Kenosha"
+            loading="lazy"
+          />
+          <figcaption>
+            <strong style="display: block; color: var(--wpa-ink-navy); font-family: var(--font-vintage-sans); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.2rem;">56th Street Living Wall &bull; August 2025</strong>
+            Painters working on the west brick wall of 630 56th Street during <a href="/features/forward-together" style="color: var(--wpa-terracotta-dark); font-weight: 600;"><em>Forward Together: Kenosha's Living Wall</em></a>.
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 5: Watchlist Shelf, Credits & Series Navigation -->
+  <section id="wpa-watchlist" class="essay-section">
+    <div class="essay-container">
+      <div class="essay-chapter-head">
+        <span class="kicker">Section 05 &bull; Watch &amp; Dig Deeper</span>
+        <h2>See These 1930s Workshops in Motion</h2>
+      </div>
+
+      <div class="essay-prose">
+        <p>
+          If you want to see these 1930s workshops in motion, here are five standout documentaries worth queuing up:
+        </p>
+      </div>
+
+      <!-- INTERACTIVE COMPONENT 4: WPA Documentary Watchlist Shelf -->
+      <WpaWatchlistShelf />
+
+      <!-- Source & Visual Credits (Exact from essay) -->
+      <div class="wpa-panel" style="max-width: 860px; margin: 2.5rem auto 0; background: var(--wpa-cream-paper);">
+        <span class="kicker">Source &amp; Visual Credits</span>
+        <p style="font-size: 0.9rem; color: var(--wpa-text-muted); margin-top: 0.55rem;">
+          The <em>Greetings from Kenosha</em> project relies on community preservation. Visuals and historical data in this dispatch were sourced from:
+        </p>
+        <ul style="margin-top: 0.65rem; padding-left: 1.2rem; font-size: 0.9rem; color: var(--wpa-text-muted); line-height: 1.65;">
+          <li><strong>Original Artwork &amp; Photography:</strong> Base photography, digital vector illustration, and final postcard layouts by Todd Burleson, 2026.</li>
+          <li><strong>Archival Collections &amp; Historical Records:</strong> <a href="https://www.loc.gov/collections/works-progress-administration-posters/" target="_blank" rel="noopener noreferrer" style="color: var(--wpa-terracotta-dark); font-weight: 600;">Library of Congress Prints &amp; Photographs Division (WPA Poster Collection)</a>, National Park Service Western Museum Laboratories records, <em>Art for the Millions</em> (edited by Francis V. O'Connor), and Anthony Velonis's <em>Silk Screen Technique</em> (1939).</li>
+        </ul>
+        <p style="font-size: 0.88rem; color: var(--wpa-text-muted); margin-top: 0.75rem; line-height: 1.6;">
+          A portion of all upcoming print proceeds supports the <a href="https://www.kenoshahistorycenter.org/" target="_blank" rel="noopener noreferrer" style="color: var(--wpa-terracotta-dark); font-weight: 600;">Kenosha History Center</a>, the <a href="https://museums.kenosha.org/" target="_blank" rel="noopener noreferrer" style="color: var(--wpa-terracotta-dark); font-weight: 600;">Kenosha Public Museums</a>, local library initiatives, and our <a href="https://kenoshastreetcarsociety.com/" target="_blank" rel="noopener noreferrer" style="color: var(--wpa-terracotta-dark); font-weight: 600;">historic streetcar line</a> to ensure their preservation work continues.
+        </p>
+      </div>
+
+      <!-- Bottom Series Navigation Bridge -->
+      <div class="series-bridge-card" aria-label="Series Navigation">
+        <div>
+          <span class="kicker kicker-light">Special Feature Series &bull; Complete 2-Part Exhibit</span>
+          <h3>Revisit Part 1: Ordinary Monuments, Linen Texture</h3>
+          <p>
+            Explore one-cent postal laws, the 7-Era Stamp Timeline, the Curt Teich Date-Code Decoder, and our live optical Linen Loupe.
+          </p>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 0.7rem;">
+          <a href="/features/ordinary-monuments-linen-texture" class="btn-wpa btn-wpa-primary">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="15 18 9 12 15 6" />
+            </svg>
+            <span>Read Part 1</span>
+          </a>
+          <a href="/features" class="btn-wpa btn-wpa-outline">
+            <span>All Features</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Community Memory Prompt & Interactive Map Strip (Free & Open to All) -->
+  <section class="pub-section" style="padding-top: 0;">
+    <div class="container">
+      <SubstackStrip
+        heading="Which Piece of Public Art Stuck With You?"
+        body="Did you grow up with a classic National Park poster on a bedroom wall, or do you remember a favorite mural or reading poster hanging in your childhood library or school hallway? Tell me which piece of public art stuck with you in the comments on Substack, or explore all 30 published Field Journals on our Interactive Map."
+      />
+    </div>
+  </section>
+</SiteLayout>
+
+<script>
+  // Wire click-to-load facades for the 2 inline essay YouTube cards
+  document.querySelectorAll<HTMLButtonElement>('.inline-yt-trigger').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const ytId = btn.getAttribute('data-yt-id');
+      const ytTitle = btn.getAttribute('data-yt-title') || 'WPA Documentary';
+      const wrap = btn.parentElement;
+      if (!ytId || !wrap) return;
+      const iframe = document.createElement('iframe');
+      iframe.src = `https://www.youtube.com/embed/${ytId}?autoplay=1&rel=0`;
+      iframe.title = ytTitle;
+      iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+      iframe.allowFullscreen = true;
+      iframe.className = 'yt-injected-iframe';
+      wrap.innerHTML = '';
+      wrap.appendChild(iframe);
+    });
+  });
+</script>

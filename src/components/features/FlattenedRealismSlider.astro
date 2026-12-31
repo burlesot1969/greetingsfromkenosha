@@ -1,0 +1,200 @@
+---
+import wpaData from '../../data/wpaFeatureData.json';
+const callouts = wpaData.sliderCallouts;
+---
+
+<div class="widget-shell" id="flattened-realism-slider">
+  <div class="widget-header">
+    <div>
+      <span class="kicker kicker-light">Field Journal No. 07 &bull; Before &amp; After Interactive Wipe</span>
+      <h3>&ldquo;Flattened Realism&rdquo; &mdash; Sidewalk Photo to WPA Poster</h3>
+    </div>
+    <span class="widget-header-hint">
+      Drag the handle or tap a curator callout below
+    </span>
+  </div>
+
+  <div class="widget-body">
+    <!-- Exact 4:3 Matched Before / After Comparison Frame -->
+    <div
+      class="ba-slider-stage"
+      id="gfk-ba-stage"
+      style="--split: 55%;"
+    >
+      <!-- Base Layer: Raw Golden-Hour Photograph -->
+      <img
+        src="/assets/features/wpa-posters/lighthouse-raw.webp"
+        alt="Original raw golden-hour photograph of the 1906 Kenosha North Pier Lighthouse from Simmons Island"
+        class="ba-slider-img ba-slider-raw"
+        draggable="false"
+      />
+
+      <!-- Top Clipped Layer: Finished Field Journal No. 07 WPA Poster -->
+      <div class="ba-slider-wpa-clip" id="gfk-ba-wpa-clip">
+        <img
+          src="/assets/features/wpa-posters/lighthouse-wpa.webp"
+          alt="Finished Greetings from Kenosha Field Journal No. 07 WPA posterized postcard of the North Pier Lighthouse"
+          class="ba-slider-img ba-slider-wpa"
+          draggable="false"
+        />
+      </div>
+
+      <!-- Corner Labels -->
+      <span class="ba-corner-tag ba-tag-left">WPA Poster (No. 07)</span>
+      <span class="ba-corner-tag ba-tag-right">Raw Sidewalk Photo</span>
+
+      <!-- Vertical Brass Divider & Handle -->
+      <div class="ba-divider-line" id="gfk-ba-divider" aria-hidden="true">
+        <div class="ba-divider-handle">
+          <span aria-hidden="true">&#9664; &#9654;</span>
+        </div>
+      </div>
+
+      <!-- Accessible Keyboard & Touch Range Overlay -->
+      <input
+        type="range"
+        id="gfk-ba-range"
+        class="ba-range-input"
+        min="0"
+        max="100"
+        value="55"
+        aria-label="Compare WPA posterization on the left against raw North Pier Lighthouse photograph on the right"
+      />
+    </div>
+
+    <!-- 3 Clickable Preset Callout Pills + Curator Note -->
+    <div class="ba-callouts-bar" role="group" aria-label="Flattened Realism preset inspection points">
+      {callouts.map((c, idx) => (
+        <button
+          type="button"
+          class:list={['ba-callout-pill', { active: idx === 1 }]}
+          data-pos={c.position}
+          data-note={c.note}
+          data-label={c.label}
+        >
+          <span>{c.label}</span>
+          <span class="ba-callout-pct">{c.position}%</span>
+        </button>
+      ))}
+    </div>
+
+    <div class="ba-curator-note" id="gfk-ba-note" aria-live="polite">
+      <div class="ba-curator-kicker" id="gfk-ba-note-label">{callouts[1].label}</div>
+      <p id="gfk-ba-note-text">{callouts[1].note}</p>
+    </div>
+  </div>
+</div>
+
+<script>
+  const sliderRoot = document.getElementById('flattened-realism-slider');
+  const stage = document.getElementById('gfk-ba-stage');
+  const rangeInput = document.getElementById('gfk-ba-range') as HTMLInputElement | null;
+  const noteLabel = document.getElementById('gfk-ba-note-label');
+  const noteText = document.getElementById('gfk-ba-note-text');
+  const pills = sliderRoot ? Array.from(sliderRoot.querySelectorAll<HTMLButtonElement>('.ba-callout-pill')) : [];
+
+  let currentPct = 55;
+  let animFrame: number | null = null;
+
+  function applySplit(pct: number) {
+    const clamped = Math.max(0, Math.min(100, pct));
+    currentPct = clamped;
+    if (stage) stage.style.setProperty('--split', `${clamped}%`);
+    if (rangeInput) rangeInput.value = String(Math.round(clamped));
+  }
+
+  function animateTo(targetPct: number) {
+    if (animFrame !== null) cancelAnimationFrame(animFrame);
+    const startPct = currentPct;
+    const delta = targetPct - startPct;
+    const duration = 380;
+    const startTime = performance.now();
+
+    function step(now: number) {
+      const t = Math.min(1, (now - startTime) / duration);
+      // Cubic ease-out
+      const eased = 1 - Math.pow(1 - t, 3);
+      applySplit(startPct + delta * eased);
+      if (t < 1) {
+        animFrame = requestAnimationFrame(step);
+      } else {
+        animFrame = null;
+      }
+    }
+    animFrame = requestAnimationFrame(step);
+  }
+
+  function syncActivePill(pct: number) {
+    let closest: HTMLButtonElement | null = null;
+    let minDiff = Infinity;
+    pills.forEach((p) => {
+      const pos = parseFloat(p.getAttribute('data-pos') || '50');
+      const diff = Math.abs(pos - pct);
+      if (diff < minDiff) {
+        minDiff = diff;
+        closest = p;
+      }
+    });
+    pills.forEach((p) => p.classList.toggle('active', p === closest && minDiff <= 14));
+    if (closest && minDiff <= 14) {
+      const btn = closest as HTMLButtonElement;
+      if (noteLabel) noteLabel.textContent = btn.getAttribute('data-label') || '';
+      if (noteText) noteText.textContent = btn.getAttribute('data-note') || '';
+    }
+  }
+
+  if (rangeInput) {
+    rangeInput.addEventListener('input', () => {
+      if (animFrame !== null) {
+        cancelAnimationFrame(animFrame);
+        animFrame = null;
+      }
+      const val = parseFloat(rangeInput.value);
+      applySplit(val);
+      syncActivePill(val);
+    });
+  }
+
+  // Smooth direct drag anywhere on the comparison frame (mouse + touch)
+  if (stage) {
+    let dragging = false;
+    const updateFromClientX = (clientX: number) => {
+      const rect = stage.getBoundingClientRect();
+      const pct = ((clientX - rect.left) / rect.width) * 100;
+      applySplit(pct);
+      syncActivePill(pct);
+    };
+
+    stage.addEventListener('pointerdown', (e) => {
+      if (e.target === rangeInput) return;
+      dragging = true;
+      stage.setPointerCapture(e.pointerId);
+      if (animFrame !== null) {
+        cancelAnimationFrame(animFrame);
+        animFrame = null;
+      }
+      updateFromClientX(e.clientX);
+    });
+
+    stage.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      updateFromClientX(e.clientX);
+    });
+
+    stage.addEventListener('pointerup', () => { dragging = false; });
+    stage.addEventListener('pointercancel', () => { dragging = false; });
+  }
+
+  pills.forEach((pill) => {
+    pill.addEventListener('click', () => {
+      const targetPos = parseFloat(pill.getAttribute('data-pos') || '50');
+      pills.forEach((p) => p.classList.remove('active'));
+      pill.classList.add('active');
+      if (noteLabel) noteLabel.textContent = pill.getAttribute('data-label') || '';
+      if (noteText) noteText.textContent = pill.getAttribute('data-note') || '';
+      animateTo(targetPos);
+    });
+  });
+
+  applySplit(55);
+</script>

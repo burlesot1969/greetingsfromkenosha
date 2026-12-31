@@ -7,8 +7,10 @@ export default defineConfig({
   trailingSlash: 'never',
   integrations: [
     sitemap({
-      // Exclude unlisted Feature 02 until Substack Part 1 publishes
-      filter: (page) => !page.includes('/features/ordinary-monuments-linen-texture')
+      // Exclude unlisted Feature 02 Part 1 & Part 2 until Substack posts publish
+      filter: (page) =>
+        !page.includes('/features/ordinary-monuments-linen-texture') &&
+        !page.includes('/features/visual-democracy-in-flat-ink')
     })
   ],
   build: {

@@ -1,0 +1,165 @@
+---
+import wpaData from '../../data/wpaFeatureData.json';
+const items = wpaData.watchlist as Array<{
+  title: string;
+  source: string;
+  type: 'youtube' | 'vimeo' | 'external';
+  youtubeId?: string;
+  vimeoId?: string;
+  thumb?: string;
+  badge?: string;
+  linkLabel?: string;
+  url: string;
+  note: string;
+}>;
+---
+
+<div class="widget-shell" id="wpa-watchlist-shelf">
+  <div class="widget-header">
+    <div>
+      <span class="kicker kicker-light">Watch &amp; Dig Deeper &bull; Curated Screening Room</span>
+      <h3>The WPA Art &amp; Poster Documentary Watchlist</h3>
+    </div>
+    <span class="widget-header-hint">
+      Click any video card to play right here &mdash; zero heavy load until you press play
+    </span>
+  </div>
+
+  <div class="widget-body">
+    <div class="watchlist-grid">
+      {items.map((item) => {
+        return (
+          <article class="watchlist-card">
+            {item.type === 'youtube' && item.youtubeId ? (
+              <div class="watchlist-media">
+                <button
+                  type="button"
+                  class="yt-facade-btn"
+                  data-yt-id={item.youtubeId}
+                  data-yt-title={item.title}
+                  aria-label={`Play ${item.title} on YouTube`}
+                >
+                  <img
+                    src={`https://i.ytimg.com/vi/${item.youtubeId}/hqdefault.jpg`}
+                    alt={`Video thumbnail for ${item.title}`}
+                    loading="lazy"
+                  />
+                  <span class="yt-facade-play" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor">
+                      <polygon points="8 5 19 12 8 19 8 5" />
+                    </svg>
+                  </span>
+                  <span class="yt-facade-tag">Click to Play</span>
+                </button>
+              </div>
+            ) : item.type === 'vimeo' && item.vimeoId ? (
+              <div class="watchlist-media">
+                <button
+                  type="button"
+                  class="yt-facade-btn vimeo-facade-btn"
+                  data-vimeo-id={item.vimeoId}
+                  data-vimeo-title={item.title}
+                  aria-label={`Play ${item.title} from Vimeo`}
+                >
+                  <img
+                    src={item.thumb}
+                    alt={`Film still from ${item.title}`}
+                    loading="lazy"
+                  />
+                  <span class="yt-facade-play" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor">
+                      <polygon points="8 5 19 12 8 19 8 5" />
+                    </svg>
+                  </span>
+                  <span class="yt-facade-tag">Play Trailer / Film</span>
+                </button>
+              </div>
+            ) : (
+              <a
+                href={item.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="watchlist-media watchlist-external-link-media"
+                aria-label={`Watch ${item.title}`}
+              >
+                {item.thumb && (
+                  <img
+                    src={item.thumb}
+                    alt={`Archival film still from ${item.title}`}
+                    loading="lazy"
+                  />
+                )}
+                {item.badge && (
+                  <span class="kpl-free-badge kpl-badge-overlay">{item.badge}</span>
+                )}
+                <span class="yt-facade-tag">Stream on Kanopy</span>
+              </a>
+            )}
+
+            <div class="watchlist-card-body">
+              <div class="watchlist-source-line">{item.source}</div>
+              <h4>{item.title}</h4>
+              <p>{item.note}</p>
+              <div class="watchlist-card-foot">
+                <a
+                  href={item.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="elegant-inline-link elegant-inline-link-teal"
+                >
+                  <span>
+                    {item.linkLabel ||
+                      (item.type === 'youtube'
+                        ? 'Open on YouTube'
+                        : item.type === 'vimeo'
+                        ? 'Watch on Vimeo (217 Films)'
+                        : 'Watch Film')}
+                  </span>
+                </a>
+              </div>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  </div>
+</div>
+
+<script>
+  const shelf = document.getElementById('wpa-watchlist-shelf');
+  if (shelf) {
+    shelf.querySelectorAll<HTMLButtonElement>('.yt-facade-btn:not(.vimeo-facade-btn)').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const ytId = btn.getAttribute('data-yt-id');
+        const ytTitle = btn.getAttribute('data-yt-title') || 'WPA Documentary';
+        const wrap = btn.parentElement;
+        if (!ytId || !wrap) return;
+        const iframe = document.createElement('iframe');
+        iframe.src = `https://www.youtube.com/embed/${ytId}?autoplay=1&rel=0`;
+        iframe.title = ytTitle;
+        iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+        iframe.allowFullscreen = true;
+        iframe.className = 'yt-injected-iframe';
+        wrap.innerHTML = '';
+        wrap.appendChild(iframe);
+      });
+    });
+
+    shelf.querySelectorAll<HTMLButtonElement>('.vimeo-facade-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const vId = btn.getAttribute('data-vimeo-id');
+        const vTitle = btn.getAttribute('data-vimeo-title') || 'WPA Documentary';
+        const wrap = btn.parentElement;
+        if (!vId || !wrap) return;
+        const iframe = document.createElement('iframe');
+        iframe.src = `https://player.vimeo.com/video/${vId}?autoplay=1`;
+        iframe.title = vTitle;
+        iframe.allow = 'autoplay; fullscreen; picture-in-picture';
+        iframe.allowFullscreen = true;
+        iframe.className = 'yt-injected-iframe';
+        wrap.innerHTML = '';
+        wrap.appendChild(iframe);
+      });
+    });
+  }
+</script>

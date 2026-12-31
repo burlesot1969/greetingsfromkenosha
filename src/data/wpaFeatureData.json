@@ -1,0 +1,130 @@
+{
+  "sliderCallouts": [
+    {
+      "id": "silhouette",
+      "label": "1. Silhouette",
+      "position": 28,
+      "note": "Visual noise on the horizon drops away so the 1906 iron tower holds the frame from across the room."
+    },
+    {
+      "id": "split-fountain",
+      "label": "2. Split-Fountain Sky",
+      "position": 55,
+      "note": "Broad, layered color bands replace muddy photographic grays, echoing the 1938 National Park serigraphs."
+    },
+    {
+      "id": "block-type",
+      "label": "3. Block Type",
+      "position": 82,
+      "note": "Sturdy geometric lettering locks into the frame like architecture instead of sitting underneath as a caption."
+    }
+  ],
+  "convergenceMatrix": [
+    {
+      "dimension": "Primary Medium",
+      "wpa": "Serigraphy (hand-cut silkscreen stencils pulled through mesh)",
+      "linen": "Offset lithography on high-rag cardstock embossed with a linen weave",
+      "impact": "Both avoided fine photographic detail in favor of bold graphic simplification."
+    },
+    {
+      "dimension": "Color Application",
+      "wpa": "4 to 8 opaque ink passes with split-fountain blends",
+      "linen": "Four-color synthetic dyes over airbrushed and gouache retouching",
+      "impact": "Shared saturated palettes and glowing, luminous sky and water gradients."
+    },
+    {
+      "dimension": "Landscape Treatment",
+      "wpa": "Reduction into flat, interlocking geometric color planes",
+      "linen": "Airbrushed scrubbing of power lines, litter, and overcast skies",
+      "impact": "Turned everyday American scenery into uncluttered, heroic icons."
+    },
+    {
+      "dimension": "Typography Integration",
+      "wpa": "Bold geometric sans-serif and custom Art Deco block stencils",
+      "linen": "3D 'Greetings From' large-letter block typography",
+      "impact": "Made letterforms a structural frame for local imagery rather than an afterthought."
+    },
+    {
+      "dimension": "Civic Function",
+      "wpa": "Public-funded civic messaging, libraries, and National Park promotion",
+      "linen": "Penny souvenir trade celebrating hometown pride along Midwest rail corridors",
+      "impact": "Merged public civic identity with popular travel culture."
+    }
+  ],
+  "squeegeePasses": [
+    {
+      "id": "pass-1",
+      "step": 1,
+      "label": "Pass 1: Base Sky & Horizon",
+      "inkHex": "#E8B87D",
+      "note": "Printers always started with the lightest opaque base coat across the sky and water."
+    },
+    {
+      "id": "pass-2",
+      "step": 2,
+      "label": "Pass 2: Lake Michigan Mid-Tones",
+      "inkHex": "#2C5E7A",
+      "note": "A deep lake-blue pass defines the water line and pier concrete without smooth shading."
+    },
+    {
+      "id": "pass-3",
+      "step": 3,
+      "label": "Pass 3: Red Tower & Dark Keylines",
+      "inkHex": "#B83A2D",
+      "note": "The 1906 North Pier Lighthouse silhouette and dark shadows lock in the focal point."
+    },
+    {
+      "id": "pass-4",
+      "step": 4,
+      "label": "Pass 4: Block Typography",
+      "inkHex": "#1C242B",
+      "note": "Muscular geometric sans-serif lettering anchors the composition as a final top pass."
+    }
+  ],
+  "watchlist": [
+    {
+      "title": "Graphic Art of the WPA",
+      "source": "Montana Historical Society (YouTube)",
+      "type": "youtube",
+      "youtubeId": "f5L760-scAA",
+      "url": "https://www.youtube.com/watch?v=f5L760-scAA",
+      "note": "Free 25-minute look at WPA printmaking workshops and regional graphic craft."
+    },
+    {
+      "title": "1934: A New Deal for Artists",
+      "source": "Smithsonian American Art Museum (YouTube)",
+      "type": "youtube",
+      "youtubeId": "vG4fqOaoRKs",
+      "url": "https://www.youtube.com/watch?v=vG4fqOaoRKs",
+      "note": "Free 30-minute documentary exploring how federal art programs put painters and printmakers to work."
+    },
+    {
+      "title": "New Deal for Artists (1976)",
+      "source": "YouTube Trailer • Free on The Roku Channel",
+      "type": "youtube",
+      "youtubeId": "8fTwO37ptfg",
+      "url": "https://app.roku.com/details/e4bcbd677dac2f6c3b6ad34271a79b00/the-new-deal-for-artists",
+      "linkLabel": "Stream Free on The Roku Channel",
+      "note": "Classic 1976 documentary narrated by Orson Welles. Play the trailer above, or stream the full film free on The Roku Channel (free account required)."
+    },
+    {
+      "title": "Artists at Work: A Film on the New Deal Art Projects (1981)",
+      "source": "Kanopy (Participating Libraries)",
+      "type": "external",
+      "url": "https://www.kanopy.com/en/video/214634",
+      "linkLabel": "Watch on Kanopy",
+      "badge": "Participating Libraries",
+      "thumb": "/assets/features/wpa-posters/watchlist-artists-at-work.webp",
+      "note": "Archival 1930s workshop footage and interviews with original WPA artists. Free to stream on Kanopy through participating public and school libraries."
+    },
+    {
+      "title": "Enough to Live On: The Arts of the WPA (2015)",
+      "source": "217 Films (Vimeo)",
+      "type": "vimeo",
+      "vimeoId": "172622515",
+      "url": "https://vimeo.com/172622515?fl=pl&fe=sh",
+      "thumb": "/assets/features/wpa-posters/watchlist-enough-to-live-on.webp",
+      "note": "Feature documentary available to watch and rent directly via 217 Films on Vimeo."
+    }
+  ]
+}

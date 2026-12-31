@@ -1,0 +1,66 @@
+---
+import wpaData from '../../data/wpaFeatureData.json';
+const rows = wpaData.convergenceMatrix;
+---
+
+<div class="widget-shell" id="convergence-matrix-widget">
+  <div class="widget-header">
+    <div>
+      <span class="kicker kicker-light">1930s Visual Convergence &bull; Public Workshops vs. Midwest Pressrooms</span>
+      <h3>WPA Poster Division vs. Commercial Linen Postcards</h3>
+    </div>
+    <span class="widget-header-hint">
+      Two different presses, one shared American graphic language
+    </span>
+  </div>
+
+  <div class="widget-body">
+    <!-- Desktop 3-Column Editorial Grid (>=768px) -->
+    <div class="matrix-desktop-wrap">
+      <div class="matrix-header-row" role="row">
+        <div class="matrix-col-head">WPA Poster Division <span>(1935–1943)</span></div>
+        <div class="matrix-col-head">Commercial Linen Postcards <span>(1931–1950s)</span></div>
+        <div class="matrix-col-head matrix-col-impact">Shared Impact</div>
+      </div>
+
+      {rows.map((row) => (
+        <div class="matrix-data-group">
+          <div class="matrix-dimension-bar">{row.dimension}</div>
+          <div class="matrix-row-cells">
+            <div class="matrix-cell">{row.wpa}</div>
+            <div class="matrix-cell">{row.linen}</div>
+            <div class="matrix-cell matrix-cell-impact">{row.impact}</div>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <!-- Mobile Collapsible Accordion Cards (<768px — Zero Horizontal Scrolling) -->
+    <div class="matrix-mobile-accordions">
+      {rows.map((row, idx) => (
+        <details class="matrix-accordion" open={idx === 0}>
+          <summary class="matrix-accordion-summary">
+            <span>{row.dimension}</span>
+            <svg class="matrix-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9" />
+            </svg>
+          </summary>
+          <div class="matrix-accordion-body">
+            <div class="matrix-acc-item">
+              <strong class="matrix-acc-label">WPA Poster Division (1935–1943)</strong>
+              <p>{row.wpa}</p>
+            </div>
+            <div class="matrix-acc-item">
+              <strong class="matrix-acc-label">Commercial Linen Postcards (1931–1950s)</strong>
+              <p>{row.linen}</p>
+            </div>
+            <div class="matrix-acc-item matrix-acc-impact">
+              <strong class="matrix-acc-label">Shared Impact</strong>
+              <p>{row.impact}</p>
+            </div>
+          </div>
+        </details>
+      ))}
+    </div>
+  </div>
+</div>

@@ -1,0 +1,309 @@
+---
+import wpaData from '../../data/wpaFeatureData.json';
+const passes = wpaData.squeegeePasses;
+---
+
+<div class="widget-shell" id="squeegee-pass-explorer">
+  <div class="widget-header">
+    <div>
+      <span class="kicker kicker-light">Silkscreen Workshop Lab &bull; 1906 Kenosha North Pier Lighthouse</span>
+      <h3>&ldquo;Pull the Squeegee&rdquo; &mdash; 4-Pass Ink Explorer</h3>
+    </div>
+    <div class="squeegee-header-actions">
+      <button type="button" id="gfk-squeegee-next" class="btn-wpa btn-wpa-primary" style="padding: 0.45rem 0.95rem; font-size: 0.76rem;">
+        <span id="gfk-squeegee-next-label">Pull Pass 2 of 4</span>
+      </button>
+      <button type="button" id="gfk-squeegee-all" class="widget-header-btn">All 4 Passes</button>
+      <button type="button" id="gfk-squeegee-reset" class="widget-header-btn">Reset</button>
+    </div>
+  </div>
+
+  <div class="widget-body">
+    <div class="squeegee-grid">
+      <!-- Left: Stylized Geometric Inline SVG of 1906 Kenosha North Pier Lighthouse (4 Opaque Ink Layers) -->
+      <div class="squeegee-canvas-col">
+        <div class="squeegee-screen-frame" id="gfk-squeegee-frame">
+          <!-- Animated Squeegee Wipe Bar -->
+          <div class="squeegee-wipe-bar" id="gfk-squeegee-bar" aria-hidden="true"></div>
+
+          <svg
+            viewBox="0 0 800 580"
+            class="squeegee-svg"
+            role="img"
+            aria-label="Interactive four-pass silkscreen diagram of the 1906 Kenosha North Pier Lighthouse"
+          >
+            <!-- Bare Unprinted Rag Paper Board -->
+            <rect x="0" y="0" width="800" height="580" fill="#F6EFE1" />
+            <rect x="18" y="18" width="764" height="544" rx="10" fill="#FBF6EA" stroke="#D8C9AE" stroke-width="2" />
+
+            <!-- PASS 1: BASE SKY & HORIZON (#E8B87D + Warm Cream Highlights) -->
+            <g id="squeegee-layer-pass-1" class="squeegee-layer is-visible" data-pass="pass-1">
+              <!-- Warm Cream Inner Sky Field -->
+              <rect x="34" y="84" width="732" height="226" fill="#F5ECD7" />
+              <!-- Split-Fountain Golden Ochre Cloud & Horizon Bands -->
+              <polygon points="34,84 440,84 370,136 34,116" fill="#E8B87D" />
+              <polygon points="34,122 520,148 766,138 766,174 34,178" fill="#E8B87D" />
+              <polygon points="34,178 395,198 205,214 550,240 34,254" fill="#DCA158" opacity="0.82" />
+              <polygon points="560,210 766,195 766,246 610,242" fill="#E8B87D" />
+              <!-- Lower Water Warm Reflection Bands -->
+              <rect x="34" y="310" width="732" height="156" fill="#F1E0BD" />
+              <polygon points="34,358 766,352 766,374 34,376" fill="#E8B87D" />
+              <polygon points="34,404 766,396 766,422 34,424" fill="#E8B87D" />
+            </g>
+
+            <!-- PASS 2: LAKE MICHIGAN MID-TONES (#2C5E7A Deep Lake Blue) -->
+            <g id="squeegee-layer-pass-2" class="squeegee-layer" data-pass="pass-2">
+              <!-- Upper Lake-Blue Split-Fountain Sky -->
+              <polygon points="34,84 766,84 766,144 452,126 320,104 34,94" fill="#2C5E7A" />
+              <polygon points="34,104 280,126 170,146 34,140" fill="#3D7694" />
+              <!-- Distant Breakwater Island Mass -->
+              <polygon points="34,296 165,288 265,292 340,285 435,296 475,305 34,305" fill="#4E6F64" />
+              <!-- Horizontal Graphic Lake Michigan Water Planes -->
+              <rect x="34" y="308" width="732" height="14" fill="#2C5E7A" />
+              <polygon points="34,332 540,328 766,334 766,352 34,350" fill="#3D7694" />
+              <polygon points="34,378 766,374 766,396 34,398" fill="#2C5E7A" />
+              <polygon points="110,422 766,418 766,442 34,444" fill="#2C5E7A" />
+              <!-- Concrete Pier Horizontal Plane -->
+              <rect x="576" y="294" width="190" height="34" fill="#2C5E7A" />
+            </g>
+
+            <!-- PASS 3: RED TOWER & DARK KEYLINES (#B83A2D + Deep Navy Shadows) -->
+            <g id="squeegee-layer-pass-3" class="squeegee-layer" data-pass="pass-3">
+              <!-- Warm Red Reflections in Lake Michigan -->
+              <polygon points="60,362 745,356 766,370 34,372" fill="#B83A2D" opacity="0.88" />
+              <polygon points="34,412 680,406 766,426 34,432" fill="#B83A2D" opacity="0.92" />
+
+              <!-- Distant Inner Breakwater Beacon Silhouette -->
+              <rect x="382" y="226" width="14" height="64" fill="#1C242B" />
+              <rect x="382" y="242" width="14" height="22" fill="#FBF6EA" />
+              <polygon points="379,226 399,226 389,214" fill="#1C242B" />
+              <!-- Inner Beacon Water Reflection -->
+              <rect x="383" y="320" width="12" height="38" fill="#1C242B" opacity="0.8" />
+
+              <!-- 1906 North Pier Lighthouse Tapered Iron Tower (Red + Lit Edge + Shadow Half) -->
+              <polygon points="642,134 686,134 696,294 632,294" fill="#B83A2D" />
+              <!-- Shadow Side of Cylindrical Tower (Classic Flat WPA Split) -->
+              <polygon points="664,134 686,134 696,294 664,294" fill="#1C242B" />
+              <!-- Horizontal Iron Plate Seams -->
+              <line x1="640" y1="176" x2="689" y2="176" stroke="#1C242B" stroke-width="3" />
+              <line x1="638" y1="216" x2="691" y2="216" stroke="#1C242B" stroke-width="3" />
+              <line x1="635" y1="256" x2="694" y2="256" stroke="#1C242B" stroke-width="3" />
+
+              <!-- Gallery Deck & Catwalk -->
+              <rect x="630" y="122" width="68" height="12" fill="#1C242B" />
+              <rect x="626" y="114" width="76" height="5" fill="#1C242B" />
+              <!-- Lantern Room (Glowing Ochre Glass + Mullions) -->
+              <rect x="646" y="96" width="36" height="26" fill="#E8B87D" stroke="#1C242B" stroke-width="4" />
+              <line x1="658" y1="96" x2="658" y2="122" stroke="#1C242B" stroke-width="3" />
+              <line x1="670" y1="96" x2="670" y2="122" stroke="#1C242B" stroke-width="3" />
+              <!-- Cupola Roof & Lightning Rod -->
+              <polygon points="640,96 688,96 664,78" fill="#1C242B" />
+              <line x1="664" y1="58" x2="664" y2="80" stroke="#1C242B" stroke-width="3.5" />
+
+              <!-- Concrete Pier Wall Keyline & Visitors Silhouettes -->
+              <polygon points="574,294 766,294 766,342 574,322" fill="#1C242B" />
+              <!-- Two Silhouetted Figures Watching the Lake -->
+              <circle cx="622" cy="272" r="4" fill="#1C242B" />
+              <polygon points="619,276 625,276 627,294 617,294" fill="#1C242B" />
+              <polygon points="601,288 614,284 615,294 598,294" fill="#1C242B" />
+              <!-- Tower Reflection in Harbor Water -->
+              <polygon points="638,340 690,340 684,438 644,438" fill="#1C242B" opacity="0.82" />
+              <rect x="634" y="366" width="60" height="8" fill="#E8B87D" opacity="0.85" />
+              <rect x="638" y="394" width="54" height="7" fill="#B83A2D" opacity="0.9" />
+            </g>
+
+            <!-- PASS 4: BLOCK TYPOGRAPHY (#1C242B Structural Banner & Condensed Stencil Type) -->
+            <g id="squeegee-layer-pass-4" class="squeegee-layer" data-pass="pass-4">
+              <!-- Top Masthead Band -->
+              <text
+                x="400"
+                y="68"
+                text-anchor="middle"
+                fill="#C4892B"
+                font-family="'League Spartan', 'Bebas Neue', sans-serif"
+                font-size="36"
+                font-weight="800"
+                letter-spacing="10"
+              >
+                GREETINGS FROM KENOSHA
+              </text>
+
+              <!-- Lower Dark Ink Structural Typography Band -->
+              <path d="M34,448 Q240,434 450,446 T766,442 L766,548 L34,548 Z" fill="#1C242B" />
+
+              <!-- Bold Condensed Art Deco Poster Title -->
+              <text
+                x="400"
+                y="502"
+                text-anchor="middle"
+                fill="#FBF6EA"
+                font-family="'Bebas Neue', Impact, sans-serif"
+                font-size="66"
+                letter-spacing="4"
+              >
+                THE NORTH PIER LIGHTHOUSE
+              </text>
+              <text
+                x="400"
+                y="534"
+                text-anchor="middle"
+                fill="#E8B87D"
+                font-family="'League Spartan', sans-serif"
+                font-size="21"
+                font-weight="700"
+                letter-spacing="7"
+              >
+                KENOSHA HARBOR &bull; EST. 1906
+              </text>
+
+              <!-- Field Journal No. 07 Corner Stamp -->
+              <circle cx="728" cy="512" r="24" fill="#1C242B" stroke="#E8B87D" stroke-width="2.5" />
+              <text
+                x="728"
+                y="518"
+                text-anchor="middle"
+                fill="#E8B87D"
+                font-family="'Bebas Neue', sans-serif"
+                font-size="18"
+                letter-spacing="1"
+              >
+                No. 07
+              </text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="squeegee-status-bar">
+          <span id="gfk-squeegee-counter"><strong>1 of 4</strong> Ink Passes Active</span>
+          <span style="font-size: 0.78rem; color: var(--wpa-text-muted);">Light base coats first &rarr; dark keylines &amp; type last</span>
+        </div>
+      </div>
+
+      <!-- Right: 4 Tactile Ink-Swatch Pass Toggles + Active Workshop Note -->
+      <div class="squeegee-controls-col">
+        <div class="squeegee-pass-list" role="group" aria-label="Toggle individual silkscreen ink passes">
+          {passes.map((pass, idx) => (
+            <button
+              type="button"
+              class:list={['squeegee-pass-btn', { active: idx === 0 }]}
+              data-pass-id={pass.id}
+              data-step={pass.step}
+              data-note={pass.note}
+              data-label={pass.label}
+              aria-pressed={idx === 0 ? 'true' : 'false'}
+            >
+              <span class="squeegee-swatch" style={`background: ${pass.inkHex};`} aria-hidden="true">
+                {pass.step}
+              </span>
+              <span class="squeegee-pass-meta">
+                <strong>{pass.label}</strong>
+                <span>{pass.note}</span>
+              </span>
+              <span class="squeegee-pill-state">{idx === 0 ? 'ON' : 'OFF'}</span>
+            </button>
+          ))}
+        </div>
+
+        <div class="squeegee-workshop-note" id="gfk-squeegee-note" aria-live="polite">
+          <span class="kicker" style="color: var(--wpa-ochre-gold);">Screen Shop Note</span>
+          <p id="gfk-squeegee-note-text" style="color: #E7EEF5; font-size: 0.88rem; line-height: 1.55; margin-top: 0.3rem;">
+            {passes[0].note}
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const sqRoot = document.getElementById('squeegee-pass-explorer');
+  const nextBtn = document.getElementById('gfk-squeegee-next');
+  const nextLbl = document.getElementById('gfk-squeegee-next-label');
+  const allBtn = document.getElementById('gfk-squeegee-all');
+  const resetBtn = document.getElementById('gfk-squeegee-reset');
+  const counterEl = document.getElementById('gfk-squeegee-counter');
+  const noteEl = document.getElementById('gfk-squeegee-note-text');
+  const wipeBar = document.getElementById('gfk-squeegee-bar');
+  const passBtns = sqRoot ? Array.from(sqRoot.querySelectorAll<HTMLButtonElement>('.squeegee-pass-btn')) : [];
+
+  const activeSet = new Set<string>(['pass-1']);
+
+  function triggerSqueegeeWipe() {
+    if (!wipeBar) return;
+    wipeBar.classList.remove('is-wiping');
+    void wipeBar.offsetWidth;
+    wipeBar.classList.add('is-wiping');
+  }
+
+  function syncPasses(latestNote?: string) {
+    passBtns.forEach((btn) => {
+      const pid = btn.getAttribute('data-pass-id') || '';
+      const isOn = activeSet.has(pid);
+      btn.classList.toggle('active', isOn);
+      btn.setAttribute('aria-pressed', isOn ? 'true' : 'false');
+      const stateEl = btn.querySelector('.squeegee-pill-state');
+      if (stateEl) stateEl.textContent = isOn ? 'ON' : 'OFF';
+
+      const layer = document.getElementById(`squeegee-layer-${pid}`);
+      if (layer) layer.classList.toggle('is-visible', isOn);
+    });
+
+    if (counterEl) {
+      counterEl.innerHTML = `<strong>${activeSet.size} of 4</strong> Ink Passes Active`;
+    }
+
+    if (nextLbl) {
+      const nextMissing = passBtns.find((b) => !activeSet.has(b.getAttribute('data-pass-id') || ''));
+      if (nextMissing) {
+        const stepNum = nextMissing.getAttribute('data-step') || '1';
+        nextLbl.textContent = `Pull Pass ${stepNum} of 4`;
+      } else {
+        nextLbl.textContent = 'All 4 Pulled (Reset)';
+      }
+    }
+
+    if (latestNote && noteEl) {
+      noteEl.textContent = latestNote;
+    }
+  }
+
+  passBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const pid = btn.getAttribute('data-pass-id') || '';
+      const note = btn.getAttribute('data-note') || '';
+      if (activeSet.has(pid)) {
+        activeSet.delete(pid);
+      } else {
+        activeSet.add(pid);
+        triggerSqueegeeWipe();
+      }
+      syncPasses(note);
+    });
+  });
+
+  nextBtn?.addEventListener('click', () => {
+    const nextMissing = passBtns.find((b) => !activeSet.has(b.getAttribute('data-pass-id') || ''));
+    if (nextMissing) {
+      const pid = nextMissing.getAttribute('data-pass-id') || '';
+      activeSet.add(pid);
+      triggerSqueegeeWipe();
+      syncPasses(nextMissing.getAttribute('data-note') || '');
+    } else {
+      activeSet.clear();
+      syncPasses('Screen wiped clean to bare rag paper. Pull Pass 1 to lay down the lightest sky base coat.');
+    }
+  });
+
+  allBtn?.addEventListener('click', () => {
+    passBtns.forEach((b) => activeSet.add(b.getAttribute('data-pass-id') || ''));
+    triggerSqueegeeWipe();
+    syncPasses('All 4 opaque silkscreen passes complete—notice how light base coats and dark keylines build depth without photographic shading.');
+  });
+
+  resetBtn?.addEventListener('click', () => {
+    activeSet.clear();
+    syncPasses('Screen wiped clean to bare rag paper. Pull Pass 1 to lay down the lightest sky base coat.');
+  });
+
+  syncPasses();
+</script>
